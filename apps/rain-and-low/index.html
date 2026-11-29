@@ -31,7 +31,9 @@
   --rain-unlikely: #7a90a6;
   --tube: rgba(11, 36, 64, 0.07);
   --surface: #f5f9fe; /* opaque match for --card over --bg */
-  --trend: #00809a;  /* chart line: --low with enough chroma to read as a colour */
+  --trend: #00809a;  /* chart low line: --low with enough chroma to read as a colour */
+  --trend-high: #d2602a;
+  --band: rgba(11, 36, 64, 0.06);
   --focus: #0b5bd3;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --text: "Figtree", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -52,6 +54,8 @@
     --tube: rgba(255, 255, 255, 0.08);
     --surface: #1e2835;
     --trend: #22abc8;
+    --trend-high: #e8783e;
+    --band: rgba(255, 255, 255, 0.06);
     --focus: #8cc2f5;
     color-scheme: dark;
   }
@@ -187,7 +191,7 @@ footer { display: flex; flex-direction: column; gap: 8px; }
 .trend { background: var(--surface); border-radius: 18px; padding: 14px 12px 6px; display: flex; flex-direction: column; gap: 4px; }
 .trend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding-inline: 4px; }
 .trend h2 { margin: 0; font: 600 0.9375rem/1.3 var(--text); }
-.trend-key { color: var(--sub); font-size: 0.75rem; display: inline-flex; gap: 12px; }
+.trend-key { color: var(--sub); font-size: 0.75rem; display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
 .trend-key span { display: inline-flex; align-items: center; gap: 5px; }
 .trend-key svg { width: 20px; height: 4px; overflow: visible; }
 .chart { position: relative; min-width: 0; }
@@ -280,7 +284,7 @@ const TEXT = {
     hint: ["You can also pin a place with the link", "?lat=39.93&lon=32.86"],
     denied: "Location is off, so this shows your last place.", refresh: "Refresh", change: "Change place",
     credit: "Rain chance is the day's highest hourly probability. Weather data:",
-    trend: "Lowest temperature, 6 days", past: "Past", forecast: "Forecast", day: "Day",
+    trend: "Temperature, 6 days", high: "High", low: "Low", forecast: "Forecast", day: "Day",
   },
   tr: {
     long: ["Dün", "Bugün", "Yarın"], here: "Konumun", upd: "Güncel", off: "Çevrimdışı",
@@ -290,7 +294,7 @@ const TEXT = {
     hint: ["Bir yeri bağlantıyla da sabitleyebilirsin", "?lat=39.93&lon=32.86"],
     denied: "Konum kapalı, son kullanılan yer gösteriliyor.", refresh: "Yenile", change: "Yeri değiştir",
     credit: "Yağış ihtimali, günün en yüksek saatlik olasılığıdır. Hava verisi:",
-    trend: "En düşük sıcaklık, 6 gün", past: "Geçmiş", forecast: "Tahmin", day: "Gün",
+    trend: "Sıcaklık, 6 gün", high: "En yüksek", low: "En düşük", forecast: "Tahmin", day: "Gün",
   },
 }
 
@@ -373,7 +377,7 @@ async function getWeather() {
   try {
     const j = await fetchJSON("https://api.open-meteo.com/v1/forecast"
       + `?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}`
-      + "&daily=temperature_2m_min,precipitation_probability_max,precipitation_sum"
+      + "&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max,precipitation_sum"
       + "&past_days=2&forecast_days=4&timezone=auto")
     if (!j.daily || !j.daily.time) throw new Error(j.reason || "No data")
     const d = j.daily
@@ -388,7 +392,7 @@ async function getWeather() {
         low: col("temperature_2m_min")[j + 1],
         mm: col("precipitation_sum")[j + 1],
       })),
-      trend: d.time.map((date, i) => ({ date, low: col("temperature_2m_min")[i] })),
+      trend: d.time.map((date, i) => ({ date, low: col("temperature_2m_min")[i], high: col("temperature_2m_max")[i] })),
       todayIndex: 2,
     }
     if (!place.fixed) store.set(CACHE, data)
@@ -527,20 +531,21 @@ function svg(tag, attrs, parent) {
 
 function trendKey() {
   const k = $("trendKey")
-  const item = (label, dash) => {
+  const item = (label, color, dash) => {
     const sp = el("span")
     const g = svg("svg", { viewBox: "0 0 20 4", "aria-hidden": "true" })
-    svg("line", { x1: 1, y1: 2, x2: 19, y2: 2, stroke: "var(--trend)", "stroke-width": 2, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": "3 4" } : {}) }, g)
+    svg("line", { x1: 1, y1: 2, x2: 19, y2: 2, stroke: color, "stroke-width": 2, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": "3 4" } : {}) }, g)
     sp.append(g, label)
     return sp
   }
-  k.replaceChildren(item(T.past, false), item(T.forecast, true))
+  k.replaceChildren(item(T.high, "var(--trend-high)"), item(T.low, "var(--trend)"), item(T.forecast, "var(--sub)", true))
 }
 
 function drawTrend() {
   const box = $("trend")
   const tr = data && data.trend
-  const pts = (tr || []).map((p, i) => ({ ...p, i })).filter(p => p.low != null)
+  const ok = p => p.low != null && p.high != null
+  const pts = (tr || []).map((p, i) => ({ ...p, i })).filter(ok)
   if (!tr || pts.length < 2) { box.hidden = true; return }
   box.hidden = false
   $("trendTitle").textContent = T.trend
@@ -550,26 +555,22 @@ function drawTrend() {
   const label = i => (i === ti ? T.long[1] : weekday(tr[i].date))
   const wrap = $("chart")
   const W = Math.max(260, Math.round(wrap.clientWidth || 320))
-  const H = 170
-  const padL = 30, padR = 22, padT = 24, padB = 46
+  const H = 210
+  const padL = 32, padR = 22, padT = 26, padB = 48
 
   // y scale on round steps that always include the data
-  const lows = pts.map(p => p.low)
-  const vmin = Math.min(...lows), vmax = Math.max(...lows)
-  const step = [1, 2, 5, 10].find(s => (Math.ceil(vmax / s) - Math.floor(vmin / s)) <= 5) || 10
+  const vmin = Math.min(...pts.map(p => p.low)), vmax = Math.max(...pts.map(p => p.high))
+  const step = [1, 2, 5, 10].find(s => (Math.ceil(vmax / s) - Math.floor(vmin / s)) <= 6) || 10
   const lo = Math.floor(vmin / step) * step
   const hi = Math.max(Math.ceil(vmax / step) * step, lo + step)
   const n = tr.length
   const x = i => padL + (i * (W - padL - padR)) / (n - 1)
   const y = v => padT + ((hi - v) / (hi - lo)) * (H - padT - padB)
+  const xy = (p, k) => `${x(p.i).toFixed(1)},${y(p[k]).toFixed(1)}`
 
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": T.trend })
-  const defs = svg("defs", {}, root)
-  const grad = svg("linearGradient", { id: "trendFill", x1: 0, y1: 0, x2: 0, y2: 1 }, defs)
-  svg("stop", { offset: "0", style: "stop-color: var(--trend); stop-opacity: 0.18" }, grad)
-  svg("stop", { offset: "1", style: "stop-color: var(--trend); stop-opacity: 0" }, grad)
 
-  // grid and y labels; 0° (freezing) gets a dashed, slightly stronger line
+  // grid and y labels; 0° (freezing) gets a dotted, slightly stronger line
   for (let v = lo; v <= hi; v += step) {
     const freeze = v === 0
     svg("line", {
@@ -580,44 +581,47 @@ function drawTrend() {
     svg("text", { x: padL - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--sub)" }, root).textContent = `${v}°`
   }
 
-  // area under the line
-  const first = pts[0], last = pts[pts.length - 1]
-  const path = pts.map((p, k) => `${k ? "L" : "M"}${x(p.i).toFixed(1)},${y(p.low).toFixed(1)}`).join("")
-  svg("path", { d: `${path}L${x(last.i)},${H - padB}L${x(first.i)},${H - padB}Z`, fill: "url(#trendFill)" }, root)
+  // band between each day's high and low
+  const band = pts.map(p => xy(p, "high")).concat(pts.slice().reverse().map(p => xy(p, "low")))
+  svg("polygon", { points: band.join(" "), fill: "var(--band)" }, root)
 
-  // line: solid up to today, dashed for the forecast
-  const seg = (a, dash) => {
+  // lines: solid up to today, dashed for the forecast
+  const seg = (k, color, dash) => {
+    const a = pts.filter(p => (dash ? p.i >= ti : p.i <= ti))
     if (a.length < 2) return
     svg("polyline", {
-      points: a.map(p => `${x(p.i).toFixed(1)},${y(p.low).toFixed(1)}`).join(" "),
-      fill: "none", stroke: "var(--trend)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+      points: a.map(p => xy(p, k)).join(" "),
+      fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
       ...(dash ? { "stroke-dasharray": "4 5" } : {}),
     }, root)
   }
-  seg(pts.filter(p => p.i <= ti), false)
-  seg(pts.filter(p => p.i >= ti), true)
+  for (const [k, c] of [["high", "var(--trend-high)"], ["low", "var(--trend)"]]) { seg(k, c, false); seg(k, c, true) }
 
   // crosshair (shown on hover / tap)
-  const cross = svg("line", { y1: padT - 8, y2: H - padB, stroke: "var(--sub)", "stroke-opacity": 0.45, "stroke-width": 1, visibility: "hidden" }, root)
+  const cross = svg("line", { y1: padT - 10, y2: H - padB, stroke: "var(--sub)", "stroke-opacity": 0.45, "stroke-width": 1, visibility: "hidden" }, root)
 
-  // points
+  // points, with a surface ring so they stand off the band
   pts.forEach(p => {
-    const today = p.i === ti
-    svg("circle", { cx: x(p.i), cy: y(p.low), r: today ? 5.5 : 4, fill: "var(--trend)", stroke: "var(--surface)", "stroke-width": 2 }, root)
+    const r = p.i === ti ? 5.5 : 4
+    svg("circle", { cx: x(p.i), cy: y(p.high), r, fill: "var(--trend-high)", stroke: "var(--surface)", "stroke-width": 2 }, root)
+    svg("circle", { cx: x(p.i), cy: y(p.low), r, fill: "var(--trend)", stroke: "var(--surface)", "stroke-width": 2 }, root)
   })
 
-  // value labels on today, the coldest and the warmest day only
-  const iMin = pts.find(p => p.low === vmin).i, iMax = pts.find(p => p.low === vmax).i
-  new Set([ti, iMin, iMax]).forEach(i => {
-    const v = tr[i].low
-    if (v == null) return
-    const nb = [tr[i - 1], tr[i + 1]].filter(q => q && q.low != null).map(q => q.low)
-    const below = i === iMin || (i !== iMax && nb.length && v < nb.reduce((a, b) => a + b, 0) / nb.length)
+  // value labels: highs above, lows below, on today, the warmest high and the coldest low
+  const iMax = pts.find(p => p.high === vmax).i, iMin = pts.find(p => p.low === vmin).i
+  const put = (i, k) => {
+    const v = tr[i][k]
     svg("text", {
-      x: x(i), y: below ? y(v) + 19 : y(v) - 11, "text-anchor": "middle",
+      // first and last days anchor inward so they stay clear of the axis labels and the edge
+      x: x(i) + (i === 0 ? -4 : i === n - 1 ? 4 : 0),
+      "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle",
+      y: k === "high" ? y(v) - 11 : y(v) + 19,
       "font-size": i === ti ? 13 : 12, "font-weight": i === ti ? 700 : 600, fill: "var(--ink)",
     }, root).textContent = deg(v)
-  })
+  }
+  if (ok(tr[ti])) { put(ti, "high"); put(ti, "low") }
+  if (iMax !== ti) put(iMax, "high")
+  if (iMin !== ti) put(iMin, "low")
 
   // day labels
   tr.forEach((p, i) => {
@@ -635,13 +639,12 @@ function drawTrend() {
     const r = root.getBoundingClientRect()
     const px = ((e.clientX - r.left) / r.width) * W
     const i = Math.max(0, Math.min(n - 1, Math.round(((px - padL) / (W - padL - padR)) * (n - 1))))
-    const v = tr[i].low
+    const p = tr[i]
     cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i))
     cross.setAttribute("visibility", "visible")
-    tip.textContent = `${weekday(tr[i].date)} · ${T.lowest} ${deg(v)}`
-    const left = Math.max(60, Math.min(r.width - 60, (x(i) / W) * r.width))
-    tip.style.left = `${left}px`
-    tip.style.top = `${((v == null ? padT : y(v)) / H) * r.height - 12}px`
+    tip.textContent = `${weekday(p.date)} · ↑${deg(p.high)} ↓${deg(p.low)}`
+    tip.style.left = `${Math.max(64, Math.min(r.width - 64, (x(i) / W) * r.width))}px`
+    tip.style.top = `${((p.high == null ? padT : y(p.high)) / H) * r.height - 12}px`
     tip.hidden = false
   }
   const hide = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden") }
@@ -654,10 +657,10 @@ function drawTrend() {
   // table for screen readers
   const tb = $("trendTable")
   const head = el("tr")
-  head.append(el("th", null, T.day), el("th", null, T.lowest))
+  head.append(el("th", null, T.day), el("th", null, T.high), el("th", null, T.low))
   tb.replaceChildren(el("caption", null, T.trend), head, ...tr.map((p, i) => {
     const row = el("tr")
-    row.append(el("td", null, `${label(i)} (${weekday(p.date)})`), el("td", null, deg(p.low)))
+    row.append(el("td", null, `${label(i)} (${weekday(p.date)})`), el("td", null, deg(p.high)), el("td", null, deg(p.low)))
     return row
   }))
 }
