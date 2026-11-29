@@ -7,9 +7,8 @@
 <meta name="theme-color" content="#1d4ed8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Car Park">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -149,10 +148,7 @@ pre.preview {
 
   <section class="card">
     <h2>Settings</h2>
-    <label for="phone">Your WhatsApp number, with country code
-      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +90 532 123 45 67">
-    </label>
-    <p class="hint" id="phoneHint">Saved on this phone only. Leave empty to pick the chat in WhatsApp yourself.</p>
+    <p class="hint" id="phoneHint"></p>
     <label for="note">Note for the message (optional)
       <input id="note" type="text" maxlength="120" placeholder="e.g. Level -2, bay B14">
     </label>
@@ -168,20 +164,27 @@ pre.preview {
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
-  function phoneDigits() {
-    var d = $("phone").value.replace(/\D/g, "");
+  // The receiving number is never stored in this file. It comes from the
+  // personal link (…/car-park/#905xxxxxxxxx) and is remembered on the phone.
+  function cleanNumber(raw) {
+    var d = String(raw || "").replace(/\D/g, "");
     if (d.indexOf("00") === 0) d = d.slice(2);   // 0090... -> 90...
-    return d;
+    return d.length >= 8 && d.charAt(0) !== "0" ? d : "";
   }
 
-  function checkPhone() {
-    var d = phoneDigits(), hint = $("phoneHint");
-    if (d && d.charAt(0) === "0") {
-      hint.textContent = "Start with the country code instead of 0 (Turkey: 90 5xx…, UK: 44 7…).";
-      hint.className = "hint warn";
-    } else {
-      hint.textContent = "Saved on this phone only. Leave empty to pick the chat in WhatsApp yourself.";
+  var myNumber = cleanNumber(decodeURIComponent(location.hash.slice(1)));
+  if (myNumber) save(KEY_PHONE, myNumber); else myNumber = cleanNumber(load(KEY_PHONE));
+
+  function phoneDigits() { return myNumber; }
+
+  function showPhone() {
+    var hint = $("phoneHint");
+    if (myNumber) {
+      hint.textContent = "Sends to your WhatsApp number ending " + myNumber.slice(-4) + ".";
       hint.className = "hint";
+    } else {
+      hint.textContent = "No number set yet, so WhatsApp will ask which chat to use. Open your personal link once to set it.";
+      hint.className = "hint warn";
     }
   }
 
@@ -285,13 +288,7 @@ pre.preview {
   }
 
   // Wire up
-  $("phone").value = load(KEY_PHONE) || "";
-  checkPhone();
-  $("phone").addEventListener("input", function () {
-    save(KEY_PHONE, $("phone").value);
-    checkPhone();
-    if (current) render(current, true);
-  });
+  showPhone();
   $("note").addEventListener("input", function () {
     if (current) { current.note = $("note").value.trim(); save(KEY_SPOT, JSON.stringify(current)); render(current, true); }
   });

@@ -31,16 +31,17 @@ Browsers only share location with pages served over **https**, so host the folde
 
 Then open the link on your phone and choose **Add to Home Screen**, so it opens like an app.
 
-On first use:
+Your WhatsApp number is never written into the code. Put it after `#` in the link, with the country code and no `+` or spaces:
 
-- enter your WhatsApp number with the country code (e.g. `+90 532 123 45 67`, not `0532…`),
-- allow location when the browser asks.
+```
+https://<host>/apps/car-park/#905xxxxxxxxx
+```
 
-The number is stored only in that phone's browser.
+Open that personal link once (and use it for Add to Home Screen). The app remembers the number on that phone and always sends to it. Allow location when the browser asks.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.html` | The whole app (HTML, CSS, JS) |
-| `manifest.webmanifest`, `icon.svg` | Home-screen name and icon |
+| `icon.svg`, `apple-touch-icon.png` | Browser and home-screen icons |
