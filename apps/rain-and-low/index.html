@@ -271,7 +271,7 @@ footer { display: flex; flex-direction: column; gap: 8px; }
 <script>
 "use strict"
 
-const VERSION = 5
+const VERSION = 6
 
 // Show script errors on the page, so a problem on a phone can be read off the screen
 function showError(msg) {
@@ -641,8 +641,7 @@ function drawTrendChart() {
     svg("circle", { cx: x(p.i), cy: y(p.low), r, fill: "var(--trend)", stroke: "var(--surface)", "stroke-width": 2 }, root)
   })
 
-  // value labels: highs above, lows below, on today, the warmest high and the coldest low
-  const iMax = pts.find(p => p.high === vmax).i, iMin = pts.find(p => p.low === vmin).i
+  // value labels on every point: highs above, lows below
   const put = (i, k) => {
     const v = tr[i][k]
     svg("text", {
@@ -650,12 +649,10 @@ function drawTrendChart() {
       x: x(i) + (i === 0 ? -4 : i === n - 1 ? 4 : 0),
       "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle",
       y: k === "high" ? y(v) - 11 : y(v) + 19,
-      "font-size": i === ti ? 13 : 12, "font-weight": i === ti ? 700 : 600, fill: "var(--ink)",
+      "font-size": i === ti ? 13 : 11.5, "font-weight": i === ti ? 700 : 600, fill: i === ti ? "var(--ink)" : "var(--sub)",
     }, root).textContent = deg(v)
   }
-  if (ok(tr[ti])) { put(ti, "high"); put(ti, "low") }
-  if (iMax !== ti) put(iMax, "high")
-  if (iMin !== ti) put(iMin, "low")
+  pts.forEach(p => { put(p.i, "high"); put(p.i, "low") })
 
   // day labels
   tr.forEach((p, i) => {

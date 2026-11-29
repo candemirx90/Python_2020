@@ -37,7 +37,7 @@ Below the cards, a line chart shows the **highest and lowest temperature for
 six days**: the day before yesterday, yesterday, today and the next three days.
 Orange is the high, teal the low, and the shaded band between them is the
 day's range. The solid part is past days, the dashed part is the forecast, and
-a dotted line marks 0°. Tap or hover on the chart to read any day's values.
+a dotted line marks 0°. Every point shows its temperature; tap or hover on a day to see both values together.
 
 Rain colours: **likely** at 50% or more, **possible** at 20–49%, **unlikely**
 below 20%. The rain chance is the day's highest hourly probability, the same
