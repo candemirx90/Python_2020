@@ -1,0 +1,12 @@
+{
+  "name": "Car Park",
+  "short_name": "Car Park",
+  "description": "Send where you parked to yourself on WhatsApp.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef1f5",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

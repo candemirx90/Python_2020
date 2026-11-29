@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Car Park</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Car Park">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column like a parking ticket; the big blue "P" sign is the main button. */
+:root {
+  --bg: #eef1f5;          /* light concrete */
+  --surface: #ffffff;
+  --fg: #16202e;
+  --muted: #5b6676;
+  --line: #d5dbe4;
+  --sign: #1d4ed8;        /* parking-sign blue */
+  --sign-fg: #ffffff;
+  --paint: #f5b400;       /* bay-marking yellow */
+  --wa: #128c4a;          /* WhatsApp-style green */
+  --wa-fg: #ffffff;
+  --err: #b42318;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161d; --surface: #1a212b; --fg: #e8edf3; --muted: #9aa5b4; --line: #2c3644;
+    --sign: #3b6ef5; --sign-fg: #ffffff; --paint: #f7c234; --wa: #1fa35c; --wa-fg: #ffffff; --err: #ff8a80;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 var(--font-body);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 440px; margin: 0 auto; display: grid; gap: 16px; padding-block: 20px; }
+header { display: flex; align-items: center; gap: 12px; }
+header .mark {
+  width: 40px; height: 40px; border-radius: 9px; background: var(--sign); color: var(--sign-fg);
+  display: grid; place-items: center; font: 700 26px/1 var(--font-display);
+  box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px var(--sign-fg);
+}
+h1 { margin: 0; font: 700 26px/1.1 var(--font-display); letter-spacing: .01em; }
+header p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.park {
+  appearance: none; border: 0; cursor: pointer; width: 100%;
+  background: var(--sign); color: var(--sign-fg);
+  border-radius: 20px; padding: 28px 20px;
+  display: grid; justify-items: center; gap: 6px;
+  box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 10px var(--sign-fg), 0 6px 18px rgb(29 78 216 / .25);
+  transition: transform .12s ease;
+}
+.park:active { transform: scale(.98); }
+.park:focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; }
+.park[disabled] { opacity: .7; cursor: progress; }
+.park .p { font: 700 96px/0.9 var(--font-display); }
+.park .label { font: 700 22px/1.1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.park .sub { font-size: 13px; opacity: .85; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+.card h2 { margin: 0; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+label { font-size: 13px; font-weight: 500; display: grid; gap: 6px; }
+input {
+  font: 16px var(--font-body); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%;
+}
+input:focus-visible { outline: 2px solid var(--sign); outline-offset: 1px; }
+.hint { margin: 0; font-size: 12px; color: var(--muted); }
+.hint.warn { color: var(--err); }
+
+.ticket { position: relative; }
+.ticket::before {
+  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px; border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(var(--paint) 0 10px, transparent 10px 16px);
+}
+.coords { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.coord { display: grid; gap: 2px; min-width: 0; }
+.coord span { font-size: 12px; color: var(--muted); }
+.coord b { font: 500 17px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.meta { font-size: 13px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  flex: 1 1 140px; text-align: center; text-decoration: none; cursor: pointer;
+  font: 600 15px var(--font-body); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg);
+}
+.btn:focus-visible { outline: 2px solid var(--sign); outline-offset: 2px; }
+.btn.wa { background: var(--wa); color: var(--wa-fg); border-color: var(--wa); flex-basis: 100%; }
+.status { margin: 0; font-size: 14px; min-height: 1.5em; }
+.status.error { color: var(--err); }
+pre.preview {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.45 var(--font-mono);
+  background: var(--bg); border-radius: 10px; padding: 12px; border: 1px dashed var(--line);
+}
+@media (prefers-reduced-motion: reduce) { .park { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">P</div>
+    <div>
+      <h1>Car Park</h1>
+      <p>Send where you parked to yourself on WhatsApp</p>
+    </div>
+  </header>
+
+  <button class="park" id="parkBtn" type="button">
+    <span class="p" aria-hidden="true">P</span>
+    <span class="label" id="parkLabel">I parked here</span>
+    <span class="sub">Gets your GPS location and opens WhatsApp</span>
+  </button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="card ticket" id="spotCard" hidden>
+    <h2 id="spotTitle">Your car</h2>
+    <div class="coords">
+      <div class="coord"><span>Latitude (Enlem)</span><b id="lat">–</b></div>
+      <div class="coord"><span>Longitude (Boylam)</span><b id="lon">–</b></div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="actions">
+      <a class="btn wa" id="waLink" href="#" rel="noopener">Send on WhatsApp</a>
+      <a class="btn" id="mapsLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn" id="navLink" href="#" target="_blank" rel="noopener">Walk back to car</a>
+      <button class="btn" id="copyBtn" type="button">Copy message</button>
+    </div>
+    <pre class="preview" id="preview"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <label for="phone">Your WhatsApp number, with country code
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +90 532 123 45 67">
+    </label>
+    <p class="hint" id="phoneHint">Saved on this phone only. Leave empty to pick the chat in WhatsApp yourself.</p>
+    <label for="note">Note for the message (optional)
+      <input id="note" type="text" maxlength="120" placeholder="e.g. Level -2, bay B14">
+    </label>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var KEY_PHONE = "carpark.phone", KEY_SPOT = "carpark.lastSpot";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  function phoneDigits() {
+    var d = $("phone").value.replace(/\D/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);   // 0090... -> 90...
+    return d;
+  }
+
+  function checkPhone() {
+    var d = phoneDigits(), hint = $("phoneHint");
+    if (d && d.charAt(0) === "0") {
+      hint.textContent = "Start with the country code instead of 0 (Turkey: 90 5xx…, UK: 44 7…).";
+      hint.className = "hint warn";
+    } else {
+      hint.textContent = "Saved on this phone only. Leave empty to pick the chat in WhatsApp yourself.";
+      hint.className = "hint";
+    }
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return d.toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function buildMessage(spot) {
+    var lat = spot.lat.toFixed(6), lon = spot.lon.toFixed(6);
+    var lines = [
+      "🚗 My car is parked here",
+      "",
+      "Google Maps: https://www.google.com/maps?q=" + lat + "," + lon,
+      "Enlem (Latitude): " + lat,
+      "Boylam (Longitude): " + lon,
+      "Accuracy: ±" + Math.round(spot.acc) + " m",
+      "Time: " + fmtTime(spot.ts)
+    ];
+    if (spot.note) lines.push("Note: " + spot.note);
+    return lines.join("\n");
+  }
+
+  function waUrl(msg) {
+    var d = phoneDigits();
+    return "https://wa.me/" + (d || "") + "?text=" + encodeURIComponent(msg);
+  }
+
+  function render(spot, fresh) {
+    var lat = spot.lat.toFixed(6), lon = spot.lon.toFixed(6), msg = buildMessage(spot);
+    $("spotCard").hidden = false;
+    $("spotTitle").textContent = fresh ? "Your car" : "Last saved spot";
+    $("lat").textContent = lat;
+    $("lon").textContent = lon;
+    $("meta").textContent = "±" + Math.round(spot.acc) + " m · " + fmtTime(spot.ts) + (spot.note ? " · " + spot.note : "");
+    $("preview").textContent = msg;
+    $("waLink").href = waUrl(msg);
+    $("mapsLink").href = "https://www.google.com/maps?q=" + lat + "," + lon;
+    $("navLink").href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + lat + "," + lon;
+  }
+
+  function setStatus(text, isError) {
+    $("status").textContent = text;
+    $("status").className = "status" + (isError ? " error" : "");
+  }
+
+  function busy(on) {
+    $("parkBtn").disabled = on;
+    $("parkLabel").textContent = on ? "Finding you…" : "I parked here";
+  }
+
+  var current = null;
+
+  function park() {
+    if (!("geolocation" in navigator)) {
+      setStatus("This browser can't read your location.", true);
+      return;
+    }
+    if (!window.isSecureContext) {
+      setStatus("Location only works when this page is opened over https://.", true);
+      return;
+    }
+    busy(true);
+    setStatus("Getting a GPS fix. Stay outside for best accuracy.");
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      busy(false);
+      current = {
+        lat: pos.coords.latitude,
+        lon: pos.coords.longitude,
+        acc: pos.coords.accuracy,
+        ts: pos.timestamp || Date.now(),
+        note: $("note").value.trim()
+      };
+      save(KEY_SPOT, JSON.stringify(current));
+      render(current, true);
+      setStatus("Location saved. Opening WhatsApp…");
+      // Open WhatsApp straight away; the green button stays as a fallback.
+      window.location.href = waUrl(buildMessage(current));
+    }, function (err) {
+      busy(false);
+      var msg = {
+        1: "Location permission was denied. Allow location for this site in your browser settings, then try again.",
+        2: "Your position isn't available right now. Check that GPS / Location is on.",
+        3: "Getting your location took too long. Try again, ideally with a clear view of the sky."
+      }[err.code] || "Couldn't get your location.";
+      setStatus(msg, true);
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }
+
+  function copyMsg() {
+    var text = $("preview").textContent;
+    var done = function () { setStatus("Message copied."); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents($("preview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      setStatus("Message selected. Copy it from the menu.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  // Wire up
+  $("phone").value = load(KEY_PHONE) || "";
+  checkPhone();
+  $("phone").addEventListener("input", function () {
+    save(KEY_PHONE, $("phone").value);
+    checkPhone();
+    if (current) render(current, true);
+  });
+  $("note").addEventListener("input", function () {
+    if (current) { current.note = $("note").value.trim(); save(KEY_SPOT, JSON.stringify(current)); render(current, true); }
+  });
+  $("parkBtn").addEventListener("click", park);
+  $("copyBtn").addEventListener("click", copyMsg);
+
+  try {
+    var last = JSON.parse(load(KEY_SPOT) || "null");
+    if (last && typeof last.lat === "number" && typeof last.lon === "number") {
+      current = last;
+      $("note").value = last.note || "";
+      render(last, false);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
