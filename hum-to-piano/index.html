@@ -102,6 +102,7 @@ h2 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin
 .seg button:last-child { border-right: none; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .field small { color: var(--muted); font-size: 12.5px; }
+.keyinfo { font-family: var(--font-mono); font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; width: fit-content; }
 input[type="range"] { width: 100%; accent-color: var(--ink); }
 
 /* Tracks */
@@ -155,7 +156,7 @@ footer a { color: inherit; }
 <div class="wrap">
   <header>
     <h1>Hum to Piano</h1>
-    <p class="lede">Hum a melody into the microphone. It comes back on a grand piano as the <b>base</b> line, and you can add a <b>third</b> line a major third above it. Play either one or both together.</p>
+    <p class="lede">Hum a melody into the microphone. It comes back on a grand piano as the <b>base</b> line, and you can add a <b>third</b> line a third above it, in the melody’s key. Play either one or both together.</p>
   </header>
 
   <section class="deck">
@@ -197,11 +198,8 @@ footer a { color: inherit; }
       </div>
       <div class="field">
         <span>Third line</span>
-        <div class="seg" id="intSeg" role="group" aria-label="Third interval">
-          <button type="button" data-v="major" aria-pressed="true">Major third (+4)</button>
-          <button type="button" data-v="key" aria-pressed="false">Third in key</button>
-        </div>
-        <small id="intHint">Every note moves up exactly 4 semitones.</small>
+        <div class="keyinfo" id="keyInfo">Key: —</div>
+        <small>Each note gets the third that belongs to the melody’s key, 3 or 4 semitones up, so the harmony stays in tune with your melody.</small>
       </div>
       <div class="field">
         <label for="room">Room</label>
@@ -245,7 +243,7 @@ footer a { color: inherit; }
 
     <div class="lane" data-lane="third">
       <div class="lane-head">
-        <div class="lane-name"><i class="swatch" style="background:var(--third)"></i><b>Third</b><span id="thirdSub">a major third above the base</span></div>
+        <div class="lane-name"><i class="swatch" style="background:var(--third)"></i><b>Third</b><span id="thirdSub">a third above the base, in key</span></div>
         <div class="lane-ctl">
           <label class="chk"><input type="checkbox" id="on-third" checked> In mix</label>
           <label class="vol">Vol <input type="range" id="vol-third" min="0" max="100" value="70" aria-label="Third volume"></label>
@@ -255,7 +253,7 @@ footer a { color: inherit; }
       <div class="roll" id="roll-third"><canvas></canvas><div class="ph"></div>
         <div class="overlay" id="thirdOverlay" hidden>
           <button class="btn primary" id="genThird" type="button">Step 3 · Generate the third</button>
-          <p>Adds a second piano line, a major third above each base note.</p>
+          <p>Adds a second piano line, a third above each base note, in the melody’s key.</p>
         </div>
       </div>
     </div>
@@ -426,7 +424,7 @@ function thirdInterval(midi, key) {
   if (!key) return 4;
   const scale = key.minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
   const rel = (((midi - key.tonic) % 12) + 12) % 12, idx = scale.indexOf(rel);
-  if (idx < 0) return 4;
+  if (idx < 0) return scale.includes((rel + 3) % 12) && !scale.includes((rel + 4) % 12) ? 3 : 4; // chromatic note: land on a scale tone
   const up = idx + 2;
   return scale[up % 7] + (up >= 7 ? 12 : 0) - rel;
 }
@@ -533,7 +531,7 @@ function synthHum() {
 /* ---------- state ---------- */
 const state = {
   source: null, analysis: null, key: null,
-  octave: 0, interval: "major", room: 0.3,
+  octave: 0, room: 0.3,
   base: null, third: null, thirdWanted: false, job: 0,
 };
 const lanes = {
@@ -672,7 +670,7 @@ function drawAll() {
     const rh = drawGrid(g, w, h, lo, hi);
     if (k === "third" && state.base && !tr) {
       // preview of where the third will sit
-      drawNotes(g, w, rh, lo, hi, state.base.notes.map((q) => ({ ...q, midi: q.midi + (state.interval === "key" ? thirdInterval(q.midi, state.key) : 4), vel: 0.1 })), css("--third"), false);
+      drawNotes(g, w, rh, lo, hi, state.base.notes.map((q) => ({ ...q, midi: q.midi + thirdInterval(q.midi, state.key), vel: 0.1 })), css("--third"), false);
     }
     if (tr) drawNotes(g, w, rh, lo, hi, tr.notes, css(k === "base" ? "--base" : "--third"), true);
   }
@@ -692,7 +690,7 @@ function drawScore() {
       else if (cls === "b") td.textContent = noteName(q.midi);
       else {
         const tn = state.third && state.third.notes[i];
-        td.textContent = tn ? noteName(tn.midi) + (tn.midi - q.midi !== 4 ? " (+" + (tn.midi - q.midi) + ")" : "") : "·";
+        td.textContent = tn ? noteName(tn.midi) : "·";
       }
       tr.appendChild(td);
     });
@@ -705,9 +703,9 @@ function refreshUI() {
   document.querySelectorAll("[data-solo]").forEach((b) => (b.disabled = !bufferOf(b.dataset.solo)));
   document.querySelectorAll("[data-save]").forEach((b) => (b.disabled = b.dataset.save === "mix" ? !(state.base && state.third) : !bufferOf(b.dataset.save)));
   $("#humSub").textContent = state.source ? state.source.label : "your recording";
-  $("#thirdSub").textContent = state.interval === "key"
-    ? "a third above, kept in " + (state.key ? NAMES[state.key.tonic] + (state.key.minor ? " minor" : " major") : "key")
-    : "a major third (+4 semitones) above the base";
+  const keyName = state.key && state.base ? NAMES[state.key.tonic] + (state.key.minor ? " minor" : " major") : null;
+  $("#thirdSub").textContent = keyName ? "a third above the base, in " + keyName : "a third above the base, in key";
+  $("#keyInfo").textContent = "Key: " + (keyName || "—");
   drawScore(); drawAll();
 }
 
@@ -730,7 +728,7 @@ async function buildBase() {
 async function buildThird(job) {
   job = job || ++state.job;
   state.thirdWanted = true;
-  const notes = state.base.notes.map((q) => ({ ...q, midi: Math.min(108, q.midi + (state.interval === "key" ? thirdInterval(q.midi, state.key) : 4)) }));
+  const notes = state.base.notes.map((q) => ({ ...q, midi: Math.min(108, q.midi + thirdInterval(q.midi, state.key)) }));
   setStatus("Building the third…");
   const buffer = await renderPiano(notes, state.room);
   if (job !== state.job) return false;
@@ -914,15 +912,6 @@ function segment(id, key, after) {
   });
 }
 segment("#octSeg", "octave", rebuild);
-segment("#intSeg", "interval", async () => {
-  $("#intHint").textContent = state.interval === "key"
-    ? "Each note gets the third that belongs to the melody’s key, so some thirds are minor (+3)."
-    : "Every note moves up exactly 4 semitones.";
-  if (state.third) {
-    stopPlayback();
-    try { if (await buildThird()) setStatus(doneMessage()); } catch (e) { setStatus("Rendering failed: " + e.message, true); }
-  } else refreshUI();
-});
 $("#room").addEventListener("change", () => { state.room = $("#room").value / 100; rebuild(); });
 $("#playAll").addEventListener("click", () => play(mixKeys(), 0));
 $("#stopBtn").addEventListener("click", stopPlayback);
