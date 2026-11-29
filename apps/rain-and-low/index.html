@@ -263,11 +263,25 @@ footer { display: flex; flex-direction: column; gap: 8px; }
   <footer>
     <div class="legend" id="legend"></div>
     <p class="credit" id="credit"></p>
+    <p class="credit" id="version"></p>
+    <p class="credit" id="errors" hidden></p>
   </footer>
 </main>
 
 <script>
 "use strict"
+
+const VERSION = 5
+
+// Show script errors on the page, so a problem on a phone can be read off the screen
+function showError(msg) {
+  const box = document.getElementById("errors")
+  if (!box) return
+  box.hidden = false
+  box.textContent = (box.textContent ? box.textContent + " | " : "Error: ") + msg
+}
+window.addEventListener("error", e => showError(`${e.message} (line ${e.lineno})`))
+window.addEventListener("unhandledrejection", e => showError(String((e.reason && e.reason.message) || e.reason)))
 
 // ---- Settings -------------------------------------------------------
 const FALLBACK = { lat: 41.0082, lon: 28.9784, name: "İstanbul" } // used if location is unavailable
@@ -285,6 +299,7 @@ const TEXT = {
     denied: "Location is off, so this shows your last place.", refresh: "Refresh", change: "Change place",
     credit: "Rain chance is the day's highest hourly probability. Weather data:",
     trend: "Temperature, 6 days", high: "High", low: "Low", forecast: "Forecast", day: "Day",
+    noTrend: "The chart appears after the next update.", noTrendOffline: "Offline: the chart appears once the weather loads again.", version: "Version",
   },
   tr: {
     long: ["Dün", "Bugün", "Yarın"], here: "Konumun", upd: "Güncel", off: "Çevrimdışı",
@@ -295,6 +310,7 @@ const TEXT = {
     denied: "Konum kapalı, son kullanılan yer gösteriliyor.", refresh: "Yenile", change: "Yeri değiştir",
     credit: "Yağış ihtimali, günün en yüksek saatlik olasılığıdır. Hava verisi:",
     trend: "Sıcaklık, 6 gün", high: "En yüksek", low: "En düşük", forecast: "Tahmin", day: "Gün",
+    noTrend: "Grafik bir sonraki güncellemede görünecek.", noTrendOffline: "Çevrimdışı: hava durumu yüklenince grafik görünecek.", version: "Sürüm",
   },
 }
 
@@ -419,6 +435,7 @@ function staticText() {
   $("langBtn").textContent = LANG === "en" ? "TR" : "EN"
   $("langBtn").setAttribute("aria-label", LANG === "en" ? "Türkçe" : "English")
   $("refreshBtn").setAttribute("aria-label", T.refresh)
+  $("version").textContent = `${T.version} ${VERSION}`
   $("refreshBtn").title = T.refresh
   $("placeBtn").title = T.change
   $("searchInput").placeholder = T.searchPh
@@ -542,11 +559,28 @@ function trendKey() {
 }
 
 function drawTrend() {
+  try {
+    drawTrendChart()
+  } catch (e) {
+    $("trend").hidden = false
+    $("chart").replaceChildren(el("p", "hint", `Chart error: ${e.message}`))
+    showError(`chart: ${e.message}`)
+  }
+}
+
+function drawTrendChart() {
   const box = $("trend")
   const tr = data && data.trend
   const ok = p => p.low != null && p.high != null
   const pts = (tr || []).map((p, i) => ({ ...p, i })).filter(ok)
-  if (!tr || pts.length < 2) { box.hidden = true; return }
+  if (!tr || pts.length < 2) {
+    // Saved forecasts from older versions have no chart data; say so instead of showing nothing
+    box.hidden = false
+    $("trendTitle").textContent = T.trend
+    $("trendKey").replaceChildren()
+    $("chart").replaceChildren(el("p", "hint", data && data.offline ? T.noTrendOffline : T.noTrend))
+    return
+  }
   box.hidden = false
   $("trendTitle").textContent = T.trend
   trendKey()
