@@ -33,16 +33,22 @@ GitHub Pages works too.
   minor key; the third line uses that scale's diatonic third for every note in it.
 - **Tuning**: the hummer's overall offset from A440 is estimated (circular mean of the
   cents deviations) and removed before rounding to semitones.
-- **Piano**: Salamander Grand Piano V3 samples (one every minor third, repitched by at
-  most ±1.5 semitones). Loudness follows how loudly each note was hummed, with softer
-  notes also darker. Damper release on note-off, and a generated room reverb. Rendered
-  offline with `OfflineAudioContext`.
+- **Piano**: Salamander Grand Piano V3, four velocity layers (soft to loud) sampled every
+  minor third and repitched by at most ±1.5 semitones. How loudly you hummed each note
+  picks and blends the layers, so soft notes are darker as on a real piano. Dampers fall
+  with a pitch-dependent release (none above F6, like a grand) and play the recorded
+  key-release noise. The optional legato sustain pedal lets each note ring into the next.
+  The third line is played slightly softer and a few milliseconds behind the melody.
+- **Reverb**: generated impulse responses (Studio 0.6 s, Room 1.2 s, Hall 2.4 s,
+  Cathedral 5 s) with early reflections and a diffuse tail whose highs decay faster than
+  its lows, applied live with a `ConvolverNode`, so changing it needs no re-render. Saved
+  WAV files include the reverb.
 
 ## Files
 
 - `index.html`: the whole app (HTML, CSS, JS).
-- `samples.js`: the piano samples as base64 MP3s, so the app also works from `file://`.
-  Rebuild with `tools/build_samples.sh`.
+- `samples/`: piano samples as tiny scripts (base64 MP3), loaded only when a melody needs
+  them, so the app also works from `file://`. Rebuild with `tools/build_samples.sh`.
 
 Piano samples: Salamander Grand Piano V3 by Alexander Holm, licensed
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

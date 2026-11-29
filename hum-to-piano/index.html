@@ -102,6 +102,8 @@ h2 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin
 .seg button:last-child { border-right: none; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .field small { color: var(--muted); font-size: 12.5px; }
+.amt { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2em; align-items: center; gap: 10px; font-size: 13.5px; }
+.amt output { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .keyinfo { font-family: var(--font-mono); font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; width: fit-content; }
 input[type="range"] { width: 100%; accent-color: var(--ink); }
 
@@ -202,9 +204,23 @@ footer a { color: inherit; }
         <small>Each note gets the third that belongs to the melody’s key, 3 or 4 semitones up, so the harmony stays in tune with your melody.</small>
       </div>
       <div class="field">
-        <label for="room">Room</label>
-        <input type="range" id="room" min="0" max="100" value="30">
-        <small>From a dry studio to a concert hall.</small>
+        <span>Sustain pedal</span>
+        <div class="seg" id="pedSeg" role="group" aria-label="Sustain pedal">
+          <button type="button" data-v="off" aria-pressed="false">Off</button>
+          <button type="button" data-v="on" aria-pressed="true">Legato pedal</button>
+        </div>
+        <small>With the pedal, each note rings on until the next one starts, the way a pianist pedals a melody.</small>
+      </div>
+      <div class="field">
+        <span>Reverb</span>
+        <div class="seg" id="revSeg" role="group" aria-label="Reverb space">
+          <button type="button" data-v="studio" aria-pressed="false">Studio</button>
+          <button type="button" data-v="room" aria-pressed="false">Room</button>
+          <button type="button" data-v="hall" aria-pressed="true">Hall</button>
+          <button type="button" data-v="cathedral" aria-pressed="false">Cathedral</button>
+        </div>
+        <div class="amt"><label for="revAmt">Amount</label><input type="range" id="revAmt" min="0" max="100" value="40"><output id="revOut" for="revAmt">40%</output></div>
+        <small id="revHint">Concert hall, about 2.4 s of decay.</small>
       </div>
     </div>
   </section>
@@ -429,78 +445,128 @@ function thirdInterval(midi, key) {
   return scale[up % 7] + (up >= 7 ? 12 : 0) - rel;
 }
 
-/* ---------- piano samples ---------- */
+/* ---------- piano samples (Salamander Grand, 4 velocity layers + key releases) ---------- */
 const SAMPLE_MIDIS = [];
 const SAMPLE_KEY = {};
 for (let mm = 21; mm <= 108; mm++) {
   const pc = mm % 12, map = { 0: "C", 3: "Ds", 6: "Fs", 9: "A" };
   if (pc in map) { SAMPLE_MIDIS.push(mm); SAMPLE_KEY[mm] = map[pc] + (Math.floor(mm / 12) - 1); }
 }
-let sampleScript = null;
-function loadSampleScript() {
-  if (window.PIANO_SAMPLES) return Promise.resolve();
-  if (!sampleScript) sampleScript = new Promise((res, rej) => {
-    const s = document.createElement("script"); s.src = "samples.js"; s.async = true;
-    s.onload = () => (window.PIANO_SAMPLES ? res() : rej(new Error("no samples")));
-    s.onerror = () => { sampleScript = null; rej(new Error("samples.js failed to load")); };
-    document.head.appendChild(s);
+const LAYERS = ["v4", "v8", "v12", "v16"];
+const waiting = new Map();
+window.__pianoSample = (id, b64) => { const w = waiting.get(id); if (w) { waiting.delete(id); w(b64); } };
+function loadSampleData(id) {
+  return new Promise((res, rej) => {
+    waiting.set(id, res);
+    const sc = document.createElement("script"); sc.src = "samples/" + id + ".js"; sc.async = true;
+    sc.onload = () => { sc.remove(); if (waiting.has(id)) { waiting.delete(id); rej(new Error("piano sample " + id + " is empty")); } };
+    sc.onerror = () => { sc.remove(); waiting.delete(id); rej(new Error("piano sample " + id + " could not load")); };
+    document.head.appendChild(sc);
   });
-  return sampleScript;
 }
 const decoder = new OfflineAudioContext(2, 1, 44100);
 const decoded = new Map();
+function getBuffer(id) {
+  if (!decoded.has(id)) decoded.set(id, loadSampleData(id).then((b64) => {
+    const bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return decoder.decodeAudioData(u8.buffer);
+  }).catch((e) => { decoded.delete(id); throw e; }));
+  return decoded.get(id);
+}
 function nearestSample(midi) {
   let best = SAMPLE_MIDIS[0];
   for (const s of SAMPLE_MIDIS) if (Math.abs(s - midi) < Math.abs(best - midi) || (Math.abs(s - midi) === Math.abs(best - midi) && s < best)) best = s;
   return best;
 }
-function getSample(s) {
-  if (!decoded.has(s)) decoded.set(s, (async () => {
-    await loadSampleScript();
-    const bin = atob(window.PIANO_SAMPLES[SAMPLE_KEY[s]]);
-    const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    return decoder.decodeAudioData(u8.buffer);
-  })().catch((e) => { decoded.delete(s); throw e; }));
-  return decoded.get(s);
+/* hum loudness (0.45..1) -> position between the four layers, blended with equal power */
+function layerMix(vel) {
+  const pos = 0.4 + 1.8 * clamp((vel - 0.45) / 0.55, 0, 1), i = Math.min(2, Math.floor(pos)), f = pos - i;
+  return [[i, Math.cos(f * Math.PI / 2)], [i + 1, Math.sin(f * Math.PI / 2)]].filter((x) => x[1] > 0.02);
 }
-function makeIR(ctx, seconds) {
-  const sr = ctx.sampleRate, len = Math.floor(seconds * sr), ir = ctx.createBuffer(2, len, sr);
+/* when the damper falls back on the string (sustain pedal: pedal change just after the next note) */
+function damperTimes(notes, pedal) {
+  return notes.map((q, i) => {
+    const t1 = Math.max(q.end, q.start + 0.2);
+    if (!pedal) return t1;
+    const next = notes[i + 1];
+    return next ? Math.max(t1, Math.min(next.start + 0.05, t1 + 1.5)) : t1 + 1.8;
+  });
+}
+async function renderPiano(notes, pedal) {
+  const sr = 44100, damp = damperTimes(notes, pedal);
+  const jobs = notes.map((q) => {
+    const s = nearestSample(q.midi);
+    return Promise.all([
+      Promise.all(layerMix(q.vel).map(([li, g]) => getBuffer(LAYERS[li] + "/" + SAMPLE_KEY[s]).then((b) => [b, g]))),
+      q.midi < 89 ? getBuffer("rel/" + (q.midi - 20)).catch(() => null) : null,
+    ]);
+  });
+  const loaded = await Promise.all(jobs);
+  const stops = notes.map((q, i) => {
+    if (q.midi >= 89) return q.start + 7; // the top of a grand has no dampers: it rings out
+    const tau = 0.06 + 0.2 * clamp((88 - q.midi) / 60, 0, 1); // bass strings take longer to stop
+    return damp[i] + tau * 7;
+  });
+  const end = Math.max(...stops) + 0.3;
+  const oc = new OfflineAudioContext(2, Math.ceil(end * sr), sr);
+  const out = oc.createGain(); out.connect(oc.destination);
+  notes.forEach((q, i) => {
+    const s = nearestSample(q.midi), rate = Math.pow(2, (q.midi - s) / 12);
+    const [layers, rel] = loaded[i], t0 = q.start, td = damp[i];
+    const g = oc.createGain(), level = 0.7 + 0.3 * q.vel;
+    g.gain.setValueAtTime(level, t0);
+    if (q.midi < 89) {
+      const tau = 0.06 + 0.2 * clamp((88 - q.midi) / 60, 0, 1);
+      g.gain.setValueAtTime(level, td); g.gain.setTargetAtTime(0, td, tau);
+      if (rel) { // felt damper touching the string
+        const r = oc.createBufferSource(), rg = oc.createGain();
+        r.buffer = rel; rg.gain.value = 0.018 * q.vel; r.connect(rg).connect(out); r.start(td);
+      }
+    }
+    for (const [buf, w] of layers) {
+      const src = oc.createBufferSource(), wg = oc.createGain();
+      src.buffer = buf; src.playbackRate.value = rate; wg.gain.value = w;
+      src.connect(wg).connect(g); src.start(t0); src.stop(stops[i]);
+    }
+    g.connect(out);
+  });
+  const res = await oc.startRendering();
+  let pk = 0; for (let ch = 0; ch < 2; ch++) { const d = res.getChannelData(ch); for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); }
+  if (pk > 0) { const k = 0.6 / pk; for (let ch = 0; ch < 2; ch++) { const d = res.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] *= k; } }
+  return res;
+}
+
+/* ---------- reverb: synthetic impulse responses (early reflections + damped diffuse tail) ---------- */
+const SPACES = {
+  studio:    { rt: 0.6, pre: 0.004, er: 0.025, hf: 0.55, build: 0.01 },
+  room:      { rt: 1.2, pre: 0.008, er: 0.045, hf: 0.5,  build: 0.02 },
+  hall:      { rt: 2.4, pre: 0.02,  er: 0.08,  hf: 0.42, build: 0.05 },
+  cathedral: { rt: 5.2, pre: 0.035, er: 0.13,  hf: 0.32, build: 0.12 },
+};
+function makeIR(c, name) {
+  const sp = SPACES[name], sr = c.sampleRate, len = Math.ceil((sp.pre + sp.rt * 1.15) * sr);
+  const ir = c.createBuffer(2, len, sr);
   for (let ch = 0; ch < 2; ch++) {
-    const d = ir.getChannelData(ch); let lp = 0, seed = ch ? 9871 : 1237;
-    for (let i = 0; i < len; i++) {
-      seed = (seed * 16807) % 2147483647; const noise = seed / 1073741823.5 - 1;
-      const tt = i / sr, k = 0.35 + 0.6 * Math.min(1, tt / seconds);
-      lp = lp + (1 - k) * (noise - lp);
-      d[i] = (tt < 0.012 ? 0 : lp) * Math.exp(-tt * 6.9 / seconds) * 0.6;
+    const d = ir.getChannelData(ch); let seed = ch ? 48271 : 16807;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    // early reflections: sparse taps off walls, different on each side
+    for (let k = 0; k < 22; k++) {
+      const t = sp.pre + Math.pow(rnd(), 1.4) * sp.er, i = Math.floor(t * sr);
+      if (i < len) d[i] += (rnd() < 0.5 ? -1 : 1) * 0.9 * Math.pow(1 - (t - sp.pre) / (sp.er * 1.2), 1.5);
+    }
+    // diffuse tail: highs die faster than lows (air and wall absorption)
+    const kL = 1 - Math.exp(-2 * Math.PI * 1800 / sr); let lo = 0;
+    const decL = 6.91 / sp.rt, decH = 6.91 / (sp.rt * sp.hf);
+    for (let i = Math.floor(sp.pre * sr); i < len; i++) {
+      const t = i / sr - sp.pre, n = rnd() * 2 - 1;
+      lo += kL * (n - lo);
+      const hi = n - lo, rise = 1 - Math.exp(-t / sp.build);
+      d[i] += rise * 0.35 * (lo * 1.6 * Math.exp(-t * decL) + hi * Math.exp(-t * decH));
     }
   }
   return ir;
 }
-async function renderPiano(notes, room) {
-  const sr = 44100, end = Math.max(...notes.map((q) => q.end)) + 2.8;
-  const oc = new OfflineAudioContext(2, Math.ceil(end * sr), sr);
-  const bus = oc.createGain(), dry = oc.createGain(), wet = oc.createGain(), conv = oc.createConvolver();
-  conv.buffer = makeIR(oc, 1.2 + room * 2.2);
-  dry.gain.value = 1 - room * 0.3; wet.gain.value = room * 0.85;
-  bus.connect(dry).connect(oc.destination); bus.connect(conv).connect(wet).connect(oc.destination);
-  const bufs = await Promise.all(notes.map((q) => getSample(nearestSample(q.midi))));
-  notes.forEach((q, i) => {
-    const s = nearestSample(q.midi), src = oc.createBufferSource();
-    src.buffer = bufs[i]; src.playbackRate.value = Math.pow(2, (q.midi - s) / 12);
-    const lp = oc.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.4;
-    lp.frequency.value = 1000 + 15000 * q.vel * q.vel;
-    const g = oc.createGain(), t0 = q.start, t1 = Math.max(q.end, t0 + 0.2), level = 0.9 * Math.pow(q.vel, 1.4);
-    const damper = q.midi >= 89 ? 0.7 : 0.08; // the top of a grand has no dampers
-    g.gain.setValueAtTime(level, t0); g.gain.setValueAtTime(level, t1); g.gain.setTargetAtTime(0, t1, damper);
-    src.connect(lp).connect(g).connect(bus);
-    src.start(t0); src.stop(t1 + damper * 8 + 0.1);
-  });
-  const out = await oc.startRendering();
-  let pk = 0; for (let ch = 0; ch < out.numberOfChannels; ch++) { const d = out.getChannelData(ch); for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); }
-  if (pk > 0) { const k = 0.7 / pk; for (let ch = 0; ch < out.numberOfChannels; ch++) { const d = out.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] *= k; } }
-  return out;
-}
-
 /* ---------- sample hum (synthesized voice, slightly sharp, with vibrato and glides) ---------- */
 function synthHum() {
   const sr = 44100;
@@ -531,7 +597,7 @@ function synthHum() {
 /* ---------- state ---------- */
 const state = {
   source: null, analysis: null, key: null,
-  octave: 0, room: 0.3,
+  octave: 0, pedal: "on", space: "hall", amount: 0.4,
   base: null, third: null, thirdWanted: false, job: 0,
 };
 const lanes = {
@@ -549,15 +615,29 @@ function duration() {
 }
 
 /* ---------- audio playback ---------- */
-let ctx = null, comp = null; const laneGain = {};
+let ctx = null, comp = null, verb = null, dryBus = null, wetBus = null; const laneGain = {};
+const wetLevel = (a) => a * 1.1, dryLevel = (a) => 1 - a * 0.35;
+function applyReverb(rebuildIR) {
+  if (!ctx) return;
+  if (rebuildIR) verb.buffer = makeIR(ctx, state.space);
+  wetBus.gain.setTargetAtTime(wetLevel(state.amount), ctx.currentTime, 0.03);
+  dryBus.gain.setTargetAtTime(dryLevel(state.amount), ctx.currentTime, 0.03);
+}
 function ensureCtx() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -6; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.25;
     comp.connect(ctx.destination);
-    for (const k in lanes) { laneGain[k] = ctx.createGain(); laneGain[k].connect(comp); }
-    applyVolumes();
+    verb = ctx.createConvolver(); verb.buffer = makeIR(ctx, state.space);
+    dryBus = ctx.createGain(); wetBus = ctx.createGain();
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 160; hp.Q.value = 0.6; // keep the tail out of the bass
+    dryBus.connect(comp); verb.connect(hp).connect(wetBus).connect(comp);
+    for (const k in lanes) {
+      laneGain[k] = ctx.createGain(); laneGain[k].connect(dryBus);
+      if (k !== "hum") laneGain[k].connect(verb); // your own voice stays dry
+    }
+    applyVolumes(); applyReverb();
   }
   if (ctx.state === "suspended") ctx.resume();
   return ctx;
@@ -581,7 +661,7 @@ function play(keys, offset) {
     const s = ctx.createBufferSource(); s.buffer = bufferOf(k); s.connect(laneGain[k]); s.start(t, offset); return s;
   });
   if (!sources.length) return;
-  const end = Math.max(...sources.map((s) => s.buffer.duration));
+  const end = Math.max(...sources.map((s) => s.buffer.duration)) + (keys.some((k) => k !== "hum") ? SPACES[state.space].rt * state.amount : 0);
   playing = { sources, t0: t - offset, end };
   $("#tracks").classList.add("playing");
   const me = playing;
@@ -718,7 +798,7 @@ async function buildBase() {
   if (state.third) state.third = null;
   refreshUI();
   setStatus("Playing your notes on the piano…");
-  const buffer = await renderPiano(notes, state.room);
+  const buffer = await renderPiano(notes, state.pedal === "on");
   if (job !== state.job) return false;
   state.base.buffer = buffer;
   if (state.thirdWanted) return buildThird(job);
@@ -728,9 +808,10 @@ async function buildBase() {
 async function buildThird(job) {
   job = job || ++state.job;
   state.thirdWanted = true;
-  const notes = state.base.notes.map((q) => ({ ...q, midi: Math.min(108, q.midi + thirdInterval(q.midi, state.key)) }));
+  // the harmony voice is played a little softer and a few milliseconds behind the melody, as a pianist would
+  const notes = state.base.notes.map((q, i) => ({ ...q, start: q.start + 0.008 + 0.008 * Math.abs(Math.sin(i * 12.9898)), vel: q.vel * 0.9, midi: Math.min(108, q.midi + thirdInterval(q.midi, state.key)) }));
   setStatus("Building the third…");
-  const buffer = await renderPiano(notes, state.room);
+  const buffer = await renderPiano(notes, state.pedal === "on");
   if (job !== state.job) return false;
   state.third = { notes, buffer };
   refreshUI();
@@ -866,21 +947,29 @@ function wavBlob(buf) {
   let o = 44; for (let i = 0; i < len; i++) for (let c = 0; c < ch; c++) { const s = clamp(chans[c][i], -1, 1); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
   return new Blob([ab], { type: "audio/wav" });
 }
-function mixBuffer() {
-  const a = state.base.buffer, b = state.third.buffer, len = Math.max(a.length, b.length);
-  const out = new AudioBuffer({ length: len, numberOfChannels: 2, sampleRate: a.sampleRate });
-  const ga = Math.pow(lanes.base.vol.value / 100, 1.5), gb = Math.pow(lanes.third.vol.value / 100, 1.5);
-  let pk = 0;
-  for (let c = 0; c < 2; c++) {
-    const o = out.getChannelData(c), da = a.getChannelData(Math.min(c, a.numberOfChannels - 1)), db = b.getChannelData(Math.min(c, b.numberOfChannels - 1));
-    for (let i = 0; i < len; i++) { o[i] = (i < da.length ? da[i] * ga : 0) + (i < db.length ? db[i] * gb : 0); pk = Math.max(pk, Math.abs(o[i])); }
-  }
-  if (pk > 0.89) for (let c = 0; c < 2; c++) { const o = out.getChannelData(c); for (let i = 0; i < len; i++) o[i] *= 0.89 / pk; }
+/* render the chosen lanes through the same reverb you hear */
+async function renderMix(keys) {
+  const bufs = keys.map((k) => bufferOf(k)), sr = bufs[0].sampleRate;
+  const len = Math.max(...bufs.map((b) => b.length)) + Math.ceil(SPACES[state.space].rt * sr);
+  const oc = new OfflineAudioContext(2, len, sr);
+  const dry = oc.createGain(), wet = oc.createGain(), cv = oc.createConvolver();
+  cv.buffer = makeIR(oc, state.space); dry.gain.value = dryLevel(state.amount); wet.gain.value = wetLevel(state.amount);
+  const hp = oc.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 160; hp.Q.value = 0.6;
+  dry.connect(oc.destination); cv.connect(hp).connect(wet).connect(oc.destination);
+  keys.forEach((k, i) => {
+    const src = oc.createBufferSource(), g = oc.createGain();
+    src.buffer = bufs[i]; g.gain.value = keys.length > 1 ? Math.pow(lanes[k].vol.value / 100, 1.5) : 1;
+    src.connect(g); g.connect(dry); g.connect(cv); src.start();
+  });
+  const out = await oc.startRendering();
+  let pk = 0; for (let c = 0; c < 2; c++) { const o = out.getChannelData(c); for (let i = 0; i < o.length; i++) pk = Math.max(pk, Math.abs(o[i])); }
+  if (pk > 0.89) for (let c = 0; c < 2; c++) { const o = out.getChannelData(c); for (let i = 0; i < o.length; i++) o[i] *= 0.89 / pk; }
   return out;
 }
-function save(which) {
-  const buf = which === "mix" ? mixBuffer() : bufferOf(which);
-  if (!buf) return;
+async function save(which) {
+  const keys = which === "mix" ? ["base", "third"] : [which];
+  if (!keys.every((k) => bufferOf(k))) return;
+  const buf = await renderMix(keys);
   const url = URL.createObjectURL(wavBlob(buf));
   const a = document.createElement("a"); a.href = url; a.download = "hum-" + which + ".wav";
   document.body.appendChild(a); a.click(); a.remove();
@@ -912,7 +1001,10 @@ function segment(id, key, after) {
   });
 }
 segment("#octSeg", "octave", rebuild);
-$("#room").addEventListener("change", () => { state.room = $("#room").value / 100; rebuild(); });
+segment("#pedSeg", "pedal", rebuild);
+const SPACE_HINT = { studio: "Dry studio, about 0.6 s of decay.", room: "Living room, about 1.2 s of decay.", hall: "Concert hall, about 2.4 s of decay.", cathedral: "Stone cathedral, about 5 s of decay." };
+segment("#revSeg", "space", () => { $("#revHint").textContent = SPACE_HINT[state.space]; applyReverb(true); });
+$("#revAmt").addEventListener("input", () => { state.amount = $("#revAmt").value / 100; $("#revOut").textContent = $("#revAmt").value + "%"; applyReverb(false); });
 $("#playAll").addEventListener("click", () => play(mixKeys(), 0));
 $("#stopBtn").addEventListener("click", stopPlayback);
 document.querySelectorAll("[data-solo]").forEach((b) => b.addEventListener("click", () => play([b.dataset.solo], 0)));
@@ -933,7 +1025,7 @@ new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawAll(); drawStrip(0); });
 new MutationObserver(() => { drawAll(); drawStrip(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-window.HumToPiano = { analyzeHum, synthHum, state, estimateKey, thirdInterval };
+window.HumToPiano = { analyzeHum, synthHum, state, estimateKey, thirdInterval, renderMix };
 drawStrip(0);
 loadSource(synthHum(), "Sample hum", true);
 </script>
