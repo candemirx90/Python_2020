@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rain &amp; Low</title>
+<meta name="description" content="Rain chance and lowest temperature for yesterday, today and tomorrow.">
+<meta name="theme-color" content="#e9f2fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1826" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rain &amp; Low">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: one narrow column; a header, three day "gauges" side by side, a quiet footer. */
+:root {
+  --bg: #e9f2fc;
+  --ink: #0b2440;
+  --sub: #5a7391;
+  --card: rgba(255, 255, 255, 0.55);
+  --now: #ffffff;
+  --line: rgba(11, 36, 64, 0.1);
+  --low: #2b7a8c;
+  --rain-likely: #0b5bd3;
+  --rain-possible: #3d86cf;
+  --rain-unlikely: #7a90a6;
+  --tube: rgba(11, 36, 64, 0.07);
+  --surface: #f5f9fe; /* opaque match for --card over --bg */
+  --trend: #00809a;  /* chart low line: --low with enough chroma to read as a colour */
+  --trend-high: #d2602a;
+  --band: rgba(11, 36, 64, 0.06);
+  --focus: #0b5bd3;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: "Figtree", -apple-system, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1826;
+    --ink: #eef4fb;
+    --sub: #8ea4bd;
+    --card: rgba(255, 255, 255, 0.07);
+    --now: rgba(255, 255, 255, 0.14);
+    --line: rgba(238, 244, 251, 0.12);
+    --low: #7fd3e3;
+    --rain-likely: #5aa7ff;
+    --rain-possible: #8cc2f5;
+    --rain-unlikely: #8ea4bd;
+    --tube: rgba(255, 255, 255, 0.08);
+    --surface: #1e2835;
+    --trend: #22abc8;
+    --trend-high: #e8783e;
+    --band: rgba(255, 255, 255, 0.06);
+    --focus: #8cc2f5;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 var(--text);
+  padding-top: max(20px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Header */
+.top { display: flex; align-items: center; gap: 10px; }
+.place {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: 0; padding: 4px 0; text-align: left;
+}
+.place svg { flex: none; width: 14px; height: 14px; fill: var(--sub); }
+.place-name {
+  font: 700 1.25rem/1.2 var(--display);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.place .chev { width: 12px; height: 12px; }
+.stamp { color: var(--sub); font-size: 0.8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stamp.offline { color: var(--rain-possible); font-weight: 600; }
+.icon-btn {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--card); border: 1px solid var(--line);
+}
+.icon-btn svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.icon-btn.spin svg { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lang {
+  flex: none; height: 36px; padding: 0 10px; border-radius: 18px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em;
+}
+
+/* Place picker */
+.picker {
+  background: var(--now); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.picker form { display: flex; gap: 8px; }
+.picker input {
+  flex: 1; min-width: 0; height: 40px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+}
+.btn {
+  height: 40px; padding: 0 14px; border-radius: 10px; border: 0;
+  background: var(--rain-likely); color: #fff; font-weight: 600;
+}
+@media (prefers-color-scheme: dark) { .btn { color: #0d1826; } }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 8px; }
+.btn.ghost svg { width: 14px; height: 14px; fill: var(--ink); }
+.results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.results button {
+  width: 100%; text-align: left; background: none; border: 0;
+  padding: 9px 4px; border-top: 1px solid var(--line);
+}
+.results small { color: var(--sub); margin-left: 6px; }
+.hint { color: var(--sub); font-size: 0.8125rem; margin: 0; }
+.hint code { white-space: nowrap; font-size: 0.75rem; }
+
+/* Day gauges */
+.days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.day {
+  min-width: 0;
+  background: var(--card); border: 1px solid transparent; border-radius: 18px;
+  padding: 14px 8px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-align: center;
+}
+.day.today { background: var(--now); border-color: var(--line); box-shadow: 0 6px 24px -14px rgba(11, 36, 64, 0.35); }
+.day-label { font-weight: 600; font-size: 0.9375rem; color: var(--sub); }
+.day.today .day-label { color: var(--ink); }
+.day-date { font-size: 0.8125rem; color: var(--sub); }
+
+.gauge {
+  position: relative; width: 30px; height: 86px; margin: 12px 0 10px;
+  border-radius: 15px; background: var(--tube); overflow: hidden;
+}
+.gauge::after { /* tick marks at 20% and 50%: the tier boundaries */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--line), var(--line)) left 0 bottom 20% / 9px 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) left 0 bottom 50% / 9px 1px no-repeat;
+}
+.gauge i {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--p, 0%); background: var(--c);
+  border-radius: 0 0 15px 15px;
+  transition: height 0.6s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { .gauge i { transition: none; } .icon-btn.spin svg { animation: none; } }
+
+.pop { font: 700 1.75rem/1 var(--display); color: var(--c); font-variant-numeric: tabular-nums; }
+.tier { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--c); margin-top: 4px; }
+.mm { font-size: 0.8125rem; color: var(--sub); min-height: 1.2em; font-variant-numeric: tabular-nums; }
+.low {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); width: 80%;
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  font: 700 1.5rem/1 var(--display); font-variant-numeric: tabular-nums;
+}
+.low svg { width: 14px; height: 14px; fill: none; stroke: var(--low); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.low-cap { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sub); margin-top: 4px; }
+
+/* Message state */
+.message { background: var(--card); border-radius: 16px; padding: 18px; }
+.message h2 { margin: 0 0 4px; font: 700 1.0625rem/1.3 var(--display); }
+.message p { margin: 0; color: var(--sub); font-size: 0.875rem; overflow-wrap: anywhere; }
+
+/* Footer */
+footer { display: flex; flex-direction: column; gap: 8px; }
+
+/* Lowest-temperature trend */
+.trend { background: var(--surface); border-radius: 18px; padding: 14px 12px 6px; display: flex; flex-direction: column; gap: 4px; }
+.trend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding-inline: 4px; }
+.trend h2 { margin: 0; font: 600 0.9375rem/1.3 var(--text); }
+.trend-key { color: var(--sub); font-size: 0.75rem; display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.trend-key span { display: inline-flex; align-items: center; gap: 5px; }
+.trend-key svg { width: 20px; height: 4px; overflow: visible; }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.chart text { font-family: var(--text); font-variant-numeric: tabular-nums; }
+.tip {
+  position: absolute; transform: translate(-50%, -100%);
+  background: var(--ink); color: var(--bg);
+  font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+  pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--sub); font-size: 0.8125rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend b { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: inline-block; }
+.credit { color: var(--sub); font-size: 0.75rem; margin: 0; }
+.credit a { color: inherit; }
+
+.skeleton .pop, .skeleton .low span, .skeleton .mm, .skeleton .day-date { color: transparent; background: var(--tube); border-radius: 6px; }
+
+@media (max-width: 380px) {
+  .days { gap: 6px; }
+  .day { padding-inline: 4px; }
+  .pop { font-size: 1.5rem; }
+  .low { font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <button class="place" id="placeBtn" type="button" aria-expanded="false" aria-controls="picker">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.6 1.4 1.8 6.6c-.6.3-.6 1.2.1 1.4l5 1.3 1.3 5c.2.7 1.1.7 1.4.1L14.6 1.4Z"/></svg>
+      <span class="place-name" id="placeName">…</span>
+      <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--sub)"/></svg>
+    </button>
+    <span class="stamp" id="stamp"></span>
+    <button class="lang" id="langBtn" type="button"></button>
+    <button class="icon-btn" id="refreshBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
+    </button>
+  </header>
+
+  <section class="picker" id="picker" hidden>
+    <form id="searchForm" role="search">
+      <input id="searchInput" type="search" autocomplete="off" enterkeyhint="search">
+      <button class="btn" id="searchBtn" type="submit"></button>
+    </form>
+    <ul class="results" id="results"></ul>
+    <div><button class="btn ghost" id="locateBtn" type="button">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.6 1.4 1.8 6.6c-.6.3-.6 1.2.1 1.4l5 1.3 1.3 5c.2.7 1.1.7 1.4.1L14.6 1.4Z"/></svg>
+      <span id="locateLabel"></span>
+    </button></div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="days" id="days" aria-live="polite"></section>
+
+  <section class="trend" id="trend" hidden>
+    <div class="trend-head">
+      <h2 id="trendTitle"></h2>
+      <span class="trend-key" id="trendKey"></span>
+    </div>
+    <div class="chart" id="chart"></div>
+    <table class="sr-only" id="trendTable"></table>
+  </section>
+  <div id="message" hidden></div>
+
+  <footer>
+    <div class="legend" id="legend"></div>
+    <p class="credit" id="credit"></p>
+    <p class="credit" id="version"></p>
+    <p class="credit" id="errors" hidden></p>
+  </footer>
+</main>
+
+<script>
+"use strict"
+
+const VERSION = 6
+
+// Show script errors on the page, so a problem on a phone can be read off the screen
+function showError(msg) {
+  const box = document.getElementById("errors")
+  if (!box) return
+  box.hidden = false
+  box.textContent = (box.textContent ? box.textContent + " | " : "Error: ") + msg
+}
+window.addEventListener("error", e => showError(`${e.message} (line ${e.lineno})`))
+window.addEventListener("unhandledrejection", e => showError(String((e.reason && e.reason.message) || e.reason)))
+
+// ---- Settings -------------------------------------------------------
+const FALLBACK = { lat: 41.0082, lon: 28.9784, name: "İstanbul" } // used if location is unavailable
+const REFRESH_MS = 30 * 60 * 1000
+// Pin a fixed place with the URL: ?lat=39.93&lon=32.86  (add &lang=tr for Turkish)
+// ---------------------------------------------------------------------
+
+const TEXT = {
+  en: {
+    long: ["Yesterday", "Today", "Tomorrow"], here: "Your location", upd: "Updated", off: "Offline",
+    fail: "Couldn't load the weather", lowest: "Lowest", tiers: ["Likely", "Possible", "Unlikely"],
+    legend: ["Likely ≥ 50%", "Possible 20–49%", "Unlikely < 20%"],
+    search: "Search", searchPh: "City or town", locate: "Use my location", none: "No places found",
+    hint: ["You can also pin a place with the link", "?lat=39.93&lon=32.86"],
+    denied: "Location is off, so this shows your last place.", refresh: "Refresh", change: "Change place",
+    credit: "Rain chance is the day's highest hourly probability. Weather data:",
+    trend: "Temperature, 6 days", high: "High", low: "Low", forecast: "Forecast", day: "Day",
+    noTrend: "The chart appears after the next update.", noTrendOffline: "Offline: the chart appears once the weather loads again.", version: "Version",
+  },
+  tr: {
+    long: ["Dün", "Bugün", "Yarın"], here: "Konumun", upd: "Güncel", off: "Çevrimdışı",
+    fail: "Hava durumu alınamadı", lowest: "En düşük", tiers: ["Yüksek", "Olası", "Düşük"],
+    legend: ["Yüksek ≥ %50", "Olası %20–49", "Düşük < %20"],
+    search: "Ara", searchPh: "Şehir veya ilçe", locate: "Konumumu kullan", none: "Yer bulunamadı",
+    hint: ["Bir yeri bağlantıyla da sabitleyebilirsin", "?lat=39.93&lon=32.86"],
+    denied: "Konum kapalı, son kullanılan yer gösteriliyor.", refresh: "Yenile", change: "Yeri değiştir",
+    credit: "Yağış ihtimali, günün en yüksek saatlik olasılığıdır. Hava verisi:",
+    trend: "Sıcaklık, 6 gün", high: "En yüksek", low: "En düşük", forecast: "Tahmin", day: "Gün",
+    noTrend: "Grafik bir sonraki güncellemede görünecek.", noTrendOffline: "Çevrimdışı: hava durumu yüklenince grafik görünecek.", version: "Sürüm",
+  },
+}
+
+// ---- Storage (never required) --------------------------------------
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k) } catch (e) {} },
+}
+const CACHE = "rain-and-low.data"
+const PIN = "rain-and-low.pin"
+const LANG_KEY = "rain-and-low.lang"
+
+const params = new URLSearchParams(location.search)
+let LANG = params.get("lang") || store.get(LANG_KEY) || (navigator.language || "en").slice(0, 2)
+if (!TEXT[LANG]) LANG = "en"
+let T = TEXT[LANG]
+
+// ---- Formatting -----------------------------------------------------
+const dec = s => (LANG === "tr" ? s.replace(".", ",") : s)
+const pct = p => (p == null ? "–" : LANG === "tr" ? `%${Math.round(p)}` : `${Math.round(p)}%`)
+const deg = t => (t == null ? "–" : `${Math.round(t) || 0}°`)
+const mm = m => (m == null ? "" : `${m < 0.05 ? "0" : dec(m < 10 ? m.toFixed(1) : String(Math.round(m)))} mm`)
+const tierOf = p => (p == null ? -1 : p >= 50 ? 0 : p >= 20 ? 1 : 2)
+const tierVar = i => ["--rain-likely", "--rain-possible", "--rain-unlikely"][i] || "--sub"
+const weekday = iso => {
+  const d = new Date(`${iso}T12:00:00`)
+  return `${new Intl.DateTimeFormat(LANG, { weekday: "short" }).format(d)} ${d.getDate()}`
+}
+const clock = ms => new Intl.DateTimeFormat(LANG, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms))
+
+// ---- Data -----------------------------------------------------------
+async function fetchJSON(url) {
+  const r = await fetch(url)
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.reason || `HTTP ${r.status}`)
+  return j
+}
+
+function currentPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error("Geolocation unavailable"))
+    navigator.geolocation.getCurrentPosition(
+      p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
+      reject,
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 15 * 60 * 1000 },
+    )
+  })
+}
+
+let locationNote = ""
+async function getPlace() {
+  const lat = parseFloat(params.get("lat")), lon = parseFloat(params.get("lon"))
+  if (Number.isFinite(lat) && Number.isFinite(lon)) return { lat, lon, name: params.get("name") || null, fixed: true }
+  const pin = store.get(PIN)
+  if (pin) return pin
+  try {
+    locationNote = ""
+    return await currentPosition()
+  } catch (e) {
+    locationNote = T.denied
+    const c = store.get(CACHE)
+    return c && c.place && !c.place.pinned ? c.place : FALLBACK
+  }
+}
+
+async function placeName(place) {
+  if (place.name) return place.name
+  try {
+    const a = await fetchJSON("https://api.bigdatacloud.net/data/reverse-geocode-client"
+      + `?latitude=${place.lat}&longitude=${place.lon}&localityLanguage=${LANG}`)
+    return a.city || a.locality || a.principalSubdivision || null
+  } catch (e) {
+    return null
+  }
+}
+
+async function getWeather() {
+  const place = await getPlace()
+  try {
+    const j = await fetchJSON("https://api.open-meteo.com/v1/forecast"
+      + `?latitude=${place.lat.toFixed(3)}&longitude=${place.lon.toFixed(3)}`
+      + "&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max,precipitation_sum"
+      + "&past_days=2&forecast_days=4&timezone=auto")
+    if (!j.daily || !j.daily.time) throw new Error(j.reason || "No data")
+    const d = j.daily
+    const col = k => d[k] || []
+    const data = {
+      place: { lat: place.lat, lon: place.lon, name: await placeName(place), pinned: !!place.pinned },
+      at: Date.now(),
+      // d.time runs from the day before yesterday (0) to three days after today (5)
+      days: d.time.slice(1, 4).map((date, j) => ({
+        date,
+        pop: col("precipitation_probability_max")[j + 1],
+        low: col("temperature_2m_min")[j + 1],
+        mm: col("precipitation_sum")[j + 1],
+      })),
+      trend: d.time.map((date, i) => ({ date, low: col("temperature_2m_min")[i], high: col("temperature_2m_max")[i] })),
+      todayIndex: 2,
+    }
+    if (!place.fixed) store.set(CACHE, data)
+    return data
+  } catch (e) {
+    const c = store.get(CACHE)
+    if (c) return { ...c, offline: true }
+    throw e
+  }
+}
+
+// ---- Rendering ------------------------------------------------------
+const $ = id => document.getElementById(id)
+const el = (tag, cls, txt) => {
+  const n = document.createElement(tag)
+  if (cls) n.className = cls
+  if (txt != null) n.textContent = txt
+  return n
+}
+const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg>'
+
+function staticText() {
+  document.documentElement.lang = LANG
+  $("langBtn").textContent = LANG === "en" ? "TR" : "EN"
+  $("langBtn").setAttribute("aria-label", LANG === "en" ? "Türkçe" : "English")
+  $("refreshBtn").setAttribute("aria-label", T.refresh)
+  $("version").textContent = `${T.version} ${VERSION}`
+  $("refreshBtn").title = T.refresh
+  $("placeBtn").title = T.change
+  $("searchInput").placeholder = T.searchPh
+  $("searchInput").setAttribute("aria-label", T.searchPh)
+  $("searchBtn").textContent = T.search
+  $("locateLabel").textContent = T.locate
+  $("hint").replaceChildren(T.hint[0] + ": ", el("code", null, T.hint[1]))
+  const lg = $("legend")
+  lg.replaceChildren(...T.legend.map((s, i) => {
+    const sp = el("span")
+    const dot = el("b")
+    dot.style.setProperty("--c", `var(${tierVar(i)})`)
+    sp.append(dot, s)
+    return sp
+  }))
+  const cr = $("credit")
+  cr.replaceChildren(T.credit + " ")
+  const a = el("a", null, "Open-Meteo")
+  a.href = "https://open-meteo.com/"
+  a.target = "_blank"
+  a.rel = "noopener"
+  cr.append(a)
+}
+
+function renderSkeleton() {
+  $("days").replaceChildren(...[0, 1, 2].map(i => dayCard({ date: null, pop: null, low: null, mm: null }, i, true)))
+}
+
+function dayCard(d, i, skeleton) {
+  const c = el("article", "day" + (i === 1 ? " today" : "") + (skeleton ? " skeleton" : ""))
+  const t = tierOf(d.pop)
+  c.style.setProperty("--c", `var(${tierVar(t)})`)
+  c.append(el("div", "day-label", T.long[i]))
+  c.append(el("div", "day-date", d.date ? weekday(d.date) : "Mon 1"))
+  const g = el("div", "gauge")
+  g.setAttribute("aria-hidden", "true")
+  const fill = el("i")
+  g.append(fill)
+  c.append(g)
+  requestAnimationFrame(() => fill.style.setProperty("--p", `${Math.max(0, Math.min(100, d.pop || 0))}%`))
+  c.append(el("div", "pop", skeleton ? "00%" : pct(d.pop)))
+  c.append(el("div", "tier", t >= 0 ? T.tiers[t] : " "))
+  c.append(el("div", "mm", skeleton ? "0.0 mm" : mm(d.mm) || " "))
+  const low = el("div", "low")
+  low.innerHTML = ARROW
+  low.append(el("span", null, skeleton ? "00°" : deg(d.low)))
+  c.append(low)
+  c.append(el("div", "low-cap", T.lowest))
+  c.setAttribute("aria-label", skeleton ? T.long[i]
+    : `${T.long[i]}: ${pct(d.pop)}, ${mm(d.mm)}, ${T.lowest} ${deg(d.low)}`)
+  return c
+}
+
+let data = null
+let lastError = null
+
+function render() {
+  staticText()
+  const msg = $("message")
+  if (!data) {
+    $("placeName").textContent = T.here
+    $("stamp").textContent = ""
+    if (lastError) {
+      $("days").replaceChildren()
+      msg.hidden = false
+      msg.className = "message"
+      msg.replaceChildren(el("h2", null, T.fail), el("p", null, String((lastError && lastError.message) || lastError)))
+    }
+    return
+  }
+  msg.hidden = true
+  $("placeName").textContent = data.place.name || T.here
+  document.title = `${data.place.name || T.here} · Rain & Low`
+  const st = $("stamp")
+  st.textContent = `${data.offline ? T.off : T.upd} ${clock(data.at)}`
+  st.classList.toggle("offline", !!data.offline)
+  $("days").replaceChildren(...data.days.map((d, i) => dayCard(d, i, false)))
+  drawTrend()
+  if (locationNote && !data.offline) {
+    msg.hidden = false
+    msg.className = "hint"
+    msg.textContent = locationNote
+  }
+}
+
+let loading = false
+async function load() {
+  if (loading) return
+  loading = true
+  $("refreshBtn").classList.add("spin")
+  try {
+    data = await getWeather()
+    lastError = null
+  } catch (e) {
+    lastError = e
+  }
+  loading = false
+  $("refreshBtn").classList.remove("spin")
+  render()
+}
+
+// ---- Trend chart ----------------------------------------------------
+const SVGNS = "http://www.w3.org/2000/svg"
+function svg(tag, attrs, parent) {
+  const n = document.createElementNS(SVGNS, tag)
+  for (const k in attrs) n.setAttribute(k, attrs[k])
+  if (parent) parent.append(n)
+  return n
+}
+
+function trendKey() {
+  const k = $("trendKey")
+  const item = (label, color, dash) => {
+    const sp = el("span")
+    const g = svg("svg", { viewBox: "0 0 20 4", "aria-hidden": "true" })
+    svg("line", { x1: 1, y1: 2, x2: 19, y2: 2, stroke: color, "stroke-width": 2, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": "3 4" } : {}) }, g)
+    sp.append(g, label)
+    return sp
+  }
+  k.replaceChildren(item(T.high, "var(--trend-high)"), item(T.low, "var(--trend)"), item(T.forecast, "var(--sub)", true))
+}
+
+function drawTrend() {
+  try {
+    drawTrendChart()
+  } catch (e) {
+    $("trend").hidden = false
+    $("chart").replaceChildren(el("p", "hint", `Chart error: ${e.message}`))
+    showError(`chart: ${e.message}`)
+  }
+}
+
+function drawTrendChart() {
+  const box = $("trend")
+  const tr = data && data.trend
+  const ok = p => p.low != null && p.high != null
+  const pts = (tr || []).map((p, i) => ({ ...p, i })).filter(ok)
+  if (!tr || pts.length < 2) {
+    // Saved forecasts from older versions have no chart data; say so instead of showing nothing
+    box.hidden = false
+    $("trendTitle").textContent = T.trend
+    $("trendKey").replaceChildren()
+    $("chart").replaceChildren(el("p", "hint", data && data.offline ? T.noTrendOffline : T.noTrend))
+    return
+  }
+  box.hidden = false
+  $("trendTitle").textContent = T.trend
+  trendKey()
+
+  const ti = data.todayIndex
+  const label = i => (i === ti ? T.long[1] : weekday(tr[i].date))
+  const wrap = $("chart")
+  const W = Math.max(260, Math.round(wrap.clientWidth || 320))
+  const H = 210
+  const padL = 32, padR = 22, padT = 26, padB = 48
+
+  // y scale on round steps that always include the data
+  const vmin = Math.min(...pts.map(p => p.low)), vmax = Math.max(...pts.map(p => p.high))
+  const step = [1, 2, 5, 10].find(s => (Math.ceil(vmax / s) - Math.floor(vmin / s)) <= 6) || 10
+  const lo = Math.floor(vmin / step) * step
+  const hi = Math.max(Math.ceil(vmax / step) * step, lo + step)
+  const n = tr.length
+  const x = i => padL + (i * (W - padL - padR)) / (n - 1)
+  const y = v => padT + ((hi - v) / (hi - lo)) * (H - padT - padB)
+  const xy = (p, k) => `${x(p.i).toFixed(1)},${y(p[k]).toFixed(1)}`
+
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": T.trend })
+
+  // grid and y labels; 0° (freezing) gets a dotted, slightly stronger line
+  for (let v = lo; v <= hi; v += step) {
+    const freeze = v === 0
+    svg("line", {
+      x1: padL, x2: W - padR, y1: y(v), y2: y(v),
+      stroke: freeze ? "var(--sub)" : "var(--line)", "stroke-width": 1,
+      ...(freeze ? { "stroke-dasharray": "2 3", "stroke-opacity": 0.6 } : {}),
+    }, root)
+    svg("text", { x: padL - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--sub)" }, root).textContent = `${v}°`
+  }
+
+  // band between each day's high and low
+  const band = pts.map(p => xy(p, "high")).concat(pts.slice().reverse().map(p => xy(p, "low")))
+  svg("polygon", { points: band.join(" "), fill: "var(--band)" }, root)
+
+  // lines: solid up to today, dashed for the forecast
+  const seg = (k, color, dash) => {
+    const a = pts.filter(p => (dash ? p.i >= ti : p.i <= ti))
+    if (a.length < 2) return
+    svg("polyline", {
+      points: a.map(p => xy(p, k)).join(" "),
+      fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+      ...(dash ? { "stroke-dasharray": "4 5" } : {}),
+    }, root)
+  }
+  for (const [k, c] of [["high", "var(--trend-high)"], ["low", "var(--trend)"]]) { seg(k, c, false); seg(k, c, true) }
+
+  // crosshair (shown on hover / tap)
+  const cross = svg("line", { y1: padT - 10, y2: H - padB, stroke: "var(--sub)", "stroke-opacity": 0.45, "stroke-width": 1, visibility: "hidden" }, root)
+
+  // points, with a surface ring so they stand off the band
+  pts.forEach(p => {
+    const r = p.i === ti ? 5.5 : 4
+    svg("circle", { cx: x(p.i), cy: y(p.high), r, fill: "var(--trend-high)", stroke: "var(--surface)", "stroke-width": 2 }, root)
+    svg("circle", { cx: x(p.i), cy: y(p.low), r, fill: "var(--trend)", stroke: "var(--surface)", "stroke-width": 2 }, root)
+  })
+
+  // value labels on every point: highs above, lows below
+  const put = (i, k) => {
+    const v = tr[i][k]
+    svg("text", {
+      // first and last days anchor inward so they stay clear of the axis labels and the edge
+      x: x(i) + (i === 0 ? -4 : i === n - 1 ? 4 : 0),
+      "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle",
+      y: k === "high" ? y(v) - 11 : y(v) + 19,
+      "font-size": i === ti ? 13 : 11.5, "font-weight": i === ti ? 700 : 600, fill: i === ti ? "var(--ink)" : "var(--sub)",
+    }, root).textContent = deg(v)
+  }
+  pts.forEach(p => { put(p.i, "high"); put(p.i, "low") })
+
+  // day labels
+  tr.forEach((p, i) => {
+    svg("text", {
+      x: x(i), y: H - 14, "text-anchor": "middle", "font-size": 11,
+      "font-weight": i === ti ? 700 : 400, fill: i === ti ? "var(--ink)" : "var(--sub)",
+    }, root).textContent = label(i)
+  })
+
+  // hover / tap: nearest day
+  const tip = el("div", "tip")
+  tip.hidden = true
+  const hit = svg("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" }, root)
+  const show = e => {
+    const r = root.getBoundingClientRect()
+    const px = ((e.clientX - r.left) / r.width) * W
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - padL) / (W - padL - padR)) * (n - 1))))
+    const p = tr[i]
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i))
+    cross.setAttribute("visibility", "visible")
+    tip.textContent = `${weekday(p.date)} · ↑${deg(p.high)} ↓${deg(p.low)}`
+    tip.style.left = `${Math.max(64, Math.min(r.width - 64, (x(i) / W) * r.width))}px`
+    tip.style.top = `${((p.high == null ? padT : y(p.high)) / H) * r.height - 12}px`
+    tip.hidden = false
+  }
+  const hide = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden") }
+  hit.addEventListener("pointermove", show)
+  hit.addEventListener("pointerdown", show)
+  hit.addEventListener("pointerleave", hide)
+
+  wrap.replaceChildren(root, tip)
+
+  // table for screen readers
+  const tb = $("trendTable")
+  const head = el("tr")
+  head.append(el("th", null, T.day), el("th", null, T.high), el("th", null, T.low))
+  tb.replaceChildren(el("caption", null, T.trend), head, ...tr.map((p, i) => {
+    const row = el("tr")
+    row.append(el("td", null, `${label(i)} (${weekday(p.date)})`), el("td", null, deg(p.high)), el("td", null, deg(p.low)))
+    return row
+  }))
+}
+
+let resizeFrame = 0
+let lastWidth = 0
+new ResizeObserver(([e]) => {
+  const w = Math.round(e.contentRect.width)
+  if (!data || w === lastWidth) return
+  lastWidth = w
+  cancelAnimationFrame(resizeFrame)
+  resizeFrame = requestAnimationFrame(drawTrend)
+}).observe($("chart"))
+
+// ---- Place picker ---------------------------------------------------
+function togglePicker(open) {
+  const p = $("picker")
+  p.hidden = open == null ? !p.hidden : !open
+  $("placeBtn").setAttribute("aria-expanded", String(!p.hidden))
+  if (!p.hidden) $("searchInput").focus()
+}
+
+async function search(q) {
+  const list = $("results")
+  list.replaceChildren()
+  if (!q.trim()) return
+  try {
+    const j = await fetchJSON("https://geocoding-api.open-meteo.com/v1/search"
+      + `?name=${encodeURIComponent(q.trim())}&count=6&language=${LANG}&format=json`)
+    const rs = j.results || []
+    if (!rs.length) return list.append(el("li", "hint", T.none))
+    rs.forEach(r => {
+      const li = el("li")
+      const b = el("button")
+      b.type = "button"
+      b.append(r.name, el("small", null, [r.admin1, r.country].filter(Boolean).join(", ")))
+      b.addEventListener("click", () => {
+        store.set(PIN, { lat: r.latitude, lon: r.longitude, name: r.name, pinned: true })
+        list.replaceChildren()
+        $("searchInput").value = ""
+        togglePicker(false)
+        load()
+      })
+      li.append(b)
+      list.append(li)
+    })
+  } catch (e) {
+    list.append(el("li", "hint", String(e.message || e)))
+  }
+}
+
+// ---- Wire up --------------------------------------------------------
+$("placeBtn").addEventListener("click", () => togglePicker())
+$("refreshBtn").addEventListener("click", load)
+$("langBtn").addEventListener("click", () => {
+  LANG = LANG === "en" ? "tr" : "en"
+  T = TEXT[LANG]
+  store.set(LANG_KEY, LANG)
+  if (data && !data.place.pinned) data.place.name = null // re-resolve the name in the new language
+  render()
+  load()
+})
+$("searchForm").addEventListener("submit", e => { e.preventDefault(); search($("searchInput").value) })
+$("locateBtn").addEventListener("click", () => {
+  store.del(PIN)
+  if (params.has("lat")) { location.search = LANG === "en" ? "" : `?lang=${LANG}`; return }
+  togglePicker(false)
+  load()
+})
+document.addEventListener("keydown", e => { if (e.key === "Escape") togglePicker(false) })
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && (!data || Date.now() - data.at > REFRESH_MS)) load()
+})
+setInterval(() => { if (!document.hidden) load() }, REFRESH_MS)
+
+// Show the last forecast immediately, then refresh it
+const cached = store.get(CACHE)
+if (cached && !params.has("lat")) { data = { ...cached, offline: false }; render() }
+else { staticText(); renderSkeleton() }
+load()
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {})
+}
+</script>
+</body>
+</html>
