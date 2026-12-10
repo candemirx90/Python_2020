@@ -129,5 +129,5 @@ Kaynak: <son URL>
 ## Sorun giderme
 
 - `ERR_TUNNEL_CONNECTION_FAILED` / proxy 403: Ortamın ağ ayarlarında `www.hepsiburada.com` izinli değil. Bulut oturumunda ortamın izinli host listesine `www.hepsiburada.com` (gerekirse `hepsiburada.com`) eklenmeli; kullanıcıya bunu söyle.
-- Bot / "Erişim engellendi" sayfası: Birkaç saniye bekleyip bir kez yeniden dene; sürerse kullanıcıya bildir, başka siteye geçme.
+- Sayfa başlığı **"Hepsiburada | Güvenlik"**, HTTP 403 ya da `HBBlockandCaptcha` iframe'i: Hepsiburada'nın bot koruması IP'yi engelliyor (bulut/veri merkezi IP'lerinde olur). Captcha'yı aşmaya çalışma, başka siteye geçme. Kullanıcıya skill'i kendi bilgisayarında (Claude masaüstü / yerel Claude Code ile Playwright MCP) ya da Claude in Chrome ile çalıştırmasını söyle; ev/ofis bağlantısında site normal açılır.
 - MCP yoksa: `node .claude/skills/hepsiburada-cok-degerlendirilen/scripts/hb_cok_degerlendirilen.js "telefon tutucu" 20` aynı akışı Playwright (Node) ile çalıştırır ve JSON basar (`npm i playwright` gerekir).
