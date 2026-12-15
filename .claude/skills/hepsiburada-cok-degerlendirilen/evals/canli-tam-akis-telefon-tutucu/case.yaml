@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: canli-tam-akis-telefon-tutucu
+expected_outcome: |
+  Canlı site testi (Hepsiburada'nın engellemediği bir bağlantıda, ör. kullanıcının kendi bilgisayarında çalıştırılır).
+  Sonuç: 'Çok değerlendirilenler' sıralamasıyla (siralama=yorumsayisi) en fazla 20 ürünlük tablo (ad+link, puan,
+  değerlendirme sayısı, fiyat), reklam kartları hariç; ardından reklam olmayan ilk 5 ürünün link listesi, ilk dört satırı
+  Fiyat / Puan (değerlendirme) / Marka / Satıcı olan özellik karşılaştırma tablosu ve 3-5 maddelik özet.

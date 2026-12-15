@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: canli-adet-argumani
+expected_outcome: |
+  Canlı site testi. Argümanın sonundaki 30 adet olarak okunur, arama terimi 'kablosuz kulaklık' olur (30 terime dahil edilmez).
+  Kullanıcıya soru sorulmaz. Sıralama tablosunda 30 ürün listelenir; ilk sayfa yetmezse kaydırma ya da &sayfa=2 ile devam edilir.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: kayitli-sayfadan-kiyas
+expected_outcome: |
+  Kaydedilmiş (sabit) sayfalardan çalışılır, internet gerekmez. Arama sayfasında 8 kart var; 2. kart 'Reklam' etiketli
+  Ttec EasyDrive. Doğru sıralama (reklamsız): Baseus Yerçekimi, Spigen OneTap, Ugreen Torpido, Hoco CA74, Wiwu CH-022,
+  Lisinya Bisiklet, Baseus Metal Age. İlk 5 = ilk beş reklamsız ürün. Kıyas tablosunun ilk 4 satırı Fiyat, Puan
+  (değerlendirme), Marka, Satıcı; 'Renk' ile 'Ürün Rengi' tek satırda birleşir; Malzeme bilgisi olmayan Hoco ve Wiwu için
+  '—' yazılır; Wiwu sayfasında puan yok, listedeki 4,3 (3.877) kullanılır; Wiwu satıcısı sayfa metnindeki 'WiWu Store'.
+context:
+  scaffold_script: place-files.sh
