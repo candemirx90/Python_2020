@@ -6,3 +6,6 @@ venv/
 .claude/settings.local.json
 designs/
 .playwright-mcp/
+
+# Archify Code Analysis output (contains source excerpts; keep local)
+.archify/analysis-*/
