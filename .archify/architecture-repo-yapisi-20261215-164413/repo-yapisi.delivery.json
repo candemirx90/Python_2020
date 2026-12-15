@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6722a5c4-5d62-4662-ac53-7908f07ba8f0",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/user/Python_2020/.archify/architecture-repo-yapisi-20261215-164413/candidate.json",
+  "output": "/home/user/Python_2020/.archify/architecture-repo-yapisi-20261215-164413/repo-yapisi.html",
+  "specification": {
+    "sha256": "4a223f09b97efe0579d321ab3dff6282a131ff4b4980700368fd16f4c602ff2c",
+    "bytes": 9410
+  },
+  "artifact": {
+    "sha256": "20109cec41785cfbbb1fda77a315773e47e6b9919b051a0bb04619a73a17592e",
+    "bytes": 967029
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Python_2020 reposunun yapısı",
+    "output": ".archify/architecture-repo-yapisi-20261215-164413/repo-yapisi.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/candemirx90/Python_2020",
+      "revision": "be063759ac69d74129c045422ded202191c7d4ee"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "kullanici",
+      "type": "external",
+      "label": "Sen",
+      "sublabel": "isteği yazar",
+      "pos": [
+        40,
+        130
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "claude",
+      "type": "frontend",
+      "label": "Claude Code",
+      "sublabel": "skill'leri ve MCP'leri yükler",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "end_line": 18
+        },
+        {
+          "path": ".mcp.json",
+          "line": 1,
+          "end_line": 3
+        }
+      ],
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        140,
+        120
+      ]
+    },
+    {
+      "id": "muhendislik",
+      "type": "backend",
+      "label": "Mühendislik skill'leri",
+      "sublabel": "36 skill · pompa, akışkan, CFD/FEA",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 9
+        },
+        {
+          "path": "docs/engineering-skills/manifest.json"
+        }
+      ],
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "freecadajan",
+      "type": "backend",
+      "label": "FreeCAD tasarım ajanı",
+      "sublabel": "4 skill · onaylı CAD ve FEA",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 10
+        },
+        {
+          "path": "README.md",
+          "line": 61,
+          "end_line": 62
+        }
+      ],
+      "pos": [
+        300,
+        310
+      ],
+      "size": [
+        200,
+        150
+      ]
+    },
+    {
+      "id": "texttocad",
+      "type": "backend",
+      "label": "text-to-cad",
+      "sublabel": "8 skill · build123d, FEA, çizim",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 11
+        },
+        {
+          "path": "README.md",
+          "line": 69,
+          "end_line": 71
+        }
+      ],
+      "pos": [
+        300,
+        490
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "last30days",
+      "type": "backend",
+      "label": "last30days",
+      "sublabel": "son 30 gün araştırması",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12
+        }
+      ],
+      "pos": [
+        300,
+        130
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "hepsiburada",
+      "type": "backend",
+      "label": "Hepsiburada skill'i",
+      "sublabel": "çok değerlendirilenler + kıyas",
+      "sources": [
+        {
+          "path": ".claude/skills/hepsiburada-cok-degerlendirilen/SKILL.md",
+          "line": 1,
+          "end_line": 5
+        },
+        {
+          "path": ".claude/skills/hepsiburada-cok-degerlendirilen/evals"
+        }
+      ],
+      "pos": [
+        300,
+        580
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "archify",
+      "type": "backend",
+      "label": "Archify",
+      "sublabel": "diyagram ve açıklama sayfası",
+      "sources": [
+        {
+          "path": ".claude/skills/archify/SKILL.md",
+          "line": 1,
+          "end_line": 3
+        }
+      ],
+      "pos": [
+        300,
+        220
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "mechmcp",
+      "type": "backend",
+      "label": "mechanical-design MCP",
+      "sublabel": "uvx · durum, doğrulama, FEA",
+      "tag": "MCP",
+      "sources": [
+        {
+          "path": ".mcp.json",
+          "line": 3,
+          "end_line": 14
+        },
+        {
+          "path": "README.md",
+          "line": 56,
+          "end_line": 59
+        }
+      ],
+      "pos": [
+        640,
+        310
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "freecadmcp",
+      "type": "backend",
+      "label": "freecad MCP",
+      "sublabel": "uvx · canlı CAD düzenleme",
+      "tag": "MCP",
+      "sources": [
+        {
+          "path": ".mcp.json",
+          "line": 15,
+          "end_line": 22
+        }
+      ],
+      "pos": [
+        640,
+        400
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "freecad",
+      "type": "external",
+      "label": "FreeCAD 1.1.3",
+      "sublabel": "MCP eklentisi, RPC sunucusu",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 39,
+          "end_line": 43
+        }
+      ],
+      "pos": [
+        960,
+        400
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "cadcli",
+      "type": "external",
+      "label": "cad CLI 0.11.17",
+      "sublabel": "uv tool · model, dışa aktarım",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 71,
+          "end_line": 75
+        }
+      ],
+      "pos": [
+        640,
+        490
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "modeller",
+      "type": "database",
+      "label": "models/",
+      "sublabel": "repoda · l_bracket.py → STEP, DXF",
+      "sources": [
+        {
+          "path": "models/l_bracket.py",
+          "line": 1,
+          "end_line": 10
+        },
+        {
+          "path": "models/l_bracket.py",
+          "line": 60,
+          "end_line": 68
+        },
+        {
+          "path": "models/exports"
+        }
+      ],
+      "pos": [
+        960,
+        490
+      ],
+      "size": [
+        170,
+        60
+      ]
+    },
+    {
+      "id": "playwrightmcp",
+      "type": "backend",
+      "label": "Playwright MCP",
+      "sublabel": "npx · başsız tarayıcı",
+      "tag": "MCP",
+      "sources": [
+        {
+          "path": ".mcp.json",
+          "line": 24,
+          "end_line": 34
+        },
+        {
+          "path": ".claude/skills/hepsiburada-cok-degerlendirilen/SKILL.md",
+          "line": 30,
+          "end_line": 33
+        }
+      ],
+      "pos": [
+        640,
+        580
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "hbsite",
+      "type": "external",
+      "label": "hepsiburada.com",
+      "sublabel": "bulut IP'lerine 403",
+      "sources": [
+        {
+          "path": ".claude/skills/hepsiburada-cok-degerlendirilen/SKILL.md",
+          "line": 214
+        }
+      ],
+      "pos": [
+        960,
+        580
+      ],
+      "size": [
+        170,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": ".claude/skills (bu repo)",
+      "wraps": [
+        "muhendislik",
+        "last30days",
+        "archify",
+        "freecadajan",
+        "texttocad",
+        "hepsiburada"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "istek",
+      "from": "kullanici",
+      "to": "claude",
+      "label": "istek",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-muh",
+      "from": "claude",
+      "to": "muhendislik"
+    },
+    {
+      "id": "c-fc",
+      "from": "claude",
+      "to": "freecadajan"
+    },
+    {
+      "id": "c-t2c",
+      "from": "claude",
+      "to": "texttocad"
+    },
+    {
+      "id": "c-l30",
+      "from": "claude",
+      "to": "last30days"
+    },
+    {
+      "id": "c-hb",
+      "from": "claude",
+      "to": "hepsiburada"
+    },
+    {
+      "id": "c-arc",
+      "from": "claude",
+      "to": "archify"
+    },
+    {
+      "id": "fc-mech",
+      "from": "freecadajan",
+      "to": "mechmcp",
+      "label": "doğrulama, FEA"
+    },
+    {
+      "id": "fc-fcmcp",
+      "from": "freecadajan",
+      "to": "freecadmcp",
+      "label": "CAD düzenle"
+    },
+    {
+      "id": "fcmcp-fc",
+      "from": "freecadmcp",
+      "to": "freecad",
+      "label": "RPC"
+    },
+    {
+      "id": "t2c-cli",
+      "from": "texttocad",
+      "to": "cadcli",
+      "label": "cad komutları"
+    },
+    {
+      "id": "cli-models",
+      "from": "cadcli",
+      "to": "modeller",
+      "label": "STEP / DXF"
+    },
+    {
+      "id": "hb-pw",
+      "from": "hepsiburada",
+      "to": "playwrightmcp",
+      "label": "tarayıcı araçları"
+    },
+    {
+      "id": "pw-site",
+      "from": "playwrightmcp",
+      "to": "hbsite",
+      "label": "HTTPS"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Skill kaynakları",
+      "items": [
+        "4 upstream kütüphane: mühendislik (36), FreeCAD ajanı (4), text-to-cad (8), last30days (1)",
+        "Kendi skill'in: Hepsiburada (+ 4 eval testi)",
+        "Archify v3.3.5: tt-a1i/archify'dan kopyalandı"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Bakım",
+      "items": [
+        "scripts/sync_skills.py upstream GitHub repolarını klonlar, 4 kütüphanenin skill'lerini .claude/skills altına, belgelerini docs/<kaynak>/ altına kopyalar",
+        "Elle eklenen skill'lere (Hepsiburada, Archify) dokunmaz"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Nerede çalışır",
+      "items": [
+        "FreeCAD ve cad CLI senin bilgisayarında kurulu olmalı",
+        "Hepsiburada bulut IP'lerini engeller; yerelde çalıştır"
+      ]
+    }
+  ]
+}
