@@ -1,0 +1,314 @@
+{
+ "ok": false,
+ "path": "256a59e1-7dd7-519d-a96f-df471786fed6",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The 256a59e1-7dd7-519d-a96f-df471786fed6 yields: peak stress 225 MPa is above the 200 MPa yield strength of MildSteel_PLAIN_CARBON_GENERIC (the peak sits at the fixed face)",
+   "location": "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426",
+   "hint": "safety factor 0.8",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "peak_at_fixture",
+   "message": "Check the stress a little away from the fixed face before redesigning: the model exaggerates peaks where a part is held",
+   "location": "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426",
+   "hint": "nodal peak 225 MPa, Gauss-point peak 227 MPa",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "702351 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 702,351 degrees of freedom at 1.5 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved u_bracket of 256a59e1-7dd7-519d-a96f-df471786fed6: peak 225.0681 MPa, safety factor 0.888",
+ "measurements": {
+  "max_von_mises_MPa": 225.0681,
+  "max_von_mises_gauss_MPa": 227.0003,
+  "max_von_mises_at_mm": [
+   28.3,
+   25.0,
+   0.0
+  ],
+  "yield_MPa": 200.0,
+  "max_displacement_mm": 0.312971,
+  "max_displacement_at_mm": [
+   -50.0,
+   -2.264,
+   100.0
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   -1000.0
+  ],
+  "reaction_force_N": [
+   -0.0001,
+   -0.0,
+   1000.0
+  ],
+  "deformation_scale": 28.0,
+  "safety_factor": 0.888,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 225.0681,
+    "limit": 200.0,
+    "unit": "MPa",
+    "ratio": 1.126126,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426",
+     "at": [
+      28.3,
+      25.0,
+      0.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 134130,
+   "straightened": 36,
+   "nodes": 234117,
+   "dofs": 702351,
+   "size_mm": 1.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 21.669,
+   "solve_s": 120.725,
+   "stress_s": 0.264
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "u_bracket/f:u_bracket_body.body_ghekke~e772ff62a830",
+      "u_bracket/f:u_bracket_body.body_ghekke3~f4857c23a11a",
+      "u_bracket/f:u_bracket_body.body_ghekke2~cbd368d0ad19",
+      "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "u_bracket/f:u_bracket_body.body_iaoabe2~2e621e96c279",
+      "u_bracket/f:u_bracket_body.body_iaoabe~2d1494a3ac9a",
+      "u_bracket/f:u_bracket_body.body_iaoabe4~546b7efc49e6",
+      "u_bracket/f:u_bracket_body.body_iaoabe3~20c11c33a8d2"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -1000
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 1.5
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "MildSteel_PLAIN_CARBON_GENERIC",
+   "E_MPa": 202500.0,
+   "nu": 0.29000000000000004,
+   "yield_MPa": 200.0,
+   "density_t_per_mm3": 7.8e-09,
+   "source": "document",
+   "ranges": {
+    "E_MPa": [
+     195000.0,
+     210000.0
+    ],
+    "nu": [
+     0.27,
+     0.31
+    ],
+    "yield_MPa": [
+     200.0,
+     400.0
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "u_bracket/f:u_bracket_body.body_ghekke~e772ff62a830",
+     "u_bracket/f:u_bracket_body.body_ghekke3~f4857c23a11a",
+     "u_bracket/f:u_bracket_body.body_ghekke2~cbd368d0ad19",
+     "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -0.0001,
+     -0.0,
+     1000.0
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "u_bracket/f:u_bracket_body.body_ghekke~e772ff62a830": {
+    "ref": "u_bracket/f:u_bracket_body.body_ghekke~e772ff62a830",
+    "ordinal": 19,
+    "area": 62.2035345410779,
+    "center": [
+     -25.0,
+     -25.0,
+     1.5000000000000002
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_ghekke3~f4857c23a11a": {
+    "ref": "u_bracket/f:u_bracket_body.body_ghekke3~f4857c23a11a",
+    "ordinal": 20,
+    "area": 62.2035345410779,
+    "center": [
+     25.0,
+     -25.0,
+     1.5000000000000002
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_ghekke2~cbd368d0ad19": {
+    "ref": "u_bracket/f:u_bracket_body.body_ghekke2~cbd368d0ad19",
+    "ordinal": 21,
+    "area": 62.2035345410779,
+    "center": [
+     -25.0,
+     25.0,
+     1.5000000000000002
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426": {
+    "ref": "u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426",
+    "ordinal": 22,
+    "area": 62.2035345410779,
+    "center": [
+     25.0,
+     25.0,
+     1.5000000000000002
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_iaoabe2~2e621e96c279": {
+    "ref": "u_bracket/f:u_bracket_body.body_iaoabe2~2e621e96c279",
+    "ordinal": 17,
+    "area": 62.2035345410779,
+    "center": [
+     -48.5,
+     25.0,
+     65.0
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_iaoabe~2d1494a3ac9a": {
+    "ref": "u_bracket/f:u_bracket_body.body_iaoabe~2d1494a3ac9a",
+    "ordinal": 18,
+    "area": 62.2035345410779,
+    "center": [
+     -48.5,
+     -25.0,
+     65.0
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_iaoabe4~546b7efc49e6": {
+    "ref": "u_bracket/f:u_bracket_body.body_iaoabe4~546b7efc49e6",
+    "ordinal": 25,
+    "area": 62.2035345410779,
+    "center": [
+     48.5,
+     25.0,
+     65.0
+    ]
+   },
+   "u_bracket/f:u_bracket_body.body_iaoabe3~20c11c33a8d2": {
+    "ref": "u_bracket/f:u_bracket_body.body_iaoabe3~20c11c33a8d2",
+    "ordinal": 26,
+    "area": 62.2035345410779,
+    "center": [
+     48.5,
+     -25.0,
+     65.0
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "u_bracket",
+ "written": [
+  "/tmp/claude-0/s/405751985043/scratchpad/fea/down/result.json",
+  "/tmp/claude-0/s/405751985043/scratchpad/fea/down/result.glb",
+  "/tmp/claude-0/s/405751985043/scratchpad/fea/down/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

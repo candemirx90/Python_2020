@@ -1,0 +1,6 @@
+{
+  "fixtures": [{"faces": ["u_bracket/f:u_bracket_body.body_ghekke~e772ff62a830","u_bracket/f:u_bracket_body.body_ghekke3~f4857c23a11a","u_bracket/f:u_bracket_body.body_ghekke2~cbd368d0ad19","u_bracket/f:u_bracket_body.body_ghekke4~6536bf01f426"], "type": "fixed"}],
+  "loads": [{"faces": ["u_bracket/f:u_bracket_body.body_iaoabe2~2e621e96c279","u_bracket/f:u_bracket_body.body_iaoabe~2d1494a3ac9a","u_bracket/f:u_bracket_body.body_iaoabe4~546b7efc49e6","u_bracket/f:u_bracket_body.body_iaoabe3~20c11c33a8d2"], "type": "force", "vector_N": [0,0,-1000]}],
+  "mesh": {"size_mm": 1.5},
+  "margin": 2
+}
