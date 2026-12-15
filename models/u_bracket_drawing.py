@@ -10,6 +10,7 @@ def u_bracket_drawing():
     part = u_bracket().shape
     sheet = Sheet(
         "A2", scale=1.0, title="U-BRACKET", part_number="UB-100", revision="A",
+        general_tolerance="ISO 2768-m",
         material=f"MILD STEEL SHEET {T:g} mm",
         notes=[
             f"SHEET THICKNESS {T:g} mm. LASER CUT, BRAKE BENT.",
