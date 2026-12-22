@@ -1,7 +1,6 @@
 ---
 name: insan
 description: "Türkçe metinleri yapay zekâ kalıplarından arındırarak yazar ya da düzeltir. Kullanıcı bir şey yazdırmak istediğinde HER ZAMAN kullan: Instagram/YouTube açıklaması, gönderi, e-posta, mesaj, ilan, ürün metni, blog, duyuru, sunum metni, özgeçmiş, dilekçe. 'Bunu insan gibi yaz', 'yapay zekâ gibi durmasın', 'daha doğal yaz', 'şu metni düzelt' isteklerinde de kullan. Kod, kod yorumu ve commit mesajı için kullanma."
-argument-hint: "[yazılacak şey ya da düzeltilecek metin]"
 ---
 
 # insan
