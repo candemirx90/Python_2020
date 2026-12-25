@@ -32,6 +32,21 @@
         "--output-dir",
         ".playwright-mcp"
       ]
+    },
+    "gemini": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@houtini/gemini-mcp@2.10.1"
+      ],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY:-placeholder-replaced-by-network-secret}",
+        "GEMINI_DEFAULT_MODEL": "gemini-3-flash-preview",
+        "GEMINI_DEEP_RESEARCH_MODEL": "gemini-3-flash-preview",
+        "GEMINI_IMAGE_ANALYSIS_MODEL": "gemini-3-flash-preview",
+        "NODE_USE_ENV_PROXY": "1"
+      }
     }
   }
 }
