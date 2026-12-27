@@ -234,7 +234,7 @@ const pass=(v,t,a,b,stop)=>{// drive north along the street, slowest in the midd
  const u=(t-a)/(b-a);v.visible=u>-.15&&u<(stop?9:1.2);if(!v.visible)return;const w=2*u-1;const n=stop?lerp(-20,stop,1-Math.pow(1-cl(u),2.6)):-6.6+15*(.10*w+.9*Math.pow(w,7));pose(v,0,n,0,0,n)};
 const NF=P1.findIndex(p=>{const dx=PATH.bol[0]-p[0],dn=PATH.bol[1]-p[1];return p[1]>-3&&dx*Math.sin(p[2])+dn*Math.cos(p[2])<L-.1});
 function show(t){
- const T0=t;if(t<e.walk-.05)t=e.cut+.95+t*1.2/e.walk;DOG.g.visible=DOG.lead.visible=false;
+ const T0=t,HERO=t<e.open2-.08;if(HERO)t=e.but+.7+t*.4;else if(t<e.walk-.05)t=e.cut+.95+t*1.2/e.walk;DOG.g.visible=DOG.lead.visible=false;
  for(const v of[V1,V2,V3,V])v.visible=false;for(const r of[F1,R1,F2,R2,RG])r.visible=false;aB.visible=aR.visible=aS.visible=false;
  V.userData.body.position.set(0,0,0);V.userData.body.rotation.set(0,0,0);V.userData.fresh.visible=false;for(const v of mats)v.userData.u.uGlow.value.set(0,0,0);
  DG.g.visible=false;let shake=0;const glow=(k,c,a)=>k.w.material.userData.u.uGlow.value.set(c).multiplyScalar(a),tint=()=>{};
@@ -278,7 +278,7 @@ function show(t){
   DOG.g.visible=true;DOG.g.position.set(.72,.0,6.75);DOG.g.rotation.set(0,-1.0,0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}else Y.hat.visible=true;
  gulls.forEach((g,i)=>{const a=t*.35+i*1.3;g.position.set(-14+i*5+3*Math.cos(a),9.5+i*1.1+.4*Math.sin(t+i),-14+i*2.2+3*Math.sin(a));g.rotation.y=-a;g.scale.setScalar(1.1);g.children[0].rotation.x=-.4*Math.sin(t*6+i);g.children[1].rotation.x=.4*Math.sin(t*6+i)});
  const s=shots.find(s=>t>=s[0]&&t<s[1])||shots.at(-1),u=ez((t-s[0])/(s[1]-s[0])*.92+.04);
- cam.position.copy(v3(s[2],s[5],u));const tg=v3(s[3],s[6],u);if(T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=lerp(s[4],s[7],u);cam.lookAt(tg);cam.updateProjectionMatrix();
+ cam.position.copy(v3(s[2],s[5],u));const tg=v3(s[3],s[6],u);if(!HERO&&T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=lerp(s[4],s[7],u);cam.lookAt(tg);cam.updateProjectionMatrix();
  back.visible=cam.position.y<7&&(cam.position.x<2.6||cam.position.z<-2.9);
  sun.target.position.copy(tg);sun.position.copy(tg).add(new T.Vector3(13,19,9));
  R.setRenderTarget(RT);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(pS,pC)}

@@ -43,7 +43,14 @@ def tag(t,c,sz=58):
     d.rounded_rectangle((20,20,20+w,20+h),h//2,fill=c,outline=(18,16,22),width=7);d.text((20+w/2,20+h/2),t,font=f,fill=(18,16,22) if c[1]>190 else (255,255,255),anchor='mm');return np.array(im)
 A1=lab('ACKERMANN',132,(255,211,74),14);A2=lab('STEERING GEOMETRY',84,(255,255,255),12)
 TC=tag('turning center',(245,201,60),50);TB=tag('front: wide',(31,143,206),54);TR_=tag('back: tight',(240,64,44),54)
-SK=lab('SKRRRT!',190,(255,211,74),17);O1=lab('BACK WHEELS',138,(255,255,255),15);O2=lab("CAN'T STEER",158,(240,72,48),16);OT=tag('Ackermann steering, explained',(245,201,60),50)
+SK=lab('SKRRRT!',190,(255,211,74),17);O1=lab('BACK WHEELS',104,(255,255,255),13);O2=lab("CAN'T STEER",118,(240,72,48),14)
+def banner():
+    im=Image.new('RGBA',(1400,700),(0,0,0,0));d=ImageDraw.Draw(im);K=(18,16,22)
+    def tx(t,wd,c,y,st):
+        f=ImageFont.truetype(F,300);x0,y0,x1,y1=f.getbbox(t);l=Image.new('L',(x1-x0,y1-y0),0);ImageDraw.Draw(l).text((-x0,-y0),t,font=f,fill=255)
+        h=int(l.height*wd/l.width*st);l=l.resize((wd,h),Image.LANCZOS);im.paste(Image.new('RGBA',l.size,c+(255,)),(700-wd//2,y-h//2),l)
+    d.rectangle((0,140,1400,560),fill=K);d.rectangle((0,152,1400,398),fill=(240,72,48));tx('ACKERMANN',1010,(255,255,255),275,1.22);tx('STEERING EXPLAINED',990,(255,211,74),478,1.12);return np.array(im)
+OB=banner()
 E1=lab('FRONT STEERS',122,(70,180,240),14);E2=lab('BACK FOLLOWS',122,(240,72,48),14);E3=lab('GIVE IT ROOM',122,(255,211,74),14)
 def load_photos(g):
     for n,f,r in(('c',0,0),('b',4.68*.94,-4.68*.34),('r',3.75*.80,-3.75*.60)):TG[n]=g.evaluate(f'proj({f},{r})')
@@ -71,7 +78,7 @@ def deco(fr,t):
     if e['ZOOM']+1.05<=t<e['ZOOM']+2.95:
         k=t-e['ZOOM']-1.05;paste(fr,SK,540,300,pop(k) if k<.4 else 1,4+1.5*np.sin(k*40)*max(0,1-k))
     if t<e['walk']-.05:
-        paste(fr,O1,540,265,1,3);paste(fr,O2,540,425,1,3);paste(fr,OT,540,570)
+        paste(fr,OB,540,335,1,3);paste(fr,O1,540,1470,1,3);paste(fr,O2,540,1592,1,3)
     if t>=e['take']+.9:
         for im,k,y in((E1,e['take']+.9,230),(E2,e['take2'],385),(E3,e['take3'],540)):
             if t>k+.02:paste(fr,im,540,y,pop(t-k) if t-k<.4 else 1,2)
@@ -81,7 +88,7 @@ def deco(fr,t):
     h=t-e['HIT']
     if 0<=h<.95:paste(fr,BU,540,470,pop(h),-6+2*np.sin(h*30)*max(0,1-h*2))
     for a,b,w in caps:
-        if a<=t<b:paste(fr,cap(w),540,1470,.86+.14*min(1,(t-a)/.07));break
+        if a<=t<b:paste(fr,cap(w),540,635 if t<e['walk']-.05 else 1470,.86+.14*min(1,(t-a)/.07));break
     return fr
 if __name__=='__main__':
     f0,f1,name,ss,port=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],float(sys.argv[4]),8123
