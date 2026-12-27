@@ -308,6 +308,7 @@ function show(t){
  gulls.forEach((g,i)=>{const a=t*.35+i*1.3;g.position.set(-14+i*5+3*Math.cos(a),9.5+i*1.1+.4*Math.sin(t+i),-14+i*2.2+3*Math.sin(a));g.rotation.y=-a;g.scale.setScalar(1.1);g.children[0].rotation.x=-.4*Math.sin(t*6+i);g.children[1].rotation.x=.4*Math.sin(t*6+i)});
  const s=shots.find(s=>t>=s[0]&&t<s[1])||shots.at(-1),u=ez((t-s[0])/(s[1]-s[0])*.92+.04);
  const tr=T0<e.walk-.05?null:TRACK.find(s=>t>=s[0]&&t<s[1]);let sp=v3(s[2],s[5],u),tg=v3(s[3],s[6],u),fv=lerp(s[4],s[7],u);if(tr){const q=tr[2]((t-tr[0])/(tr[1]-tr[0]),t);sp=new T.Vector3(...q[0]);tg=new T.Vector3(...q[1]);fv=q[2]}
+ if(HERO){const h=window.HC||[[-5.0,6.5,8.6],[1.6,-.1,.8],46],k=1-.035*T0/2.3,b=new T.Vector3(...loc(...h[1]));sp=new T.Vector3(...loc(...h[0])).sub(b).multiplyScalar(k).add(b);tg=b;fv=h[2]}
  cam.position.copy(sp);if(!HERO&&T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=fv;cam.lookAt(tg);cam.updateProjectionMatrix();
  for(const A of[aB,aR,aS])A.rotation.y=Math.atan2(cam.position.x-A.position.x,cam.position.z-A.position.z);
  back.visible=cam.position.y<7&&(cam.position.x<4.6||cam.position.z<-2.9);
