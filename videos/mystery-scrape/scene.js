@@ -93,17 +93,13 @@ function house(g,w,h,o){// local: front plane z=0, facing +z, x centred
 }
 const place=(w,h,o,x,z,ry)=>{const g=new B();house(g,w,h,o);const m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z);for(const q of g.g){q.applyMatrix4(m);E.g.push(q)}
  if(o.sign){const s=sign(o.sign,w-.5,.55,o.shop,'#ffe9b0');const g2=new T.Group();s.position.set(0,3.13,.2);g2.add(s);g2.position.set(x,0,z);g2.rotation.y=ry;S.add(g2)}};
-{let z=1.2;const row=[[4.6,7.9,{c:'#8fbf8b',shop:'#33519b',sign:'BOOKS',goods:'#d8433b'}],[4.0,8.6,{c:'#d9b98a',door:'#b23a34'}],[4.8,7.4,{c:'#e9a08c',shop:'#2c7a63',sign:'TOWN BAKERY',goods:'#e0a050'}],[4.1,8.9,{c:'#c9b48e',door:'#2f6f8f'}],[4.5,7.7,{c:'#9fc4d8',shop:'#b5402f',sign:'FISH & CHIPS',goods:'#cfd8dc'}],[4.2,8.4,{c:'#efd58d',door:'#4c7a3f'}],[4.6,7.8,{c:'#d99c86',shop:'#33519b',sign:'FLOWERS',goods:'#e87ca0'}]];
+{let z=1.2;const row=[[4.6,7.9,{c:'#8fbf8b',shop:'#33519b',sign:'BOOKS',goods:'#d8433b'}],[4.0,8.6,{c:'#d9b98a',door:'#b23a34'}],[4.8,7.4,{c:'#e9a08c',shop:'#2c7a63',sign:'TOWN BAKERY',goods:'#e0a050'}],[4.1,8.9,{c:'#c9b48e',door:'#2f6f8f'}],[4.5,7.7,{c:'#9fc4d8',shop:'#b5402f',sign:'TOY SHOP',goods:'#cfd8dc'}],[4.2,8.4,{c:'#efd58d',door:'#4c7a3f'}],[4.6,7.8,{c:'#d99c86',shop:'#33519b',sign:'FLOWERS',goods:'#e87ca0'}]];
  for(const[w,h,o]of row){place(w,h,o,-5.1,z+w/2,Math.PI/2);z+=w}
  let x=1.6;for(const[w,h,o]of[[4.4,7.6,{c:'#efd58d',shop:'#8d3f55',sign:'TEA ROOM',goods:'#f0e0b0'}],[4.2,8.6,{c:'#9fc4d8',door:'#b23a34'}],[4.6,7.9,{c:'#e9a08c',door:'#2c7a63'}],[4.2,8.8,{c:'#d9b98a',door:'#33519b'}],[4.6,7.6,{c:'#8fbf8b',shop:'#b5402f',sign:'CAKES',goods:'#e0a050'}]]){place(w,h,o,x+w/2,-10.8,0);x+=w}}
-// harbour in the gap of the corner
-E.box(-40,-.9,-60,140,.2,150,'#3d8ca6',4);E.box(-6,-.45,-5.6,8,1.0,13.4,'#b9a98c',2);
-for(let i=0;i<12;i++){E.cyl(-4.9,.6,.4-i*1.0,.04,.04,1.1,INK);E.cyl(-4.9+i*.55,.6,-10.7,.04,.04,1.1,INK)}
-for(const y of[.6,1.12]){E.box(-4.9,y,-5.1,.05,.05,11.2,INK);E.box(-1.8,y,-10.7,6.2,.05,.05,INK)}
-E.sph(-75,-14,-95,60,'#7fb05a',3,1.3,.55,1,20).sph(-10,-14,-135,60,'#90bb66',3,1.5,.5,1,20).sph(-120,-14,-40,55,'#74a652',3,1,.55,1.3,20);
-for(let i=0;i<16;i++){const a=-62+i*3.6,b=-52-Math.abs(i-8)*2;E.box(a,4+rnd()*3,b,3,3.2,3,['#fff3dc','#f2c9b5','#cfe0e8','#f5dc9a'][i%4]);E.add(new T.ConeGeometry(2.5,1.6,4).rotateY(Math.PI/4).translate(a,7+(i%3)*.6,b),'#6a5f74')}
-const boats=[];for(const[x,z,c,s]of[[-13,-17,'#d8433b',1.1],[-9,-27,'#2f6f8f',1.2],[-22,-24,'#f2b233',1.2],[-17,-9,'#f4f1e6',.9]]){const b=new B();
- const sh=new T.Shape();sh.moveTo(-1.8,0);sh.quadraticCurveTo(-1.6,.75,-1.5,.8);sh.lineTo(2.2,.9);sh.quadraticCurveTo(1.5,.1,1.2,0);b.add(new T.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:false}).translate(0,0,-.6),c);b.box(.1,.86,0,3.4,.07,1.3,'#f6ead0');b.cyl(.2,2.9,0,.05,.06,4.2,'#8a5a36');b.poly([[.3,1.1,0],[.3,4.8,0],[2.0,1.1,0]],'#fffaf0');b.poly([[.1,1.1,0],[.1,4.4,0],[-1.6,1.2,0]],'#fffaf0');const m=b.mesh();m.scale.setScalar(s);m.position.set(x,-.85,z);m.rotation.y=.5+x*.1;S.add(m);boats.push(m)}
+// plain street: houses close off the outside of the corner
+{let z=1.2;for(const[w,h,o]of[[4.0,8.3,{c:'#c98f74',door:'#33519b'}],[4.0,7.6,{c:'#e6cf9c',door:'#2c7a63'}],[4.0,8.5,{c:'#a9b9b0',door:'#b23a34'}]]){place(w,h,o,-5.1,z-w/2,Math.PI/2);z-=w}
+ place(3.35,8.2,{c:'#d9a58c',door:'#4c7a3f',n:1},-3.42,-10.8,0);place(3.34,7.9,{c:'#a8bccb',door:'#7a4f8d',n:1},-.07,-10.8,0)}
+E.box(-20,-.3,-20,160,.2,160,'#8fa574',3);
 // street furniture
 const lamp=(x,z)=>{E.cyl(x,.35,z,.11,.15,.7,'#24463f').cyl(x,2.2,z,.05,.07,3.6,'#24463f').cyl(x,4.05,z,.2,.12,.12,'#24463f').cyl(x,4.33,z,.2,.13,.46,'#ffe79a','y',8,6);E.add(new T.ConeGeometry(.28,.26,6).translate(x,4.7,z),'#24463f')};
 lamp(-2.35,4.6);lamp(-2.35,14.5);lamp(-2.4,-7);lamp(6.2,-8.2);lamp(14.5,-8.2);
@@ -171,7 +167,7 @@ function you(){const g=new T.Group(),b=new B();b.cyl(0,1.12,0,.2,.24,.55,'#fff6e
  const arms=[],legs=[];for(const q of[-1,1]){const l=new T.Group(),lb=new B();lb.cyl(0,-.33,0,.065,.055,.66,'#eab898').box(.05,-.69,0,.26,.1,.13,'#f5f5f0');l.add(lb.mesh());l.position.set(0,.76,q*.11);g.add(l);legs.push(l);const a=new T.Group(),ab=new B();ab.cyl(0,-.1,0,.075,.07,.22,'#fff6e2').cyl(0,-.33,0,.048,.045,.34,'#eab898').sph(0,-.52,0,.06,'#eab898');a.add(ab.mesh());a.position.set(0,1.34,q*.27);g.add(a);arms.push(a)}
  g.add(b.mesh());const hat=new T.Group(),hb=new B();hb.cyl(0,0,0,.36,.37,.035,'#eccb74','y',0,24).cyl(0,.1,0,.17,.2,.2,'#eccb74','y',0,20).cyl(0,.05,0,.206,.21,.07,'#2b3f78','y',0,20);hat.add(hb.mesh());hat.position.set(0,1.76,0);g.add(hat);S.add(g);return{g,arms,legs,hat}}
 const Y=you();
-const gulls=[];for(let i=0;i<5;i++){const g=new T.Group();for(const s of[-1,1]){const w=new T.Group();w.add(new B().poly([[.12,0,0],[-.12,0,0],[-.05,.02,s*.75],[.05,.02,s*.7]],'#ffffff',8).mesh());g.add(w)}g.add(new B().sph(0,0,0,.12,'#fff',8,2,.8,.8,8).mesh());S.add(g);gulls.push(g)}
+const gulls=[];for(let i=0;i<0;i++){const g=new T.Group();for(const s of[-1,1]){const w=new T.Group();w.add(new B().poly([[.12,0,0],[-.12,0,0],[-.05,.02,s*.75],[.05,.02,s*.7]],'#ffffff',8).mesh());g.add(w)}g.add(new B().sph(0,0,0,.12,'#fff',8,2,.8,.8,8).mesh());S.add(g);gulls.push(g)}
 // debris
 const deb=[];for(let i=0;i<16;i++){const m=new B().box(0,0,0,.09+.05*(i%3),.02,.06,['#f4f3ee','#f4f3ee','#8c929b','#f5c93c'][i%4]).mesh();S.add(m);deb.push(m)}
 // ---------- light, buffers, ink pass
@@ -248,7 +244,6 @@ function show(t){
  if(t>=e.fix-.05&&t<e.fast-.08){V.visible=true;RG.userData.set(IC);const u=(t-e.fix)/(e.fast-e.fix);const i=lerp(150,P2.findIndex(p=>p[0]>3.1),1-Math.pow(1-cl(u*1.02),1.3));onPath(V,P2,i);setTracks(F2,R2,i)}
  if(t>=e.fast-.08){const z=t-(e.ZOOM-.05);V.visible=z>-.1&&z<.9;const n=-22+z*46;pose(V,0,n,0,0,n)}
  gulls.forEach((g,i)=>{const a=t*.35+i*1.3;g.position.set(-14+i*5+3*Math.cos(a),9.5+i*1.1+.4*Math.sin(t+i),-14+i*2.2+3*Math.sin(a));g.rotation.y=-a;g.scale.setScalar(1.1);g.children[0].rotation.x=-.4*Math.sin(t*6+i);g.children[1].rotation.x=.4*Math.sin(t*6+i)});
- boats.forEach((b,i)=>{b.rotation.z=.05*Math.sin(t*1.6+i);b.position.y=-.85+.06*Math.sin(t*1.3+i*2)});
  const s=shots.find(s=>t>=s[0]&&t<s[1])||shots.at(-1),u=ez((t-s[0])/(s[1]-s[0])*.92+.04);
  cam.position.copy(v3(s[2],s[5],u));const tg=v3(s[3],s[6],u);if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=lerp(s[4],s[7],u);cam.lookAt(tg);cam.updateProjectionMatrix();
  sun.target.position.copy(tg);sun.position.copy(tg).add(new T.Vector3(13,19,9));
