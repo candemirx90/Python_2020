@@ -1,10 +1,16 @@
-# The Mystery Scrape: realistic version (in progress)
+# The Mystery Scrape: realistic version
 
-The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. The full film is not rendered yet. `preview-1.jpg` and `preview-2.jpg` show stills.
+The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v6.mp4` is the finished film. The `preview-*.jpg` files show stills made before the final render.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
 - The man's long trousers were made from his own shorts: `legs.py` reads the model and `trousers.py` writes `trousers.bin` and the two `trousers_*.jpg` pictures. `preview-3.jpg` shows them.
+
+- `full.sh` renders the whole film in eight parts and adds the sound. The sound comes from `../mystery-scrape-sedan` (see its `SOUND.md`); the paths at the top of the script are from the original work folder.
+
+## Caption credit
+
+> 3D models (modified): Lost Gecko, blendffnike, Barbo, quander, jayanam, Shaddy – Sketchfab, CC BY 4.0
 
 ## Models
 
