@@ -80,10 +80,10 @@ def deco(fr,t):
     if t<e['walk']-.05:
         paste(fr,OB,540,335,1,3);paste(fr,O1,540,1470,1,3);paste(fr,O2,540,1592,1,3)
     if t>=e['take']+.9:
-        for im,k,y in((E1,e['take']+.9,230),(E2,e['take2'],385),(E3,e['take3'],540)):
+        for im,k,y in((E1,e['take']+.9,190),(E2,e['take2'],330),(E3,e['take3'],470)):
             if t>k+.02:paste(fr,im,540,y,pop(t-k) if t-k<.4 else 1,2)
-    if e['walk']-.05<=t<e['v1']-.1:
-        out=max(0,(t-e['v1']+.35)/.25);dy=-out*out*600
+    if e['walk']-.05<=t<7.42:
+        out=max(0,(t-7.2)/.2);dy=-out*out*600
         paste(fr,T1,540,330+dy,1,3);paste(fr,T2,540,480+dy,pop(max(0,t-e['walk']-.12)) if t<e['walk']+.4 else 1,3)
     h=t-e['HIT']
     if 0<=h<.95:paste(fr,BU,540,470,pop(h),-6+2*np.sin(h*30)*max(0,1-h*2))

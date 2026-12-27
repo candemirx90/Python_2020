@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {loadMan} from './man.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const J=async f=>(await fetch(f)).json();
 const {ev,caps}=await J('ev.json'),PATH=await J('path.json');
@@ -12,14 +13,14 @@ const ramp=new T.DataTexture(new Uint8Array([120,120,215,255,255].flatMap(v=>[v,
 const mats=[];
 function mat(o={}){
   const m=new T.MeshToonMaterial({vertexColors:!o.map,gradientMap:ramp,side:T.DoubleSide,...o.map?{map:o.map}:{}});
-  m.userData.u={uId:{value:o.id||0},uGlow:{value:new T.Color(0,0,0)},uTint:{value:new T.Color(1,1,1)}};
+  m.userData.u={uId:{value:o.id||0},uGlow:{value:new T.Color(0,0,0)},uFlat:{value:0},uTint:{value:new T.Color(1,1,1)}};
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
     attribute float aK;attribute float aI;varying float vK;varying float vI;varying vec3 vO;varying vec3 vNo;varying vec3 vVN;varying float vD;`)
     .replace('#include <project_vertex>','#include <project_vertex>\nvK=aK;vI=aI;vO=position;vNo=normal;vVN=normalMatrix*normal;vD=-mvPosition.z;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
     layout(location=1) out highp vec4 gB;varying float vK;varying float vI;varying vec3 vO;varying vec3 vNo;varying vec3 vVN;varying float vD;
-    uniform float uId;uniform vec3 uGlow,uTint;
+    uniform float uId,uFlat;uniform vec3 uGlow,uTint;
     float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
     float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
     float fb(vec2 p){return n2(p)*.55+n2(p*2.3+7.)*.3+n2(p*5.1+3.)*.15;}
@@ -38,7 +39,7 @@ function mat(o={}){
      if(K==7){diffuseColor.rgb*=.92+.16*fb(q*.6);diffuseColor.rgb*=.97+.06*n2(q*14.);}`)
     .replace('#include <opaque_fragment>',`if(K==8)outgoingLight=diffuseColor.rgb*.95;outgoingLight+=uGlow;
      #include <opaque_fragment>
-     vec3 nn=normalize(vVN)*(gl_FrontFacing?1.:-1.);gB=vec4(nn.xy,fract(vI+uId),vD);`)};
+     vec3 nn=normalize(vVN)*(gl_FrontFacing?1.:-1.);gB=vec4(nn.xy*(1.-uFlat),fract(vI+uId),vD);`)};
   mats.push(m);return m}
 const col=h=>new T.Color(h);
 class B{constructor(){this.g=[]}
@@ -102,7 +103,7 @@ const place=(w,h,o,x,z,ry)=>{const g=new B();house(g,w,h,o);const m=new T.Matrix
 E.box(-20,-.3,-20,160,.2,160,'#8fa574',3);
 // street furniture
 const lamp=(x,z)=>{E.cyl(x,.35,z,.11,.15,.7,'#24463f').cyl(x,2.2,z,.05,.07,3.6,'#24463f').cyl(x,4.05,z,.2,.12,.12,'#24463f').cyl(x,4.33,z,.2,.13,.46,'#ffe79a','y',8,6);E.add(new T.ConeGeometry(.28,.26,6).translate(x,4.7,z),'#24463f')};
-lamp(-2.05,4.6);lamp(-2.05,14.5);lamp(-2.1,-6.9);lamp(6.2,-8.0);lamp(14.5,-8.0);
+lamp(-2.05,4.6);lamp(-2.05,14.5);lamp(-2.0,-3.9);lamp(6.2,-8.0);lamp(14.5,-8.0);
 // bunting over the street
 const flag=['#e2453c','#f6c93d','#2f7fb5','#fff6e2','#4fa06a'];for(const z of[11.4,16.6,21.8]){let p;for(let i=0;i<=24;i++){const u=i/24,x=-3.3+u*8,y=6.1-1.1*Math.sin(Math.PI*u)+u*.4;if(p){const dx=x-p[0];E.box((x+p[0])/2,(y+p[1])/2,z,Math.hypot(dx,y-p[1]),.025,.025,INK,0,undefined,0,0,Math.atan2(y-p[1],dx));E.poly([[p[0]+.05,p[1]-.02,z],[x-.05,y-.02,z],[(x+p[0])/2,(y+p[1])/2-.42,z]],flag[i%5])}p=[x,y]}}
 // foreground grass tufts, flowers
@@ -170,11 +171,8 @@ window.proj=(f,r)=>{const c=new T.PerspectiveCamera(50,W/H,.1,300);c.position.se
 // arrows pointing at wheels
 function arrow(c){const s=new T.Shape();[[0,0],[.26,.34],[.11,.34],[.11,.95],[-.11,.95],[-.11,.34],[-.26,.34]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));const m=new B().add(new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:false}).translate(0,0,-.07),c,8).mesh();S.add(m);m.visible=false;return m}
 const aB=arrow(BLU),aR=arrow(REDc),aS=arrow(REDc);
-// ---------- "you"
-function you(){const g=new T.Group(),b=new B();b.cyl(0,1.12,0,.2,.24,.55,'#fff6e2');for(let i=0;i<4;i++)b.cyl(0,.93+i*.13,0,.232-i*.01,.236-i*.01,.055,'#2b3f78');b.cyl(0,.8,0,.23,.22,.2,'#a98a55').box(-.24,1.15,0,.2,.46,.34,'#d5532f').box(-.35,1.05,0,.06,.22,.24,'#b8431f').sph(0,1.6,0,.2,'#eab898').sph(-.03,1.65,0,.205,'#5a3825',0,1,.95,1).sph(.2,1.58,0,.035,'#e0a585');for(const q of[-1,1])b.sph(.175,1.62,q*.075,.024,INK,8);
- const arms=[],legs=[];for(const q of[-1,1]){const l=new T.Group(),lb=new B();lb.cyl(0,-.33,0,.065,.055,.66,'#eab898').box(.05,-.69,0,.26,.1,.13,'#f5f5f0');l.add(lb.mesh());l.position.set(0,.76,q*.11);g.add(l);legs.push(l);const a=new T.Group(),ab=new B();ab.cyl(0,-.1,0,.075,.07,.22,'#fff6e2').cyl(0,-.33,0,.048,.045,.34,'#eab898').sph(0,-.52,0,.06,'#eab898');a.add(ab.mesh());a.position.set(0,1.34,q*.27);g.add(a);arms.push(a)}
- g.add(b.mesh());const hat=new T.Group(),hb=new B();hb.cyl(0,0,0,.36,.37,.035,'#eccb74','y',0,24).cyl(0,.1,0,.17,.2,.2,'#eccb74','y',0,20).cyl(0,.05,0,.206,.21,.07,'#2b3f78','y',0,20);hat.add(hb.mesh());hat.position.set(0,1.76,0);g.add(hat);S.add(g);return{g,arms,legs,hat}}
-const Y=you();
+// ---------- "you": a realistic man with a face that moves (see man.js). faces +x; stays on the pavement
+const MAN=await loadMan('m/01',mat,['m_walk_neutral_01','m_idle_neutral_01','m_idle_breathe_01','m_gestic_talk_neutral_01','m_idle_nervous_01']);S.add(MAN.g);for(const x of mats)if(x.userData.flat)x.userData.u.uFlat.value=1;
 // a dog that refuses to walk: flat on its belly, pulled along by the lead. local +x = nose
 const DOG=(()=>{const b=new B(),c='#c98d4e',d='#8a5a33',w='#fff1da';
  b.sph(0,.17,0,.24,c,0,1.65,.68,.95,18).sph(.2,.13,0,.17,w,0,1.2,.6,.9,14).sph(.52,.25,0,.17,c,0,1.05,.95,1,18).sph(.68,.2,0,.1,w,0,1.15,.75,1.05,14).sph(.78,.235,0,.04,INK,8);
@@ -182,7 +180,10 @@ const DOG=(()=>{const b=new B(),c='#c98d4e',d='#8a5a33',w='#fff1da';
   b.cyl(.36,.06,q*.24,.055,.05,.36,c,'x').sph(.55,.06,q*.24,.065,w).cyl(-.52,.06,q*.17,.06,.05,.4,c,'x').sph(-.73,.06,q*.17,.065,w)}
  b.cyl(-.5,.17,0,.035,.02,.36,d,'x').cyl(.36,.22,0,.165,.165,.06,'#e2453c','x',0,18);const g=new T.Group();g.add(b.mesh());S.add(g);
  const lead=new B().box(.5,0,0,1,.028,.028,'#e2453c',8).mesh();S.add(lead);return{g,lead}})();
-const WALK=(()=>{const P=PATH.P1,o=[],len=1.75;let dg;for(let i=0;i<P.length;i++){const p=P[i],w=[p[0]+Math.sin(p[2])*L*.6,p[1]+Math.cos(p[2])*L*.6];if(!dg)dg=[w[0],w[1]-len];const x=w[0]-dg[0],n=w[1]-dg[1],l=Math.hypot(x,n);if(l>len){dg=[dg[0]+x/l*(l-len),dg[1]+n/l*(l-len)]}const q=P[Math.min(i+4,P.length-1)],nx=q[0]+Math.sin(q[2])*L*.6-w[0],nn=q[1]+Math.cos(q[2])*L*.6-w[1];o.push([w[0],w[1],Math.atan2(nx,nn),dg[0],dg[1],Math.atan2(w[0]-dg[0],w[1]-dg[1])])}return o})();
+// the corner on the pavement: he walks round it, the dog slides after him and cuts it
+const PY=.127,CORN=(()=>{const X=-2.42,Zc=-7.38,r=1.12,Z=Zc-r,st=.01,o=[];let dg=[X,-3.0];const A=Zc+4.4,arc=r*Math.PI/2;
+ for(let s=0;s<9;s+=st){let x,z,h;const a0=4.4;if(s<a0){x=X;z=Zc+a0-s;h=Math.PI/2}else if(s<a0+arc){const a=(s-a0)/r;x=X+r*(1-Math.cos(a));z=Zc-r*Math.sin(a);h=Math.PI/2-a}else{x=X+r+s-a0-arc;z=Z;h=0}
+  let dx=x-dg[0],dz=z-dg[1],l=Math.hypot(dx,dz);if(l>1.65)dg=[dg[0]+dx/l*(l-1.65),dg[1]+dz/l*(l-1.65)];o.push([x,z,h,dg[0],dg[1],Math.atan2(-(z-dg[1]),x-dg[0])])}return o})();
 const gulls=[];for(let i=0;i<0;i++){const g=new T.Group();for(const s of[-1,1]){const w=new T.Group();w.add(new B().poly([[.12,0,0],[-.12,0,0],[-.05,.02,s*.75],[.05,.02,s*.7]],'#ffffff',8).mesh());g.add(w)}g.add(new B().sph(0,0,0,.12,'#fff',8,2,.8,.8,8).mesh());S.add(g);gulls.push(g)}
 // debris
 const deb=[];for(let i=0;i<16;i++){const m=new B().box(0,0,0,.09+.05*(i%3),.02,.06,['#f4f3ee','#f4f3ee','#8c929b','#f5c93c'][i%4]).mesh();S.add(m);deb.push(m)}
@@ -233,19 +234,65 @@ const lz_=0;const v3=(a,b,u)=>new T.Vector3(...a.map((q,i)=>lerp(q,b[i],u)));
 const pass=(v,t,a,b,stop)=>{// drive north along the street, slowest in the middle of the frame
  const u=(t-a)/(b-a);v.visible=u>-.15&&u<(stop?9:1.2);if(!v.visible)return;const w=2*u-1;const n=stop?lerp(-20,stop,1-Math.pow(1-cl(u),2.6)):-6.6+15*(.10*w+.9*Math.pow(w,7));pose(v,0,n,0,0,n)};
 const NF=P1.findIndex(p=>{const dx=PATH.bol[0]-p[0],dn=PATH.bol[1]-p[1];return p[1]>-3&&dx*Math.sin(p[2])+dn*Math.cos(p[2])<L-.1});
+// ---------- the man: where he is, what he does, what he feels
+const step=(t,a,d=.25)=>ez((t-a)/d),ST=1.214; // ST = metres per walk cycle
+const wx=z=>-2.29-.16*Math.exp(-Math.pow((z-14.5)/.8,2)),SPOT=[-2.36,-1.35],HOME=[-2.36,6.35];
+const feel=(t,list)=>{let a=list[0][1],b=a,u=0;for(const[k,m,d]of list)if(t>=k){a=b;b=m;u=step(t,k,d||.22);if(u>=1)a=m}const bl=t%3.1;MAN.face(a,b,u,bl<.16?Math.sin(bl/.16*Math.PI):0,MAN.eye||[0,0])};
+// head and eyes turn to a point in the world
+const look=(x,y,z,k=1)=>{const p=MAN.g.position,h=MAN.g.rotation.y;let w=Math.atan2(-(z-p.z),x-p.x)-h;w=Math.atan2(Math.sin(w),Math.cos(w));w=Math.max(-1.35,Math.min(1.35,w))*k;const v=Math.max(-.5,Math.min(.4,Math.atan2(y-1.75,Math.hypot(x-p.x,z-p.z))))*k;
+ MAN.turn('Bip01_Spine2',[0,1,0],w*.18);MAN.turn('Bip01_Neck',[0,1,0],w*.3);MAN.turn('Bip01_Head',[0,1,0],w*.32);MAN.turn('Bip01_Head',[0,0,1],v*.6);MAN.eye=[w*.45,v*.5]};
+const nOf=(t,a,b)=>{const u=(t-a)/(b-a),w=2*u-1;return-6.6+15*(.10*w+.9*Math.pow(w,7))};
+const arm=(q,u,up,fo)=>{if(u<=0)return;const z=q=='L'?-1:1,B=['UpperArm','Forearm'].map(k=>MAN.bones[`Bip01_${q}_${k}`]),o=B.map(b=>b.quaternion.clone());MAN.aim(`Bip01_${q}_UpperArm`,`Bip01_${q}_Forearm`,[up[0],up[1],up[2]*z]);const A=B[0].quaternion.clone();B[0].quaternion.copy(o[0]).slerp(A,u);MAN.aim(`Bip01_${q}_Forearm`,`Bip01_${q}_Hand`,[fo[0],fo[1],fo[2]*z]);const F=B[1].quaternion.clone();B[1].quaternion.copy(o[1]).slerp(F,u)};
+const lead=()=>{MAN.g.updateMatrixWorld(true);DOG.g.updateMatrixWorld(true);const h=new T.Vector3();MAN.bones.Bip01_R_Finger1.getWorldPosition(h);const n=new T.Vector3(.4,.24,0).applyMatrix4(DOG.g.matrixWorld),d=h.sub(n);DOG.lead.visible=true;DOG.lead.position.copy(n);DOG.lead.scale.x=d.length();DOG.lead.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize())};
+const put=(x,z,h)=>{MAN.g.position.set(x,PY,z);MAN.g.rotation.y=h};
+const WK='m_walk_neutral_01',IDL='m_idle_neutral_01',TK='m_gestic_talk_neutral_01',NV='m_idle_nervous_01',CY=()=>MAN.clips[WK].d;
+const walkAt=t=>16.4-1.22*(t-e.walk);
+function actor(t,opening){
+ MAN.g.visible=!opening&&!(t>=e.line-.05&&t<e.drag-.05);if(!MAN.g.visible)return;MAN.eye=[0,0];
+ if(t<e.v1-.05){ // strolling; something catches his eye
+  const z=walkAt(t);put(wx(z),z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);const u=step(t,7.55,.5);look(wx(z)+1.6,1.0,z+1.1,u);feel(t,[[0,'neutral'],[7.6,'curious',.35]])}
+ else if(t<e.follow-.05){ // watching the scraped cars go by
+  put(HOME[0]+.02,HOME[1]+.45,0);MAN.play([[IDL,t,1]]);
+  const c=t<12.3?nOf(t,e.v1-.6,e.v2+.3):t<14.35?nOf(t,e.v2-.35,e.v3+.25):-6.0;const z0=t<9.4?Math.min(-c-1.2,13):Math.max(-6,Math.min(13,-c-1.2));look(0,.9,lerp(z0,6.4,t>14.35?step(t,14.35,.4):0),t<12.55||t>13.3?.85:.5);
+  if(t>12.5&&t<13.35)MAN.turn('Bip01_Head',[1,0,0],.16*step(t,12.55,.3));if(t>e.why){MAN.turn('Bip01_Spine',[0,0,1],-.22*step(t,e.why,.6));MAN.turn('Bip01_Head',[1,0,0],.18*step(t,e.why+.2,.4))}
+  feel(t,[[0,'curious'],[10.35,'surprised'],[12.45,'curious'],[13.55,'surprised',.18],[e.why-.1,'curious',.3]])}
+ else if(t<e.dog-.05){
+  if(t<e.clue-.09){const z=3.75-1.22*(t-e.follow);put(-2.27,z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);look(0,1,z-2,.6);feel(t,[[0,'curious']])}
+  else{put(...SPOT,.42);MAN.play([[IDL,t+3,1]]);const cl_=t<e.front;look(PATH.bol[0],cl_?1.3:.9,-PATH.bol[1],.9);
+   if(cl_)arm('R',step(t,e.clue+.2,.3),[.75,-.35,.12],[.95,.05,-.1]);
+   if(t>e.HIT&&t<e.lift){const k=step(t,e.HIT,.15)*(1-step(t,32.35,.4));arm('L',k,[.5,-.6,.35],[.35,.9,-.3]);arm('R',k,[.5,-.6,.35],[.35,.9,-.3]);MAN.turn('Bip01_Head',[1,0,0],.2*step(t,32.5,.3))}
+   feel(t,[[0,'curious'],[e.clue+.05,'surprised',.18],[e.front,'curious'],[e.HIT-.02,'scared',.1],[31.95,'surprised',.1],[32.42,'curious',.3],[e.lift,'surprised'],[e.steer,'curious']])}}
+ else if(t<e.line-.05){ // the dog that won't walk, dragged round the corner
+  const s=lerp(2.75,6.9,(t-e.dog+.05)/(e.line-e.dog)),p=CORN[Math.floor(s*100)];put(p[0],p[1],p[2]);MAN.play([[WK,s/ST*CY(),1]]);MAN.turn('Bip01_Spine',[0,0,1],-.16);arm('R',1,[-.55,-.75,.3],[-.75,-.5,.1]);look(p[3],.2,p[4],.75);feel(t,[[0,'uneasy']]);
+  V.visible=aR.visible=aB.visible=false;DOG.g.visible=true;DOG.g.position.set(p[3],PY,p[4]);DOG.g.rotation.set(0,p[5]+.05*Math.sin(t*11),0);lead()}
+ else if(t<e.fast-.08){put(...SPOT,.42);MAN.play([[IDL,t+3,1]]);const p=V.position;look(p.x,.9,p.z,.9);feel(t,[[0,'surprised'],[e.fix,'curious'],[e.miss,'happy']])}
+ else if(t<e.take-.05){ // the bad idea, the fast car, the plea
+  put(...HOME,-1.35);MAN.play([[NV,t+2,.25],[IDL,t,.75]]);const Zc=22-(t-e.ZOOM+.05)*46-1.5,z=t-e.ZOOM;
+  const q=step(t,e.ZOOM-.42,.2),r=step(t,e.dont-.3,.05);if(z<-.42)look(-2.0,1.9,8.8,.95);else if(!r)look(0,1.1,Math.max(-9,Math.min(20,Zc)),.95);else{look(-1.5,1.66,9.2,.9);MAN.turn('Bip01_Head',[0,1,0],.2*Math.sin((t-e.dont)*9))}
+  const k=step(t,e.ZOOM-.2,.16);if(k){arm('L',k,[.42,-.7,.35],[.4,.9,.05]);arm('R',k,[.42,-.7,.35],[.4,.9,.05]);if(!r){MAN.g.position.x-=.10*k;MAN.turn('Bip01_Spine',[0,0,1],.16*k)}}
+  feel(t,[[0,'curious'],[67.15,'cheeky',.3],[e.ZOOM-.45,'surprised',.12],[e.ZOOM-.18,'scared',.12]])}
+ else{ // calm again, the dog beside him
+  put(...HOME,-1.13);MAN.play([[IDL,t,.55],[TK,t-e.take+4,.45]]);arm('R',1,[.25,-1,.2],[.55,-.55,.15]);if(t>e.take3)arm('L',step(t,e.take3,.25),[.5,-.45,.35],[.25,1,.05]);look(-1.45,1.7,10.4,.9);
+  feel(t,[[0,'worried'],[e.take+.35,'happy',.5]]);DOG.g.visible=true;DOG.g.position.set(-2.12,PY,7.1);DOG.g.rotation.set(0,-1.15,0);lead()}
+}
+// cameras that belong to him
+const V_3=(a,b,u)=>a.map((q,i)=>lerp(q,b[i],u));
+const TRACK=[
+ [e.walk-.05,7.42,(u,t)=>{const z=walkAt(t);return[[-.75-.1*u,2.45,z+4.9-.5*u],[-1.72,1.62,z],48]}],
+ [7.42,e.v1-.05,(u,t)=>{const z=walkAt(t);return[[-1.62,1.72,z-1.65+.25*u],[wx(z)-.05,1.6,z],35-3*u]}],
+ [12.5,13.34,u=>[[-1.12+.06*u,1.72,HOME[1]+.12],[HOME[0]+.1,1.66,HOME[1]+.45],35-4*u]],
+ [e.follow-.05,e.clue-.09,(u,t)=>{const z=3.75-1.22*(t-e.follow);return[[-.55,2.75,z+4.9-.6*u],[-1.25,1.25,z],50]}],
+ [e.clue-.09,e.clue+1.12,u=>[[SPOT[0]+1.42-.1*u,1.72,SPOT[1]-1.0],[SPOT[0]+.1,1.6,SPOT[1]],37-4*u]],
+ [31.97,e.lift-.05,u=>[[SPOT[0]+1.3-.12*u,1.72,SPOT[1]-.92],[SPOT[0]+.06,1.64,SPOT[1]],34-4*u]],
+ [e.dog-.05,e.line-.05,u=>[V_3([1.9,5.0,-3.6],[2.3,5.2,-4.4],u),V_3([-2.1,.35,-6.5],[-1.2,.35,-7.9],u),44]],
+ [e.fast-.08,e.ZOOM+.45,u=>[[-2.18,1.74,8.85-.35*u],[-2.27,1.6,HOME[1]],36-3*u]],
+ [e.dont-.06,e.take-.05,u=>[[-1.75,1.72,8.45-.25*u],[-2.32,1.63,HOME[1]],33-3*u]],
+ [e.take-.05,e.END+1,u=>[[-1.5,1.95,10.55-.35*u],[-2.12,1.3,HOME[1]],49.5-1.5*u]]];
 function show(t){
  const T0=t,HERO=t<e.open2-.08;if(HERO)t=e.but+.7+t*.4;else if(t<e.walk-.05)t=e.cut+.95+t*1.2/e.walk;DOG.g.visible=DOG.lead.visible=false;
  for(const v of[V1,V2,V3,V])v.visible=false;for(const r of[F1,R1,F2,R2,RG])r.visible=false;aB.visible=aR.visible=aS.visible=false;
  V.userData.body.position.set(0,0,0);V.userData.body.rotation.set(0,0,0);V.userData.fresh.visible=false;for(const v of mats)v.userData.u.uGlow.value.set(0,0,0);
  DG.g.visible=false;let shake=0;const glow=(k,c,a)=>k.w.material.userData.u.uGlow.value.set(c).multiplyScalar(a),tint=()=>{};
- // the walker
- let yz=lerp(13.2,9.6,cl((t-e.walk)/(e.v2-e.walk)));let walk=t<e.v2?1:0,face=Math.PI/2;Y.g.visible=true;Y.hat.position.set(0,1.76,0);Y.hat.rotation.set(0,0,0);
- Y.g.position.set(1.72,0,yz);if(t>e.v2)face=Math.PI/2+.9*ez((t-e.v2)/.4);
- if(t>=e.follow-.05&&t<e.fast-.08){Y.g.position.set(1.72,0,2.0);face=Math.PI*.5;walk=0;if((t>=e.back&&t<e.lift-.05)||(t>=e.stuck&&t<e.dog-.05)||(t>=e.drag&&t<e.fix-.05))Y.g.visible=false}
- if(t>=e.fast-.08){Y.g.position.set(1.62,0,6.1);face=-1.3;walk=0;const z=t-(e.ZOOM+.24);if(z>0){Y.hat.position.set(1.5*z,1.76+3.2*z-1.9*z*z,-2.6*z);Y.hat.rotation.set(z*5,z*3,z*7)}}
- Y.g.rotation.y=face;Y.legs.forEach((l,i)=>l.rotation.z=walk*.55*Math.sin(t*8+i*Math.PI));Y.arms.forEach((l,i)=>l.rotation.z=walk*-.45*Math.sin(t*8+i*Math.PI));
- if(t>e.fast&&t>e.ZOOM+.3)Y.arms.forEach(a=>a.rotation.z=2.5*ez((t-e.ZOOM-.3)/.2));
- if(t>e.HIT&&t<e.lift)Y.arms.forEach(a=>a.rotation.z=2.4*ez((t-e.HIT)/.15));
  if(t<e.follow-.05){pass(V1,t,e.v1-.6,e.v2+.3);pass(V2,t,e.v2-.35,e.v3+.25);pass(V3,t,e.v3-.7,e.v3+1.0,-6.7)
   if(t>e.why){aS.visible=true;aS.position.set(1.02,1.0+.06*Math.sin(t*9),6.0);aS.rotation.y=Math.PI/2;aS.scale.setScalar(.6*ez((t-e.why)/.25))}}
  const V_=V.userData,setTracks=(a,b,i)=>{a.userData.set(i);b.userData.set(i)};
@@ -261,7 +308,7 @@ function show(t){
   onPath(V,P1,i,t<e.cut?P1[IC][3]+wig:undefined);
   const near=(A,k)=>{const p=new T.Vector3();k.p.getWorldPosition(p);A.visible=true;A.position.set(p.x,.95+.07*Math.sin(t*9),p.z);A.rotation.y=.6;A.scale.setScalar(.75)};
   if(t>e.steer&&t<e.stuck){V.updateMatrixWorld(true);near(aB,V_.W4[3]);glow(V_.W4[3],BLU,.35);glow(V_.W4[2],BLU,.35)}
-  if(t>=e.line-.05&&t<e.cut){V.updateMatrixWorld(true);Y.g.visible=false;DG.g.visible=true;const w=new T.Vector3();
+  if(t>=e.line-.05&&t<e.cut){V.updateMatrixWorld(true);DG.g.visible=true;const w=new T.Vector3();
    V_.W4.forEach((k,j)=>{k.p.getWorldPosition(w);const dx=DG.q.C[0]-w.x,dz=DG.q.C[1]-w.z,len=Math.hypot(dx,dz)*ez((t-e.line-.15-(j%2)*.1)/(e.meet-e.line+.55)),m=DG.lines[j];m.visible=len>.02;m.position.set(w.x,.96,w.z);m.rotation.y=-Math.atan2(dz,dx);m.scale.x=Math.max(.02,len)});
    const pz=cl((t-e.meet-.95)/.3);DG.dot.visible=pz>0;DG.dot.scale.setScalar(Math.max(.01,pz*(1+.5*Math.sin(pz*Math.PI))));
    DG.red.set(ez((t-e.closer-.1)/1.5));DG.blue.set(ez((t-e.closer-1.0)/1.5));glow(V_.W4[0],REDc,.4);glow(V_.W4[1],REDc,.4);glow(V_.W4[2],BLU,.35);glow(V_.W4[3],BLU,.35)}
@@ -270,16 +317,12 @@ function show(t){
  if(t>=e.fix-.05&&t<e.fast-.08){V.visible=true;RG.userData.set(IC);const u=(t-e.fix)/(e.fast-e.fix);const i=lerp(150,P2.findIndex(p=>p[0]>3.1),1-Math.pow(1-cl(u*1.02),1.3));onPath(V,P2,i);setTracks(F2,R2,i)}
  if(t>=e.fast-.08){const z=t-(e.ZOOM-.05);V.visible=z>-.1&&z<.52;const n=-22+z*46;pose(V,0,n,0,0,n)}
  drift(t);
- const lead=(hx,hy,hz)=>{const n=new T.Vector3(.4,.24,0).applyMatrix4(DOG.g.matrixWorld),d=new T.Vector3(hx,hy,hz).sub(n);DOG.lead.visible=true;DOG.lead.position.copy(n);DOG.lead.scale.x=d.length();DOG.lead.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize())};
- if(t>=e.dog-.05&&t<e.line-.05){V.visible=aR.visible=false;const p=WALK[Math.floor(lerp(415,655,cl((t-e.dog)/(e.line-e.dog))))];
-  Y.g.visible=true;Y.g.position.set(p[0],.03,-p[1]);Y.g.rotation.y=Math.PI/2-p[2];Y.legs.forEach((l,i)=>l.rotation.z=.5*Math.sin(t*9+i*Math.PI));Y.arms[0].rotation.z=-.35*Math.sin(t*9);Y.arms[1].rotation.z=-.75;
-  DOG.g.visible=true;DOG.g.position.set(p[3],.01,-p[4]);DOG.g.rotation.set(0,Math.PI/2-p[5]+.05*Math.sin(t*11),0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}
- if(t>=e.take-.05){Y.hat.visible=false;Y.arms.forEach(a=>a.rotation.z=0);if(t>e.take3)Y.arms[0].rotation.z=2.5*ez((t-e.take3)/.2);
-  DOG.g.visible=true;DOG.g.position.set(.72,.0,6.75);DOG.g.rotation.set(0,-1.0,0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}else Y.hat.visible=true;
+ actor(t,T0<e.walk-.05);
  gulls.forEach((g,i)=>{const a=t*.35+i*1.3;g.position.set(-14+i*5+3*Math.cos(a),9.5+i*1.1+.4*Math.sin(t+i),-14+i*2.2+3*Math.sin(a));g.rotation.y=-a;g.scale.setScalar(1.1);g.children[0].rotation.x=-.4*Math.sin(t*6+i);g.children[1].rotation.x=.4*Math.sin(t*6+i)});
  const s=shots.find(s=>t>=s[0]&&t<s[1])||shots.at(-1),u=ez((t-s[0])/(s[1]-s[0])*.92+.04);
- cam.position.copy(v3(s[2],s[5],u));const tg=v3(s[3],s[6],u);if(!HERO&&T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=lerp(s[4],s[7],u);cam.lookAt(tg);cam.updateProjectionMatrix();
- back.visible=cam.position.y<7&&(cam.position.x<2.6||cam.position.z<-2.9);
+ const tr=T0<e.walk-.05?null:TRACK.find(s=>t>=s[0]&&t<s[1]);let sp=v3(s[2],s[5],u),tg=v3(s[3],s[6],u),fv=lerp(s[4],s[7],u);if(tr){const q=tr[2]((t-tr[0])/(tr[1]-tr[0]),t);sp=new T.Vector3(...q[0]);tg=new T.Vector3(...q[1]);fv=q[2]}
+ cam.position.copy(sp);if(!HERO&&T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=fv;cam.lookAt(tg);cam.updateProjectionMatrix();
+ back.visible=!(t>=e.dog-.05&&t<e.line-.05)&&cam.position.y<7&&(cam.position.x<2.6||cam.position.z<-2.9);
  sun.target.position.copy(tg);sun.position.copy(tg).add(new T.Vector3(13,19,9));
  R.setRenderTarget(RT);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(pS,pC)}
 function sedan(c,scar){
@@ -335,14 +378,15 @@ const DR=(()=>{const x0=.4,r=3.6,nc=1.2,bm=50*Math.PI/180,on=1.4,A=nc+9,arc=r*Ma
  return{at,sOf,a0,a1,N,marks,puffs,wheelAt}})();
 function drift(t){const T0=e.ZOOM+.45,T1=e.dont-.06,D=T1-T0,u=(t-T0)/D;DR.puffs.forEach(m=>m.visible=false);DR.marks.forEach(m=>m.visible=false);if(u<0)return;
  const s=DR.sOf(Math.min(1,u)),g=cl((s-DR.a0)/(DR.a1-DR.a0));for(const m of DR.marks){m.visible=g>.01;m.geometry.setDrawRange(0,Math.floor(g*DR.N)*6)}
- if(u>=1)return;Y.g.visible=false;const p=DR.at(s);V.visible=true;pose(V,p.x,p.n,p.h,-.75*p.b+(p.th>0&&p.b<.12?.12:0)||0,s);
+ if(u>=1)return;const p=DR.at(s);V.visible=true;pose(V,p.x,p.n,p.h,-.75*p.b+(p.th>0&&p.b<.12?.12:0)||0,s);
  const lock=cl(p.b/.12);for(const k of V.userData.W4)if(!k.x)k.w.rotation.z=-(lock>0?DR.a0:s)/.33;V.userData.body.rotation.x=-.10*Math.sin(p.b)/Math.sin(.87);V.rotation.y+=.012*lock*Math.sin(t*38);
  if(lock>0)for(const k of V.userData.W4)if(!k.x)k.w.material.userData.u.uGlow.value.set(REDc).multiplyScalar(.45*lock);
  // smoke left hanging where the back tyres were
  DR.puffs.forEach((m,i)=>{const q=i%2?1:-1,si=DR.a0+(DR.a1-.9-DR.a0)*(i>>1)/16;let lo=0,hi=1;for(let k=0;k<18;k++){const c=(lo+hi)/2;if(DR.sOf(c)<si)lo=c;else hi=c}const age=(u-lo)*D/.75;if(age<0||age>1)return;const a=DR.wheelAt(si,q);m.visible=true;m.position.set(a[0]-.25*age,.12+.75*age,-a[1]);m.scale.setScalar(.10+.42*Math.sin(Math.PI*Math.min(1,age*1.05))*(1-.35*age))})}
-window.photo=k=>{const o=shots.map(q=>q);show(k?e.follow+.3:e.why+.05);Y.g.visible=false;aS.visible=aB.visible=aR.visible=false;gulls.forEach(g=>g.visible=false);
+window.photo=k=>{const o=shots.map(q=>q);show(k?e.follow+.3:e.why+.05);MAN.g.visible=false;aS.visible=aB.visible=aR.visible=false;gulls.forEach(g=>g.visible=false);
  if(k){V.visible=false;back.visible=true;for(const r of[F1,R1,F2,R2,RG])r.visible=false;cam.position.set(.1,1.55,-5.3);cam.lookAt(2.75,.98,-2.55);cam.fov=46}
  else{pose(V3,0,-6.7,0,0,0);V3.visible=true;V1.visible=V2.visible=false;back.visible=false;back.visible=true;cam.position.set(2.15,1.45,9.0);cam.lookAt(.72,.72,5.75);cam.fov=54}
  cam.updateProjectionMatrix();const tg=k?new T.Vector3(2,0,-3):new T.Vector3(0,1,6.5);sun.target.position.copy(tg);sun.castShadow=!k;sun.position.copy(tg).add(k?new T.Vector3(-7,11,-12):new T.Vector3(13,19,9));
- R.setRenderTarget(RT);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(pS,pC);sun.castShadow=true;Y.g.visible=true;gulls.forEach(g=>g.visible=true);return R.domElement.toDataURL('image/jpeg',.95)};
+ R.setRenderTarget(RT);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(pS,pC);sun.castShadow=true;MAN.g.visible=true;gulls.forEach(g=>g.visible=true);return R.domElement.toDataURL('image/jpeg',.95)};
+window.feet=t=>{MAN.g.visible=false;actor(t,t<e.walk-.05);if(!MAN.g.visible)return null;MAN.g.updateMatrixWorld(true);const v=new T.Vector3(),o=[];for(const b of['Bip01_L_Foot','Bip01_R_Foot','Bip01_L_Toe0','Bip01_R_Toe0','Bip01_Head']){MAN.bones[b].getWorldPosition(v);o.push([v.x,v.y,v.z])}if(DOG.g.visible)o.push([DOG.g.position.x,DOG.g.position.y,DOG.g.position.z]);DOG.g.visible=false;return o};
 window.frame=t=>{show(t);return R.domElement.toDataURL('image/jpeg',.94)};window.EV=ev;window.ready=true;
