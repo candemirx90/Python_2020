@@ -159,14 +159,14 @@ const BLU='#1f9fd6',REDc='#f0402c',F1=ribbon(PATH.P1,L,BLU),R1=ribbon(PATH.P1,0,
 // steering diagram drawn on the street: every wheel's axle line meets at the turning centre
 const DG=(()=>{const q=P1C(),g=new T.Group();S.add(g);
  const bar=c=>{const m=new B().box(.5,0,0,1,.05,.085,c,8).mesh();m.castShadow=false;g.add(m);return m};
- const ring=(r,c)=>{const v=[],N=150,a0=-.52,a1=1.75,p=(a,R)=>[q.C[0]+R*(-q.r[0]*Math.cos(a)+q.u[0]*Math.sin(a)),.3,q.C[1]+R*(-q.r[1]*Math.cos(a)+q.u[1]*Math.sin(a))];
+ const ring=(r,c)=>{const v=[],N=150,a0=-.52,a1=1.75,p=(a,R)=>[q.C[0]+R*(-q.r[0]*Math.cos(a)+q.u[0]*Math.sin(a)),.94,q.C[1]+R*(-q.r[1]*Math.cos(a)+q.u[1]*Math.sin(a))];
   for(let i=0;i<N;i++){const a=a0+(a1-a0)*i/N,b=a0+(a1-a0)*(i+1)/N,A=p(a,r-.075),B_=p(a,r+.075),C=p(b,r+.075),D=p(b,r-.075);v.push(...A,...B_,...C,...A,...C,...D)}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(v,3));G.computeVertexNormals();const m=new B().add(G,c,8).mesh();m.castShadow=false;m.material.side=T.DoubleSide;g.add(m);return{m,set:w=>{m.visible=w>.01;m.geometry.setDrawRange(0,Math.floor(cl(w)*N)*6)}}};
- const dot=new B().cyl(0,0,0,.24,.24,.12,'#f5c93c','y',8,28).cyl(0,.08,0,.1,.1,.06,INK,'y',8,20).mesh();dot.position.set(q.C[0],.42,q.C[1]);g.add(dot);
+ const dot=new B().cyl(0,0,0,.24,.24,.12,'#f5c93c','y',8,28).cyl(0,.08,0,.1,.1,.06,INK,'y',8,20).mesh();dot.position.set(q.C[0],.98,q.C[1]);g.add(dot);
  return{g,q,dot,lines:[REDc,REDc,BLU,BLU].map(bar),blue:ring(Math.hypot(L,q.R-TR/2),BLU),red:ring(q.R-TR/2,REDc)}})();
 function P1C(){const p=PATH.P1[PATH.ic],R=L/Math.tan(p[3]),r=[Math.cos(p[2]),Math.sin(p[2])],u=[Math.sin(p[2]),-Math.cos(p[2])];return{R,r,u,C:[p[0]+r[0]*R,-p[1]+r[1]*R]}}
 const at=(f,r,y)=>[DG.q.C[0]+DG.q.u[0]*f+DG.q.r[0]*r,y,DG.q.C[1]+DG.q.u[1]*f+DG.q.r[1]*r];
-window.proj=(f,r)=>{const c=new T.PerspectiveCamera(50,W/H,.1,300);c.position.set(...at(-1.5,-2.35,15.2));c.lookAt(...at(1.45,-2.35,0));c.updateMatrixWorld();c.updateProjectionMatrix();const v=new T.Vector3(...at(f,r,.35)).project(c);return[(v.x+1)*W/2,(1-v.y)*H/2]};
+window.proj=(f,r)=>{const c=new T.PerspectiveCamera(50,W/H,.1,300);c.position.set(...at(-1.5,-2.35,15.2));c.lookAt(...at(1.45,-2.35,0));c.updateMatrixWorld();c.updateProjectionMatrix();const v=new T.Vector3(...at(f,r,.95)).project(c);return[(v.x+1)*W/2,(1-v.y)*H/2]};
 // arrows pointing at wheels
 function arrow(c){const s=new T.Shape();[[0,0],[.26,.34],[.11,.34],[.11,.95],[-.11,.95],[-.11,.34],[-.26,.34]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));const m=new B().add(new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:false}).translate(0,0,-.07),c,8).mesh();S.add(m);m.visible=false;return m}
 const aB=arrow(BLU),aR=arrow(REDc),aS=arrow(REDc);
@@ -205,12 +205,12 @@ const P1=PATH.P1,P2=PATH.P2,IC=PATH.ic,e=ev;
 const lz=(f,r,y)=>{const p=P1[IC];return[p[0]+Math.sin(p[2])*f+Math.cos(p[2])*r,y,-(p[1]+Math.cos(p[2])*f-Math.sin(p[2])*r)]};
 const shots=[];// [t0,t1,posA,tgtA,fovA,posB,tgtB,fovB]
 const shot=(...a)=>shots.push(a);
-shot(-1,e.v1-.05,[.9,3.9,22],[1.5,2.7,4],50,[1.2,2.9,18.6],[1.6,2.3,2],50);
-shot(e.v1-.05,e.v2-.08,[7.9,2.3,8.6],[-.6,1.45,6.0],50,[8.2,2.0,6.2],[0,1.2,5.8],46);
-shot(e.v2-.08,e.v3-.08,[8.2,2.0,6.2],[0,1.2,5.8],46,[7.9,1.9,5.8],[0,1.15,5.8],46);
-shot(e.v3-.08,e.why-.02,[7.9,1.9,5.8],[0,1.15,5.8],46,[6.4,1.5,5.9],[0,1.0,5.9],45);
-shot(e.why-.02,e.follow-.05,[6.4,1.5,5.9],[0,1.0,5.9],45,[3.7,1.15,6.1],[.6,.8,6.1],45);
-shot(e.follow-.05,e.front-.1,[8.6,7.8,6.2],[.9,.4,-1.4],50,[6.9,4.6,2.6],[1.6,.6,-2.9],50);
+shot(-1,e.v1-.05,[.75,3.9,22],[1.0,2.7,4],50,[.8,2.9,18.8],[1.1,2.3,2],50);
+shot(e.v1-.05,e.v2-.08,[7.6,3.6,8.4],[-.2,1.2,6.0],50,[7.8,3.3,6.2],[.1,1.05,5.8],46);
+shot(e.v2-.08,e.v3-.08,[7.8,3.3,6.2],[.1,1.05,5.8],46,[7.5,3.2,5.8],[.1,1.0,5.8],46);
+shot(e.v3-.08,e.why-.02,[7.5,3.2,5.8],[.1,1.0,5.8],46,[6.2,2.8,5.9],[.1,.95,5.9],45);
+shot(e.why-.02,e.follow-.05,[6.2,2.8,5.9],[.1,.95,5.9],45,[3.9,2.0,6.1],[.6,.8,6.1],45);
+shot(e.follow-.05,e.front-.1,[1.25,3.9,9.0],[1.35,.9,-1.5],50,[1.0,2.7,6.0],[1.75,.95,-2.6],48);
 shot(e.front-.1,e.back,lz(7.9,2.5,2.0),lz(1.2,.7,.75),46,lz(7.0,2.5,1.8),lz(.9,.75,.7),45);
 shot(e.back,e.HIT+.1,lz(-6.6,3.9,2.7),lz(-.2,.4,.7),50,lz(-5.3,3.55,2.2),lz(.3,.55,.8),48);
 shot(e.HIT+.1,e.but-.1,lz(-5.3,3.55,2.2),lz(.3,.55,.8),48,lz(-4.9,3.5,2.15),lz(.4,.6,.85),48);
@@ -220,14 +220,14 @@ shot(e.steer,e.stuck,lz(7.6,3.4,3.4),lz(1.5,.2,1.5),56,lz(7.2,2.6,2.7),lz(2.6,.2
 const RP=P1[IC],loc=(f,r,y)=>[RP[0]+Math.sin(RP[2])*f+Math.cos(RP[2])*r,y,-(RP[1]+Math.cos(RP[2])*f-Math.sin(RP[2])*r)];
 shot(e.line-.05,e.cut,at(-1.5,-2.35,15.2),at(1.45,-2.35,0),50,at(-1.5,-2.35,15.2),at(1.45,-2.35,0),50);
 shot(e.dog-.05,e.line-.05,[4.7,9.2,-.4],[1.5,.2,-3.4],46,[5.3,8.8,-1.6],[2.9,.2,-4.1],44);
-shot(e.take-.05,e.END+1,[8.3,2.1,7.2],[2.1,1.15,5.62],50,[7.9,2.0,6.9],[2.3,1.12,5.6],49);
+shot(e.take-.05,e.END+1,[1.05,1.85,11.6],[1.15,1.35,5],48,[1.05,1.8,11.1],[1.15,1.35,5],48);
 shot(e.stuck,e.dog-.05,loc(-4.6,1.9,2.3),loc(.5,.05,.55),46,loc(-3.9,1.3,1.9),loc(.4,.0,.5),46);
 shot(e.cut,e.drag,[6.4,9.0,3.0],[2.0,0,-2.0],54,[5.6,10.8,1.2],[2.3,0,-2.7],54);
 shot(e.drag,e.fix-.05,lz(-5.2,3.6,2.5),lz(.5,.5,.8),48,lz(-4.2,3.2,1.9),lz(.4,.7,.8),44);
 shot(e.fix-.05,e.miss-.05,[6.6,9.2,5.4],[1.3,.2,-1.6],50,[6.8,8.6,3.0],[2.2,.3,-3.4],50);
 shot(e.miss-.05,e.fast-.08,[6.8,8.6,3.0],[2.2,.3,-3.4],50,[6.6,6.6,1.4],[2.8,.4,-3.7],50);
-shot(e.fast-.08,e.ZOOM+.35,[8.6,1.8,8.6],[.2,1.5,6.6],48,[8.2,1.7,7.6],[1.0,1.5,6.4],46);
-shot(e.ZOOM+.35,e.take-.05,[8.2,1.7,7.6],[1.0,1.5,6.4],46,[6.2,1.6,6.9],[2.6,1.55,6.1],42);
+shot(e.fast-.08,e.ZOOM+.35,[1.35,1.75,12.4],[1.15,1.3,4],46,[1.4,1.7,11.4],[1.25,1.3,4],44);
+shot(e.ZOOM+.35,e.take-.05,[1.4,1.7,11.4],[1.25,1.3,4],44,[1.45,1.6,10.2],[1.45,1.4,4],42);
 const lz_=0;const v3=(a,b,u)=>new T.Vector3(...a.map((q,i)=>lerp(q,b[i],u)));
 const pass=(v,t,a,b,stop)=>{// drive north along the street, slowest in the middle of the frame
  const u=(t-a)/(b-a);v.visible=u>-.15&&u<(stop?9:1.2);if(!v.visible)return;const w=2*u-1;const n=stop?lerp(-20,stop,1-Math.pow(1-cl(u),2.6)):-6.6+15*(.10*w+.9*Math.pow(w,7));pose(v,0,n,0,0,n)};
@@ -238,10 +238,10 @@ function show(t){
  V.userData.body.position.set(0,0,0);V.userData.body.rotation.set(0,0,0);V.userData.fresh.visible=false;for(const v of mats)v.userData.u.uGlow.value.set(0,0,0);
  DG.g.visible=false;let shake=0;const glow=(k,c,a)=>k.w.material.userData.u.uGlow.value.set(c).multiplyScalar(a),tint=()=>{};
  // the walker
- let yz=lerp(12.2,8.4,cl((t-e.walk)/(e.v2-e.walk)));let walk=t<e.v2?1:0,face=Math.PI/2;Y.g.visible=true;Y.hat.position.set(0,1.76,0);Y.hat.rotation.set(0,0,0);
- Y.g.position.set(2.85,.13,yz);if(t>e.v2)face=Math.PI/2+.9*ez((t-e.v2)/.4);
- if(t>=e.follow-.05&&t<e.fast-.08){Y.g.position.set(4.3,.13,1.6);face=Math.PI*.62;walk=0}
- if(t>=e.fast-.08){Y.g.position.set(2.75,.13,6.1);face=.35;walk=0;const z=t-(e.ZOOM+.24);if(z>0){Y.hat.position.set(1.5*z,1.76+3.2*z-1.9*z*z,-2.6*z);Y.hat.rotation.set(z*5,z*3,z*7)}}
+ let yz=lerp(13.2,9.6,cl((t-e.walk)/(e.v2-e.walk)));let walk=t<e.v2?1:0,face=Math.PI/2;Y.g.visible=true;Y.hat.position.set(0,1.76,0);Y.hat.rotation.set(0,0,0);
+ Y.g.position.set(1.72,0,yz);if(t>e.v2)face=Math.PI/2+.9*ez((t-e.v2)/.4);
+ if(t>=e.follow-.05&&t<e.fast-.08){Y.g.position.set(1.72,0,2.0);face=Math.PI*.5;walk=0;if((t>=e.back&&t<e.lift-.05)||(t>=e.stuck&&t<e.dog-.05)||(t>=e.drag&&t<e.fix-.05))Y.g.visible=false}
+ if(t>=e.fast-.08){Y.g.position.set(1.62,0,6.1);face=-1.3;walk=0;const z=t-(e.ZOOM+.24);if(z>0){Y.hat.position.set(1.5*z,1.76+3.2*z-1.9*z*z,-2.6*z);Y.hat.rotation.set(z*5,z*3,z*7)}}
  Y.g.rotation.y=face;Y.legs.forEach((l,i)=>l.rotation.z=walk*.55*Math.sin(t*8+i*Math.PI));Y.arms.forEach((l,i)=>l.rotation.z=walk*-.45*Math.sin(t*8+i*Math.PI));
  if(t>e.fast&&t>e.ZOOM+.3)Y.arms.forEach(a=>a.rotation.z=2.5*ez((t-e.ZOOM-.3)/.2));
  if(t>e.HIT&&t<e.lift)Y.arms.forEach(a=>a.rotation.z=2.4*ez((t-e.HIT)/.15));
@@ -261,7 +261,7 @@ function show(t){
   const near=(A,k)=>{const p=new T.Vector3();k.p.getWorldPosition(p);A.visible=true;A.position.set(p.x,.95+.07*Math.sin(t*9),p.z);A.rotation.y=.6;A.scale.setScalar(.75)};
   if(t>e.steer&&t<e.stuck){V.updateMatrixWorld(true);near(aB,V_.W4[3]);glow(V_.W4[3],BLU,.35);glow(V_.W4[2],BLU,.35)}
   if(t>=e.line-.05&&t<e.cut){V.updateMatrixWorld(true);Y.g.visible=false;DG.g.visible=true;const w=new T.Vector3();
-   V_.W4.forEach((k,j)=>{k.p.getWorldPosition(w);const dx=DG.q.C[0]-w.x,dz=DG.q.C[1]-w.z,len=Math.hypot(dx,dz)*ez((t-e.line-.15-(j%2)*.1)/(e.meet-e.line+.55)),m=DG.lines[j];m.visible=len>.02;m.position.set(w.x,.42,w.z);m.rotation.y=-Math.atan2(dz,dx);m.scale.x=Math.max(.02,len)});
+   V_.W4.forEach((k,j)=>{k.p.getWorldPosition(w);const dx=DG.q.C[0]-w.x,dz=DG.q.C[1]-w.z,len=Math.hypot(dx,dz)*ez((t-e.line-.15-(j%2)*.1)/(e.meet-e.line+.55)),m=DG.lines[j];m.visible=len>.02;m.position.set(w.x,.96,w.z);m.rotation.y=-Math.atan2(dz,dx);m.scale.x=Math.max(.02,len)});
    const pz=cl((t-e.meet-.95)/.3);DG.dot.visible=pz>0;DG.dot.scale.setScalar(Math.max(.01,pz*(1+.5*Math.sin(pz*Math.PI))));
    DG.red.set(ez((t-e.closer-.1)/1.5));DG.blue.set(ez((t-e.closer-1.0)/1.5));glow(V_.W4[0],REDc,.4);glow(V_.W4[1],REDc,.4);glow(V_.W4[2],BLU,.35);glow(V_.W4[3],BLU,.35)}
   if(t>e.stuck&&t<e.line-.05){V.updateMatrixWorld(true);near(aR,V_.W4[1]);glow(V_.W4[1],REDc,.4);glow(V_.W4[0],REDc,.4)}}
@@ -272,8 +272,8 @@ function show(t){
  if(t>=e.dog-.05&&t<e.line-.05){V.visible=aR.visible=false;const p=WALK[Math.floor(lerp(415,655,cl((t-e.dog)/(e.line-e.dog))))];
   Y.g.visible=true;Y.g.position.set(p[0],.03,-p[1]);Y.g.rotation.y=Math.PI/2-p[2];Y.legs.forEach((l,i)=>l.rotation.z=.5*Math.sin(t*9+i*Math.PI));Y.arms[0].rotation.z=-.35*Math.sin(t*9);Y.arms[1].rotation.z=-.75;
   DOG.g.visible=true;DOG.g.position.set(p[3],.01,-p[4]);DOG.g.rotation.set(0,Math.PI/2-p[5]+.05*Math.sin(t*11),0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}
- if(t>=e.take-.05){Y.g.position.set(2.6,.13,6.15);Y.hat.visible=false;Y.arms.forEach(a=>a.rotation.z=0);if(t>e.take3)Y.arms[0].rotation.z=2.5*ez((t-e.take3)/.2);
-  DOG.g.visible=true;DOG.g.position.set(3.0,.13,5.0);DOG.g.rotation.set(0,-.75,0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}else Y.hat.visible=true;
+ if(t>=e.take-.05){Y.hat.visible=false;Y.arms.forEach(a=>a.rotation.z=0);if(t>e.take3)Y.arms[0].rotation.z=2.5*ez((t-e.take3)/.2);
+  DOG.g.visible=true;DOG.g.position.set(.72,.0,6.75);DOG.g.rotation.set(0,-1.0,0);DOG.g.updateMatrixWorld(true);Y.g.updateMatrixWorld(true);const h=new T.Vector3(0,-.52,0);Y.arms[1].localToWorld(h);lead(h.x,h.y,h.z)}else Y.hat.visible=true;
  gulls.forEach((g,i)=>{const a=t*.35+i*1.3;g.position.set(-14+i*5+3*Math.cos(a),9.5+i*1.1+.4*Math.sin(t+i),-14+i*2.2+3*Math.sin(a));g.rotation.y=-a;g.scale.setScalar(1.1);g.children[0].rotation.x=-.4*Math.sin(t*6+i);g.children[1].rotation.x=.4*Math.sin(t*6+i)});
  const s=shots.find(s=>t>=s[0]&&t<s[1])||shots.at(-1),u=ez((t-s[0])/(s[1]-s[0])*.92+.04);
  cam.position.copy(v3(s[2],s[5],u));const tg=v3(s[3],s[6],u);if(T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=lerp(s[4],s[7],u);cam.lookAt(tg);cam.updateProjectionMatrix();
@@ -316,12 +316,14 @@ let back;const ALT=[],CX=2.41,CZ=-2.97;
  back=grab(()=>rowIn(4.7,-.75,'#d9b98a'));
  const paint=(E,x,z)=>{const WH='#f6f4ec',YE='#f2b83a',GR='#5fa47e';for(const[y,o,w,c,r]of[[.80,.0,.36,WH,.05],[.72,.05,.30,GR,-.04],[.66,0,.42,YE,.03],[.57,.02,.24,WH,-.07],[.88,.03,.2,YE,.06]])E.box(x-.012,y,z+o+w/2,.012,.03,w,c,8,undefined,0,r);for(const[y,o,w,c,r]of[[.79,0,.28,WH,-.06],[.70,.02,.4,YE,.04],[.62,0,.3,GR,-.03],[.86,.06,.26,GR,.05],[.54,.0,.18,WH,.08]])E.box(x+o+w/2,y,z-.012,w,.03,.012,c,8,undefined,0,0,r)};
  ALT.push(grab(E=>{const x=CX+.27,z=CZ+.27,post=(x,z)=>E.box(x,.8,z,.54,1.6,.54,'#c4b594',1).box(x,.2,z,.6,.26,.6,dk).box(x,1.62,z,.68,.12,.68,dk).sph(x,1.85,z,.19,'#c9b997');
-  post(x,z);post(x+2.5,z);E.box(x,.36,z+1.5,.28,.5,2.5,'#c4b594',2).box(x,.63,z+1.5,.38,.08,2.5,dk);
-  for(let i=0;i<10;i++)E.cyl(x+2.5,.78,z+.36+i*.15,.018,.018,1.15,INK);for(const y of[.28,1.2])E.box(x+2.5,y,z+1.05,.05,.05,1.55,INK);
+  post(x,z);post(x+2.5,z);
+  E.box(x,.48,z+16.2,.28,.74,31.9,'#c4b594',2).box(x,.86,z+16.2,.4,.09,31.9,dk);E.box(x+18,.48,z,30.4,.74,.28,'#c4b594',2).box(x+18,.86,z,30.4,.09,.4,dk);
+  for(let i=0;i<13;i++)E.cyl(x+.36+i*.148,.78,z,.018,.018,1.1+.22*Math.sin(i/12*Math.PI),INK);for(const y of[.3,1.2])E.box(x+1.25,y,z,1.94,.05,.05,INK);E.box(x+1.25,.78,z,.05,1.1,.06,INK).sph(x+1.17,.8,z-.05,.045,'#d9b44a');
+  E.box(x+16.2,.1,z+16.2,32,.1,32,'#86b85c',3);E.box(x+1.25,.115,z+2.6,1.3,.1,5,'#d9c49c',1);
   paint(E,x-.28,z-.28)}));back.traverse(o=>o.castShadow=false)}
 window.photo=k=>{const o=shots.map(q=>q);show(k?e.follow+.3:e.why+.05);Y.g.visible=false;aS.visible=aB.visible=aR.visible=false;gulls.forEach(g=>g.visible=false);
  if(k){V.visible=false;back.visible=true;for(const r of[F1,R1,F2,R2,RG])r.visible=false;cam.position.set(.1,1.55,-5.3);cam.lookAt(2.75,.98,-2.55);cam.fov=46}
- else{pose(V3,0,-6.7,0,0,0);V3.visible=true;V1.visible=V2.visible=false;back.visible=false;cam.position.set(4.9,1.5,8.3);cam.lookAt(.75,.72,5.75);cam.fov=46}
+ else{pose(V3,0,-6.7,0,0,0);V3.visible=true;V1.visible=V2.visible=false;back.visible=false;back.visible=true;cam.position.set(2.15,1.45,9.0);cam.lookAt(.72,.72,5.75);cam.fov=54}
  cam.updateProjectionMatrix();const tg=k?new T.Vector3(2,0,-3):new T.Vector3(0,1,6.5);sun.target.position.copy(tg);sun.castShadow=!k;sun.position.copy(tg).add(k?new T.Vector3(-7,11,-12):new T.Vector3(13,19,9));
  R.setRenderTarget(RT);R.setClearColor(0,0);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(pS,pC);sun.castShadow=true;Y.g.visible=true;gulls.forEach(g=>g.visible=true);return R.domElement.toDataURL('image/jpeg',.95)};
 window.frame=t=>{show(t);return R.domElement.toDataURL('image/jpeg',.94)};window.EV=ev;window.ready=true;
