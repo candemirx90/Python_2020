@@ -29,7 +29,7 @@ function patch(m,o={}){const u=m.userData.u={uId:{value:0},uFlat:{value:0},uTint
    float gm=max(uGlow.r,max(uGlow.g,uGlow.b));if(gm>.001)outgoingLight=mix(outgoingLight,uGlow/gm*(.30+1.2*dot(outgoingLight,vec3(.33))),clamp(gm*1.9,0.,.8));
    #include <opaque_fragment>`)};
  m.customProgramCacheKey=()=>'p8';mats.push(m);return m}
-function mat(o={}){return patch(new T.MeshStandardMaterial({vertexColors:!o.map,side:T.DoubleSide,roughness:o.rough??.78,metalness:o.metal??0,...o.map?{map:o.map}:{}}),o)}
+function mat(o={}){return patch(new (o.matte?T.MeshPhysicalMaterial:T.MeshStandardMaterial)({...o.matte?{specularIntensity:o.matte}:{},vertexColors:!o.map,side:T.DoubleSide,roughness:o.rough??.78,metalness:o.metal??0,...o.map?{map:o.map}:{}}),o)}
 const TL=new T.TextureLoader(),tx=async(f,srgb,rep=1)=>{const t=await TL.loadAsync('t/'+f+'.jpg');t.wrapS=t.wrapT=T.RepeatWrapping;if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 const surf=async(n,o={})=>{const[b,m,r]=await Promise.all([tx(n+'_b',1),o.noN?null:tx(n+'_n'),o.noR?null:tx(n+'_r')]);return patch(new T.MeshStandardMaterial({map:b,normalMap:m,roughnessMap:r,roughness:o.rough??1,metalness:0,color:new T.Color(o.tint||'#fff'),normalScale:new T.Vector2(o.ns||1,o.ns||1)}),{macro:o.macro??.12})};
 const [ROAD,PAVE,WALL,KERB_,COPE,GRASS]=await Promise.all([surf('road',{tint:'#fff1e2',macro:.2}),surf('pave',{tint:'#d9d3c8',macro:.14}),surf('wall',{tint:'#c9c9c9'}),surf('kerb',{noR:1,rough:.85,tint:'#c9c5be'}),surf('kerb',{noR:1,rough:.85,tint:'#a9a7a2'}),surf('grass',{noN:1,noR:1,rough:.95,tint:'#d8e0b8',macro:.25})]);
@@ -77,6 +77,7 @@ await Promise.all(Object.keys(HS).map(async k=>{const g=await glb(k),[zf,a,b]=HS
 const place=(k,x,z,ry,to=S)=>{const g=new T.Group();for(const[a,m]of HM[k].L){const q=new T.Mesh(a,m);q.castShadow=q.receiveShadow=true;g.add(q)}g.position.set(x,.12,z);g.rotation.y=ry;to.add(g);
  if(k=='813d5deb'){const s=sign('BAKERY',6.55,.66,'#1f4a33','#f1e3b6',.66);s.position.set(0,2.86,.2);g.add(s)}return HM[k].w};
 {let z=-9.4;for(const k of['bfc66126','9304c869','813d5deb','c833292d','9a6bbcb6','6b4c99fc']){const w=HM[k].w;place(k,-3.3,z+w/2,Math.PI/2);z+=w}
+ place('65523e6f',.5,31.2,Math.PI);place('6b4c99fc',10.6,31.2,Math.PI);
  let x=-3.3;for(const k of['592cc589','e837c48d','65523e6f','8d8c5341']){const w=HM[k].w;place(k,x+w/2,-9.4,0);x+=w}}
 // street lamps
 {const g=await glb('4c23a8c8'),L_=[];g.scene.traverse(m=>{if(m.isMesh)L_.push([bake(m,new T.Matrix4().makeScale(.0085,.0085,.0085)),patch(m.material)])});
@@ -165,14 +166,14 @@ const DOG=await(async()=>{const a=await glb('9abfce88'),r=a.scene,g=new T.Group(
  const lead=new B().cyl(.5,0,0,.0085,.0085,1,'#b3201b','x',0,8).mesh();S.add(lead);window.DB=Object.keys(B_);const rest={};for(const k in B_)rest[k]=B_[k].quaternion.clone();
  return{g,lead,tie,bones:B_,rest,col:col_}})();
 // the corner on the pavement: he walks round it, the dog slides after him and cuts it
-const PY=.127,CORN=(()=>{const X=-2.42,Zc=-7.38,r=1.12,Z=Zc-r,st=.01,o=[];let dg=[X,-3.0];const A=Zc+4.4,arc=r*Math.PI/2;
- for(let s=0;s<9;s+=st){let x,z,h;const a0=4.4;if(s<a0){x=X;z=Zc+a0-s;h=Math.PI/2}else if(s<a0+arc){const a=(s-a0)/r;x=X+r*(1-Math.cos(a));z=Zc-r*Math.sin(a);h=Math.PI/2-a}else{x=X+r+s-a0-arc;z=Z;h=0}
+const PY=.127,CORN=(()=>{ // he walks up the right-hand pavement and steers round; the dog slides after him and cuts the bend
+ const o=[],st=.01;let x=3.55,z=12.4,dg=[3.55,14.05];for(let s=0;s<9;s+=st){const u=Math.min(1,Math.max(0,(s-3.6)/2.2)),h=Math.PI/2+.95*Math.sin(Math.PI*u)*Math.sin(Math.PI*u)*(.55);x+=Math.cos(h)*st;z-=Math.sin(h)*st;
   let dx=x-dg[0],dz=z-dg[1],l=Math.hypot(dx,dz);if(l>1.65)dg=[dg[0]+dx/l*(l-1.65),dg[1]+dz/l*(l-1.65)];o.push([x,z,h,dg[0],dg[1],Math.atan2(-(z-dg[1]),x-dg[0])])}return o})();
 const gulls=[];for(let i=0;i<0;i++){const g=new T.Group();for(const s of[-1,1]){const w=new T.Group();w.add(new B().poly([[.12,0,0],[-.12,0,0],[-.05,.02,s*.75],[.05,.02,s*.7]],'#ffffff',8).mesh());g.add(w)}g.add(new B().sph(0,0,0,.12,'#fff',8,2,.8,.8,8).mesh());S.add(g);gulls.push(g)}
 // debris
 const deb=[];for(let i=0;i<16;i++){const m=new B().box(0,0,0,.09+.05*(i%3),.02,.06,['#f4f3ee','#f4f3ee','#8c929b','#f5c93c'][i%4]).mesh();S.add(m);deb.push(m)}
 // ---------- light, buffers, final picture
-const sun=new T.DirectionalLight('#ffe6c4',4.2);sun.position.set(13,17,9);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;sun.shadow.radius=2;S.add(sun,sun.target);
+const sun=new T.DirectionalLight('#ffe6c4',4.2);sun.position.set(13,17,9);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;sun.shadow.radius=2;S.add(sun,sun.target);const fill=new T.DirectionalLight('#fff0e0',0);S.add(fill,fill.target);
 const RT=new T.WebGLRenderTarget(W*SS,H*SS,{type:T.HalfFloatType,samples:+(Q.get('aa')||4),depthTexture:new T.DepthTexture(W*SS,H*SS,T.FloatType)});
 const pS=new T.Scene(),pC=new T.OrthographicCamera(-1,1,1,-1,0,1),pM=new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:{c:{value:RT.texture},d:{value:RT.depthTexture},px:{value:new T.Vector2(1/W/SS,1/H/SS)},foc:{value:5},amt:{value:0},sc:{value:SS},tf:{value:.5},ex:{value:1.35}},vertexShader:'out vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0,1);}',fragmentShader:`in vec2 v;out vec4 o;uniform sampler2D c,d;uniform vec2 px;uniform float foc,amt,sc,tf,ex;
  float Z(vec2 u){float q=texture(d,u).r;return .2*900./(900.-q*(900.-.2));}
@@ -193,10 +194,10 @@ const lz=(f,r,y)=>{const p=P1[IC];return[p[0]+Math.sin(p[2])*f+Math.cos(p[2])*r,
 const shots=[];// [t0,t1,posA,tgtA,fovA,posB,tgtB,fovB]
 const shot=(...a)=>shots.push(a);
 shot(-1,e.v1-.05,[.75,3.9,22],[1.0,2.7,4],50,[.8,2.9,18.8],[1.1,2.3,2],50);
-shot(e.v1-.05,e.v2-.08,[7.6,3.6,8.4],[-.2,1.2,6.0],50,[7.8,3.3,6.2],[.1,1.05,5.8],46);
-shot(e.v2-.08,e.v3-.08,[7.8,3.3,6.2],[.1,1.05,5.8],46,[7.5,3.2,5.8],[.1,1.0,5.8],46);
-shot(e.v3-.08,e.why-.02,[7.5,3.2,5.8],[.1,1.0,5.8],46,[6.2,2.8,5.9],[.1,.95,5.9],45);
-shot(e.why-.02,e.follow-.05,[6.2,2.8,5.9],[.1,.95,5.9],45,[3.9,2.0,6.1],[.6,.8,6.1],45);
+shot(e.v1-.05,e.v2-.08,[7.9,3.3,6.9],[.1,1.0,6.15],54,[7.9,3.2,6.3],[.1,.95,6.05],53);
+shot(e.v2-.08,e.v3-.08,[7.9,3.2,6.3],[.1,.95,6.05],53,[7.8,3.1,6.2],[.1,.95,6.05],53);
+shot(e.v3-.08,e.why-.02,[7.8,3.1,6.2],[.1,.95,6.05],53,[6.6,2.8,6.1],[.1,.95,6.0],49);
+shot(e.why-.02,e.follow-.05,[6.6,2.8,6.1],[.1,.95,6.0],49,[3.9,2.0,6.1],[.6,.8,6.1],45);
 shot(e.follow-.05,e.front-.1,[1.25,3.9,9.0],[1.35,.9,-1.5],50,[1.0,2.7,6.0],[1.75,.95,-2.6],48);
 shot(e.front-.1,e.back,lz(7.9,2.5,2.0),lz(1.2,.7,.75),46,lz(7.0,2.5,1.8),lz(.9,.75,.7),45);
 shot(e.back,e.HIT+.1,lz(-6.6,3.9,2.7),lz(-.2,.4,.7),50,lz(-5.3,3.55,2.2),lz(.3,.55,.8),48);
@@ -222,7 +223,7 @@ const pass=(v,t,a,b,stop)=>{// drive north along the street, slowest in the midd
 const NF=P1.findIndex(p=>{const dx=PATH.bol[0]-p[0],dn=PATH.bol[1]-p[1];return p[1]>-3&&dx*Math.sin(p[2])+dn*Math.cos(p[2])<L-.1});
 // ---------- the man: where he is, what he does, what he feels
 const step=(t,a,d=.25)=>ez((t-a)/d),ST=1.214; // ST = metres per walk cycle
-const wx=z=>-2.29-.16*Math.exp(-Math.pow((z-14.5)/.8,2)),SPOT=[-2.36,-1.35],HOME=[-2.36,6.35];
+const wx=z=>3.2,SPOT=[3.12,2.5],HOME=[3.2,8.2],SH=1.62,SEE=7.1;
 const feel=(t,list)=>{let a=list[0][1],b=a,u=0;for(const[k,m,d]of list)if(t>=k){a=b;b=m;u=step(t,k,d||.22);if(u>=1)a=m}const bl=t%3.1;MAN.face(a,b,u,bl<.16?Math.sin(bl/.16*Math.PI):0,MAN.eye||[0,0])};
 // head and eyes turn to a point in the world
 const look=(x,y,z,k=1)=>{const p=MAN.g.position,h=MAN.g.rotation.y;let w=Math.atan2(-(z-p.z),x-p.x)-h;w=Math.atan2(Math.sin(w),Math.cos(w));w=Math.max(-1.35,Math.min(1.35,w))*k;const v=Math.max(-.5,Math.min(.4,Math.atan2(y-1.75,Math.hypot(x-p.x,z-p.z))))*k;
@@ -236,44 +237,44 @@ const walkAt=t=>16.4-1.22*(t-e.walk);
 function actor(t,opening){
  MAN.g.visible=!opening&&!(t>=e.line-.05&&t<e.drag-.05);if(!MAN.g.visible)return;MAN.eye=[0,0];
  if(t<e.v1-.05){ // strolling; something catches his eye
-  const z=walkAt(t);put(wx(z),z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);const u=step(t,7.55,.5);look(wx(z)+1.6,1.0,z+1.1,u);feel(t,[[0,'neutral'],[7.6,'curious',.35]])}
+  const z=walkAt(t);put(wx(z),z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);const u=step(t,7.55,.5);look(wx(z)-1.6,1.0,z+1.1,u);feel(t,[[0,'neutral'],[7.6,'curious',.35]])}
  else if(t<e.follow-.05){ // watching the scraped cars go by
-  put(HOME[0]+.02,HOME[1]+.45,0);MAN.play([[IDL,t,1]]);
+  put(3.1,SEE,Math.PI);MAN.play([[IDL,t,1]]);
   const c=t<12.3?nOf(t,e.v1-.6,e.v2+.3):t<14.35?nOf(t,e.v2-.35,e.v3+.25):-6.0;const z0=t<9.4?Math.min(-c-1.2,13):Math.max(-6,Math.min(13,-c-1.2));look(0,.9,lerp(z0,6.4,t>14.35?step(t,14.35,.4):0),t<12.55||t>13.3?.85:.5);
   if(t>12.5&&t<13.35)MAN.turn('Bip01_Head',[1,0,0],.16*step(t,12.55,.3));if(t>e.why){MAN.turn('Bip01_Spine',[0,0,1],-.22*step(t,e.why,.6));MAN.turn('Bip01_Head',[1,0,0],.18*step(t,e.why+.2,.4))}
   feel(t,[[0,'curious'],[10.35,'surprised'],[12.45,'curious'],[13.55,'surprised',.18],[e.why-.1,'curious',.3]])}
  else if(t<e.dog-.05){
-  if(t<e.clue-.09){const z=3.75-1.22*(t-e.follow);put(-2.27,z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);look(0,1,z-2,.6);feel(t,[[0,'curious']])}
-  else{put(...SPOT,.42);MAN.play([[IDL,t+3,1]]);const cl_=t<e.front;look(PATH.bol[0],cl_?1.3:.9,-PATH.bol[1],.9);
+  if(t<e.clue-.09){const z=5.65-1.22*(t-e.follow);put(3.15,z,Math.PI/2);MAN.play([[WK,(16.4-z)/ST*CY(),1]]);look(0,1,z-2,.6);feel(t,[[0,'curious']])}
+  else{put(...SPOT,SH);MAN.play([[IDL,t+3,1]]);const cl_=t<e.front;look(PATH.bol[0],cl_?1.3:.9,-PATH.bol[1],.9);
    if(cl_)arm('R',step(t,e.clue+.2,.3),[.75,-.35,.12],[.95,.05,-.1]);
    if(t>e.HIT&&t<e.lift){const k=step(t,e.HIT,.15)*(1-step(t,32.35,.4));arm('L',k,[.5,-.6,.35],[.35,.9,-.3]);arm('R',k,[.5,-.6,.35],[.35,.9,-.3]);MAN.turn('Bip01_Head',[1,0,0],.2*step(t,32.5,.3))}
    feel(t,[[0,'curious'],[e.clue+.05,'surprised',.18],[e.front,'curious'],[e.HIT-.02,'scared',.1],[31.95,'surprised',.1],[32.42,'curious',.3],[e.lift,'surprised'],[e.steer,'curious']])}}
  else if(t<e.line-.05){ // the dog that won't walk, dragged round the corner
   const s=lerp(2.75,6.9,(t-e.dog+.05)/(e.line-e.dog)),p=CORN[Math.floor(s*100)];put(p[0],p[1],p[2]);MAN.play([[WK,s/ST*CY(),1]]);MAN.turn('Bip01_Spine',[0,0,1],-.16);arm('R',1,[-.55,-.75,.3],[-.75,-.5,.1]);look(p[3],.2,p[4],.75);feel(t,[[0,'uneasy']]);
   V.visible=aR.visible=aB.visible=false;DOG.g.visible=true;DOG.g.position.set(p[3],PY,p[4]);DOG.g.rotation.set(0,p[5]+.05*Math.sin(t*11),0);lead()}
- else if(t<e.fast-.08){put(...SPOT,.42);MAN.play([[IDL,t+3,1]]);const p=V.position;look(p.x,.9,p.z,.9);feel(t,[[0,'surprised'],[e.fix,'curious'],[e.miss,'happy']])}
+ else if(t<e.fast-.08){put(...SPOT,SH);MAN.play([[IDL,t+3,1]]);const p=V.position;look(p.x,.9,p.z,.9);feel(t,[[0,'surprised'],[e.fix,'curious'],[e.miss,'happy']])}
  else if(t<e.take-.05){ // the bad idea, the fast car, the plea
-  put(...HOME,-1.35);MAN.play([[NV,t+2,.25],[IDL,t,.75]]);const Zc=22-(t-e.ZOOM+.05)*46-1.5,z=t-e.ZOOM;
-  const q=step(t,e.ZOOM-.42,.2),r=step(t,e.dont-.3,.05);if(z<-.42)look(-2.0,1.9,8.8,.95);else if(!r)look(0,1.1,Math.max(-9,Math.min(20,Zc)),.95);else{look(-1.5,1.66,9.2,.9);MAN.turn('Bip01_Head',[0,1,0],.2*Math.sin((t-e.dont)*9))}
-  const k=step(t,e.ZOOM-.2,.16);if(k){arm('L',k,[.42,-.7,.35],[.4,.9,.05]);arm('R',k,[.42,-.7,.35],[.4,.9,.05]);if(!r){MAN.g.position.x-=.10*k;MAN.turn('Bip01_Spine',[0,0,1],.16*k)}}
+  put(...HOME,-1.79);MAN.play([[NV,t+2,.25],[IDL,t,.75]]);const Zc=22-(t-e.ZOOM+.05)*46-1.5,z=t-e.ZOOM;
+  const q=step(t,e.ZOOM-.42,.2),r=step(t,e.dont-.3,.05);if(z<-.42)look(2.84,1.9,HOME[1]+2.45,.95);else if(!r)look(0,1.1,Math.max(-9,Math.min(20,Zc)),.95);else{look(2.34,1.66,HOME[1]+2.85,.9);MAN.turn('Bip01_Head',[0,1,0],.2*Math.sin((t-e.dont)*9))}
+  const k=step(t,e.ZOOM-.2,.16);if(k){arm('L',k,[.42,-.7,.35],[.4,.9,.05]);arm('R',k,[.42,-.7,.35],[.4,.9,.05]);if(!r){MAN.g.position.x+=.10*k;MAN.turn('Bip01_Spine',[0,0,1],.16*k)}}
   feel(t,[[0,'curious'],[67.15,'cheeky',.3],[e.ZOOM-.45,'surprised',.12],[e.ZOOM-.18,'scared',.12]])}
  else{ // calm again, the dog beside him
-  put(...HOME,-1.13);MAN.play([[IDL,t,.55],[TK,t-e.take+4,.45]]);arm('R',1,[.25,-1,.2],[.55,-.55,.15]);if(t>e.take3)arm('L',step(t,e.take3,.25),[.5,-.45,.35],[.25,1,.05]);look(-1.45,1.7,10.4,.9);
-  feel(t,[[0,'worried'],[e.take+.35,'happy',.5]]);DOG.g.visible=true;DOG.g.position.set(-2.12,PY,7.1);DOG.g.rotation.set(0,-1.15,0);lead()}
+  put(...HOME,-2.01);MAN.play([[IDL,t,.55],[TK,t-e.take+4,.45]]);arm('R',1,[.25,-1,.2],[.55,-.55,.15]);if(t>e.take3)arm('L',step(t,e.take3,.25),[.5,-.45,.35],[.25,1,.05]);look(2.29,1.7,HOME[1]+4.05,.9);
+  feel(t,[[0,'worried'],[e.take+.35,'happy',.5]]);DOG.g.visible=true;DOG.g.position.set(2.92,PY,HOME[1]+.75);DOG.g.rotation.set(0,-1.99,0);lead()}
 }
 // cameras that belong to him
 const V_3=(a,b,u)=>a.map((q,i)=>lerp(q,b[i],u));
 const TRACK=[
- [e.walk-.05,7.42,(u,t)=>{const z=walkAt(t);return[[-.75-.1*u,2.45,z+4.9-.5*u],[-1.72,1.62,z],48]}],
- [7.42,e.v1-.05,(u,t)=>{const z=walkAt(t);return[[-1.62,1.72,z-1.65+.25*u],[wx(z)-.05,1.6,z],35-3*u]}],
- [12.5,13.34,u=>[[-1.12+.06*u,1.72,HOME[1]+.12],[HOME[0]+.1,1.66,HOME[1]+.45],35-4*u]],
- [e.follow-.05,e.clue-.09,(u,t)=>{const z=3.75-1.22*(t-e.follow);return[[-.55,2.75,z+4.9-.6*u],[-1.25,1.25,z],50]}],
- [e.clue-.09,e.clue+1.12,u=>[[SPOT[0]+1.42-.1*u,1.72,SPOT[1]-1.0],[SPOT[0]+.1,1.6,SPOT[1]],37-4*u]],
- [31.97,e.lift-.05,u=>[[SPOT[0]+1.3-.12*u,1.72,SPOT[1]-.92],[SPOT[0]+.06,1.64,SPOT[1]],34-4*u]],
- [e.dog-.05,e.line-.05,u=>[V_3([1.5,4.3,-3.3],[1.9,4.5,-4.1],u),V_3([-2.5,.45,-6.1],[-1.75,.45,-7.6],u),45]],
- [e.fast-.08,e.ZOOM+.45,u=>[[-2.18,1.74,8.85-.35*u],[-2.27,1.6,HOME[1]],36-3*u]],
- [e.dont-.06,e.take-.05,u=>[[-1.75,1.72,8.45-.25*u],[-2.32,1.63,HOME[1]],33-3*u]],
- [e.take-.05,e.END+1,u=>[[-1.5,1.95,10.55-.35*u],[-2.12,1.3,HOME[1]],49.5-1.5*u]]];
+ [e.walk-.05,7.42,(u,t)=>{const z=walkAt(t);return[[1.55+.1*u,2.45,z+4.9-.5*u],[2.62,1.62,z],48]}],
+ [7.42,e.v1-.05,(u,t)=>{const z=walkAt(t);return[[2.5,1.72,z-1.65+.25*u],[wx(z)+.03,1.6,z],35-3*u]}],
+ [12.5,13.34,u=>[[1.88-.06*u,1.72,SEE-.33],[3.02,1.66,SEE],35-4*u]],
+ [e.follow-.05,e.clue-.09,(u,t)=>{const z=5.65-1.22*(t-e.follow);return[[1.5,2.75,z+4.9-.6*u],[2.45,1.25,z],50]}],
+ [e.clue-.09,e.clue+1.12,u=>[[SPOT[0]-.55+.05*u,1.72,SPOT[1]-1.65],[SPOT[0]-.03,1.6,SPOT[1]],37-4*u]],
+ [31.97,e.lift-.05,u=>[[SPOT[0]-.5+.05*u,1.72,SPOT[1]-1.5],[SPOT[0]-.02,1.64,SPOT[1]],34-4*u]],
+ [e.dog-.05,e.line-.05,u=>[V_3([-.5,4.1,6.6],[-.7,4.0,3.4],u),V_3([3.2,.5,9.8],[2.9,.5,6.2],u),46]],
+ [e.fast-.08,e.ZOOM+.45,u=>[[3.02,1.74,HOME[1]+2.5-.35*u],[3.11,1.6,HOME[1]],36-3*u]],
+ [e.dont-.06,e.take-.05,u=>[[2.59,1.72,HOME[1]+2.1-.25*u],[3.16,1.63,HOME[1]],33-3*u]],
+ [e.take-.05,e.END+1,u=>[[2.34,1.95,HOME[1]+4.2-.35*u],[2.96,1.3,HOME[1]],49.5-1.5*u]]];
 function show(t){
  const T0=t,HERO=t<e.open2-.08;if(HERO)t=e.but+.7+t*.4;else if(t<e.walk-.05)t=e.cut+.95+t*1.2/e.walk;DOG.g.visible=DOG.lead.visible=false;
  for(const v of[V1,V2,V3,V])v.visible=false;for(const r of[F1,R1,F2,R2,RG])r.visible=false;aB.visible=aR.visible=aS.visible=false;
@@ -309,23 +310,24 @@ function show(t){
  const tr=T0<e.walk-.05?null:TRACK.find(s=>t>=s[0]&&t<s[1]);let sp=v3(s[2],s[5],u),tg=v3(s[3],s[6],u),fv=lerp(s[4],s[7],u);if(tr){const q=tr[2]((t-tr[0])/(tr[1]-tr[0]),t);sp=new T.Vector3(...q[0]);tg=new T.Vector3(...q[1]);fv=q[2]}
  cam.position.copy(sp);if(!HERO&&T0<e.walk-.05){tg.x-=1.15;tg.z-=1.25}if(shake){cam.position.x+=.09*shake*Math.sin(t*95);cam.position.y+=.07*shake*Math.cos(t*113)}cam.fov=fv;cam.lookAt(tg);cam.updateProjectionMatrix();
  for(const A of[aB,aR,aS])A.rotation.y=Math.atan2(cam.position.x-A.position.x,cam.position.z-A.position.z);
- back.visible=!(t>=e.dog-.05&&t<e.line-.05)&&cam.position.y<7&&(cam.position.x<2.6||cam.position.z<-2.9);
+ back.visible=cam.position.y<7&&(cam.position.x<4.6||cam.position.z<-2.9);
  sun.target.position.copy(tg);sun.position.copy(tg).add(new T.Vector3(12,17.5,13));
- V.userData.frame.visible=!V.userData.body.visible||V.userData.body.position.y>.01;{const near=tr&&fv<40;pM.uniforms.amt.value=near?1.1:.22;pM.uniforms.foc.value=near?sp.distanceTo(MAN.g.position.clone().setY(1.6)):sp.distanceTo(tg)}draw()}
+ V.userData.frame.visible=!V.userData.body.visible||V.userData.body.position.y>.01;{const near=tr&&fv<40;fill.intensity=near?1.5:0;fill.position.copy(cam.position).add(new T.Vector3(0,1.2,0));fill.target.position.copy(tg);pM.uniforms.amt.value=near?1.1:.22;pM.uniforms.foc.value=near?sp.distanceTo(MAN.g.position.clone().setY(1.6)):sp.distanceTo(tg)}draw()}
 const RPc=PATH.P1[PATH.ic],lc=(f,r)=>[RPc[0]+Math.sin(RPc[2])*f+Math.cos(RPc[2])*r,-(RPc[1]+Math.cos(RPc[2])*f-Math.sin(RPc[2])*r)];
 let back;const CX=2.41,CZ=-2.97;
 {const x=CX+.27,z=CZ+.27,wall=new TX(WALL,1.9),cope=new TX(COPE,1.3),lawn=new TX(GRASS,2.2),path=new TX(PAVE,1.95);
  const post=await(async()=>{const g=await glb('d82c30f8'),L_=[];g.scene.traverse(m=>{if(m.isMesh){m.material.roughness=.95;L_.push([bake(m,new T.Matrix4().makeScale(.82,.86,.82).premultiply(new T.Matrix4().makeTranslation(0,.98,0))),patch(m.material)])}});return(x,z)=>L_.map(([a,m])=>{const q=new T.Mesh(a,m);q.position.set(x,0,z);q.castShadow=q.receiveShadow=true;S.add(q);return q})})();
  const P0=post(x,z);post(x+2.5,z);
- wall.box(x,.48,z+16.2,.28,.74,31.9).box(x+18,.48,z,30.4,.74,.28);for(let i=0;i<32;i++)cope.box(x,.88,z+.72+i,.42,.09,.985);for(let i=0;i<30;i++)cope.box(x+3.3+i,.88,z,.985,.09,.42);
- lawn.box(x+16.2,.1,z+16.2,32,.1,32);path.box(x+1.25,.118,z+4.6,1.35,.1,9);for(const t of[wall,cope,lawn,path])t.mesh();
+ // the wall steps back from the street to leave a pavement on the right; the post still stands out at the corner
+ const XW=4.15,ZJ=1.4;wall.box(x,.48,(z+ZJ)/2+.1,.28,.74,ZJ-z+.08).box((x+XW)/2,.48,ZJ,XW-x+.28,.74,.28).box(XW,.48,ZJ+14.2,.28,.74,28.6).box(x+18,.48,z,30.4,.74,.28);for(let i=0;i<4;i++)cope.box(x,.88,z+.72+i*.98,.42,.09,.965);cope.box(x+.52,.88,ZJ,1.45,.09,.42);for(let i=0;i<29;i++)cope.box(XW,.88,ZJ+.29+i,.42,.09,.985);for(let i=0;i<30;i++)cope.box(x+3.3+i,.88,z,.985,.09,.42);
+ lawn.box(x+16.2,.1,(z+ZJ)/2,32,.1,ZJ-z).box(XW+15,.1,ZJ+15,30,.1,30);path.box(x+1.25,.118,z+1.9,1.35,.1,3.6).box(x+3.25,.118,z+3.05,2.65,.1,1.3);for(const t of[wall,cope,lawn,path])t.mesh();
  const G=new B(),I='#17191c';for(let i=0;i<13;i++){const h=1.1+.24*Math.sin(i/12*Math.PI);G.cyl(x+.36+i*.148,.22+h/2,z,.011,.011,h,I,'y',0,8);G.add(new T.ConeGeometry(.022,.075,8).translate(x+.36+i*.148,.25+h,z),I)}for(const y of[.3,1.18])G.box(x+1.25,y,z,1.94,.035,.022,I);G.box(x+1.25,.76,z,.035,1.06,.03,I).sph(x+1.25,.8,z-.035,.026,'#b08d3c');S.add(G.mesh({rough:.45,metal:.6}));
  // paint from other cars, left on the post
  const tex=sd=>{let s=sd;const r=()=>(s=(s*16807)%2147483647)/2147483647,c=document.createElement('canvas');c.width=512;c.height=512;const q=c.getContext('2d');for(let i=0;i<190;i++){q.globalAlpha=.25+.5*r();q.fillStyle=['#1f4f8f','#9c1d18','#d8cfb6','#1d2c55','#e6e6e2','#2b2d30','#1f4f8f','#d8cfb6'][i%8];const y=70+r()*r()*370,X=r()*190,w=50+r()*r()*270,h=.8+r()*r()*r()*15;q.beginPath();for(let j=0;j<=12;j++)q.lineTo(X+w*j/12,y-h*Math.sin(Math.PI*j/12)*(.4+.6*r()));for(let j=12;j>=0;j--)q.lineTo(X+w*j/12,y+h*Math.sin(Math.PI*j/12)*(.4+.6*r()));q.fill()}worn(q,r,5200,2.6);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
  decal(P0,[x-.27,.80,z],[0,-Math.PI/2,0],[.56,.62,.3],tex(77),S);decal(P0,[x,.80,z-.27],[0,Math.PI,0],[.56,.62,.3],tex(991),S);
  // grass blades
  const bl=new T.BufferGeometry();bl.setAttribute('position',new T.Float32BufferAttribute([-.007,0,0,.007,0,0,.005,.5,.03,-.007,0,0,.005,.5,.03,-.004,.5,.03,-.004,.5,.03,.005,.5,.03,0,1,.12],3));bl.computeVertexNormals();for(let i=0;i<9;i++)bl.attributes.normal.setXYZ(i,0,1,.25);
- const n=26000,im=new T.InstancedMesh(bl,new T.MeshLambertMaterial({side:T.DoubleSide}),n),o=new T.Object3D(),c=new T.Color();for(let i=0;i<n;i++){let X,Z;do{X=x+.2+Math.pow(rnd(),1.3)*13;Z=z+.2+Math.pow(rnd(),1.2)*24}while(Math.abs(X-x-1.25)<.72&&Z<z+9);o.position.set(X,.14,Z);o.rotation.set((rnd()-.5)*.5,rnd()*6.3,(rnd()-.5)*.5);o.scale.set(1.2,.07+.09*rnd(),1);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHSL(.235+.05*rnd(),.42+.15*rnd(),.17+.13*rnd()))}im.receiveShadow=true;im.frustumCulled=false;S.add(im);
+ const n=26000,im=new T.InstancedMesh(bl,new T.MeshLambertMaterial({side:T.DoubleSide}),n),o=new T.Object3D(),c=new T.Color();for(let i=0;i<n;i++){let X,Z;do{X=x+.2+Math.pow(rnd(),1.3)*13;Z=z+.2+Math.pow(rnd(),1.2)*24}while((Math.abs(X-x-1.25)<.72&&Z<z+3.75)||(X>x+1.2&&X<x+4.6&&Math.abs(Z-z-3.05)<.68)||(X<XW+.2&&Z>ZJ-.2));o.position.set(X,.14,Z);o.rotation.set((rnd()-.5)*.5,rnd()*6.3,(rnd()-.5)*.5);o.scale.set(1.2,.07+.09*rnd(),1);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHSL(.235+.05*rnd(),.42+.15*rnd(),.17+.13*rnd()))}im.receiveShadow=true;im.frustumCulled=false;S.add(im);
  back=new T.Group();S.add(back);let zz=-.5;for(const k of['65523e6f','8d8c5341','6b4c99fc']){const w=HM[k].w;place(k,7.6,zz+w/2,-Math.PI/2,back);zz+=w}
  back.traverse(o=>o.castShadow=false)}
 // ---------- the handbrake turn: the nose points right, the locked back wheels slide out to the left

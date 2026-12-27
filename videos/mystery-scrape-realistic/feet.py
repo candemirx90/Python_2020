@@ -6,8 +6,8 @@ try:
   with sync_playwright() as p:
     b,g=shoot.open_(p,1,8141);R=g.evaluate("(()=>{const o=[];for(let i=0;i<2457;i+=2)o.push([i/30,feet(i/30)]);return o})()");b.close()
 finally:s.kill()
-# pavement: west strip x -3.3..-1.87 , north strip z -9.4..-7.77 ; kerb outer edge at -1.69 / -7.6
-on=lambda x,z,m=0:(-3.3<=x<=-1.69-m) or (-9.4<=z<=-7.6-m and x>-3.3)
+# pavement: right-hand strip x 2.19..4.01, south of the wall step
+on=lambda x,z,m=0:2.19+m<=x<=4.01-m and 1.54<=z<=31
 bad=[(round(t,2),[round(c,2) for c in q]) for t,F in R if F for q in F[:4]+F[5:] if not on(q[0],q[2])]
 low=min(q[1] for t,F in R if F for q in F[2:4]);print('checked',sum(1 for t,F in R if F),'moments; off the pavement:',len(bad),bad[:6]);print('lowest toe height',round(low,3))
 # foot slide while the foot is planted

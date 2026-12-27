@@ -25,7 +25,7 @@ export async function loadMan(dir,mat,anim=[]){
   const keep=[];for(const[k,i]of Object.entries(m.morphTargetDictionary||{})){const q=k.match(/(?:AK|HB)_\d+_(.+)$/)?.[1];if(q&&used.has(q))keep.push([q,i])}
   if(G.morphAttributes.position){G.morphAttributes={position:keep.map(([q,i])=>G.morphAttributes.position[i])};m.morphTargetDictionary=Object.fromEntries(keep.map(([q],j)=>[q,j]));m.morphTargetInfluences=keep.map(()=>0)}
   const list=Array.isArray(m.material)?m.material:[m.material];
-  const M=list.map(q=>{const kind=/opac/i.test(q.name)?'o':/head/i.test(q.name)?'h':'b',map=kind=='o'?op:kind=='h'?hc:bc,x=mat({map:map||hc});x.gradientMap=soft;x.normalMap=kind=='b'?bn:kind=='h'?hn:null;x.normalScale=new T.Vector2(.8,.8);if(kind=='o'){x.alphaTest=.45;x.side=T.DoubleSide}else x.side=T.FrontSide;x.userData.u.uId.value=.37;if(kind!='b')x.userData.flat=true;return x});
+  const M=list.map(q=>{const kind=/opac/i.test(q.name)?'o':/head/i.test(q.name)?'h':'b',map=kind=='o'?op:kind=='h'?hc:bc,x=mat({map:map||hc,matte:kind=='b'?0:.12});x.gradientMap=soft;x.normalMap=kind=='b'?bn:kind=='h'?hn:null;x.normalScale=new T.Vector2(.8,.8);if(kind=='o'){x.alphaTest=.45;x.side=T.DoubleSide}else x.side=T.FrontSide;x.userData.u.uId.value=.37;if(kind!='b')x.userData.flat=true;return x});
   m.material=Array.isArray(m.material)?M:M[0];m.castShadow=m.receiveShadow=true;m.frustumCulled=false}
  root.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(root),h=bb.max.y-bb.min.y,sc=h>20?.01:1;const inner=new T.Group();inner.add(root);root.scale.multiplyScalar(sc);inner.rotation.y=Math.PI/2;g.add(inner);
  const rest={};for(const k in bones)rest[k]=bones[k].quaternion.clone();
