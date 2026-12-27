@@ -179,6 +179,7 @@ committing — skills are instructions Claude will follow.
 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (MIT) | `ffmpeg-skill` | Cutting, captions, vertical crop, loudness |
 | [motion-reel](https://github.com/Aries-Spring/motion-reel) (MIT) | `motion-reel` | 2D and Three.js reels with music made in code |
 | [motion-graphics](https://github.com/Barty-Bart/motion-graphics) (MIT) | `explainer-default`, `explainer-engaging`, `explainer-high-energy`, `motion-broll`, `object-separation`, `sound-effects` | Explainers, B-roll, cutouts, sound effects |
+| made for this project, using [Audiobox Aesthetics](https://github.com/facebookresearch/audiobox-aesthetics) (CC BY 4.0) | `music-check` | Rating and measuring music and sound |
 | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT) | 18 `threejs-*` skills | Three.js 0.188 reference |
 
 ### Skills: research
