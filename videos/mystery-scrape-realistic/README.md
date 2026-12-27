@@ -1,9 +1,9 @@
 # The Mystery Scrape: realistic version
 
-The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v11.mp4` is the latest finished film (version 12, with a new street lamp, is being rendered), and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. v11 still shows the earlier street lantern, which its maker (Shaddy) now sells. Earlier versions: v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 will have a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v11.mp4` is the latest finished film (version 12, with a new street lamp and a beagle, is being rendered), and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. v11 still shows the earlier street lantern, which its maker (Shaddy) now sells. Earlier versions: v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 will have a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
-- Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
+- Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
 - The man's long trousers were made from his own shorts: `legs.py` reads the model and `trousers.py` writes `trousers.bin` and the two `trousers_*.jpg` pictures. `preview-3.jpg` shows them.
 
 - `full.sh` renders the whole film in eight parts and adds the sound. The sound comes from `../mystery-scrape-sedan` (see its `SOUND.md`); the paths at the top of the script are from the original work folder.
@@ -12,7 +12,7 @@ The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic mod
 
 For version 12. Put the full list from the Models table on a page you control and link to it.
 
-> 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, dog by quander, stone pillar by jayanam, street lamp by pgonarg.
+> 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0
 > Full titles, links and changes: [your credits page address]
 
@@ -34,7 +34,6 @@ Files come from the [Objaverse collection](https://huggingface.co/datasets/allen
 | `a/8d8c5341.glb` | Nivelles House 5 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/8d8c5341da4f4487a71897a3762c0aa8 |
 | `a/9304c869.glb` | Feluy Village House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9304c869ff07425399a054d548bdf4fb |
 | `a/9a6bbcb6.glb` | Nivelles House 9 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9a6bbcb6da704592b368e29b87cac11d |
-| `a/9abfce88.glb` | Animated Dog, Shiba Inu | quander | CC BY 4.0 | https://sketchfab.com/3d-models/9abfce885a834399b2c3ccaed51cd474 |
 | `a/b75d4fbb.glb` | Fumay House 1 [France] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/b75d4fbbee614c4898ee5214b9fd04aa |
 | `a/bfc66126.glb` | Nivelles House 10 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/bfc66126b51a448faa3db605d9b6b4a9 |
 | `a/c833292d.glb` | Nivelles House 8 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/c833292dba6e4d41a750d03471ac52c3 |

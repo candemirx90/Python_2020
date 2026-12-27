@@ -2,6 +2,7 @@ import * as T from 'three';
 import {loadMan} from './man.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 import {DecalGeometry} from 'three/addons/geometries/DecalGeometry.js';
 const J=async f=>(await fetch(f)).json();
 const {ev,caps}=await J('ev.json'),PATH=await J('path.json');
@@ -162,15 +163,36 @@ const aB=arrow(BLU),aR=arrow(REDc),aS=arrow(REDc);
 // ---------- "you": a realistic man with a face that moves (see man.js). faces +x; stays on the pavement
 const MAN=await loadMan('m/01',mat,['m_walk_neutral_01','m_idle_neutral_01','m_idle_breathe_01','m_gestic_talk_neutral_01','m_idle_nervous_01']);S.add(MAN.g);for(const x of mats)if(x.userData.flat)x.userData.u.uFlat.value=1;
 // a dog that refuses to walk: flat on its belly, pulled along by the lead. local +x = nose
-// the dog that refuses to walk (Shiba, lying on its belly). local +x = nose
-const DOG=await(async()=>{const a=await glb('9abfce88'),r=a.scene,g=new T.Group(),inner=new T.Group();inner.add(r);inner.rotation.y=Math.PI/2;g.add(inner);let sk;const B_={};r.traverse(n=>{if(n.isBone)B_[n.name.replace(/_\d+$/,'').replace(/jnt\d+$/,'jnt')]??=n;if(n.isMesh){n.castShadow=n.receiveShadow=true;n.frustumCulled=false;const m=n.material;m.metalness=0;m.metalnessMap=null;m.roughness=.9;patch(m);sk=n}});
- const mx=new T.AnimationMixer(r),ac=mx.clipAction(a.animations.find(c=>/rollover/.test(c.name)));ac.play();mx.setTime(0);r.scale.setScalar(.0092);g.updateMatrixWorld(true);
- const b=new T.Box3().setFromObject(sk,true),c=b.getCenter(new T.Vector3());inner.position.set(-c.x,-b.min.y-.01,-c.z);S.add(g);g.updateMatrixWorld(true);
- const at=k=>B_[k].getWorldPosition(new T.Vector3()),nb=at('neck_base_jnt'),hd=at('head_jnt'),d=hd.clone().sub(nb).normalize();
- const col_=new T.Mesh(new T.TorusGeometry(.103,.014,10,36),mat({}));col_.material.vertexColors=false;col_.material.color.set('#b3201b');col_.material.roughness=.5;col_.castShadow=true;col_.position.copy(nb).lerp(hd,.42);col_.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),d);g.add(col_);
- const tie=new T.Object3D();tie.position.copy(col_.position).add(new T.Vector3(.02,.095,0));g.add(tie);blob(1.15,.6,0,.006,g,.7);
- const lead=new B().cyl(.5,0,0,.0085,.0085,1,'#b3201b','x',0,8).mesh();S.add(lead);window.DB=Object.keys(B_);const rest={};for(const k in B_)rest[k]=B_[k].quaternion.clone();
- return{g,lead,tie,bones:B_,rest,col:col_}})();
+// the dog that refuses to walk: sits down and braces its front legs (Microsoft Rocketbox, MIT). local +x = nose
+const DOGK='Beagle';
+const DOG=await(async()=>{const BG=DOGK=='Beagle',P=BG?'beagle_':'dog_',SC=BG?.0128:.0094,r=await new FBXLoader().loadAsync('d/'+DOGK+'.fbx'),g=new T.Group(),inner=new T.Group();inner.add(r);inner.rotation.y=Math.PI/2;g.add(inner);
+ const tl=new T.TextureLoader(),map=await tl.loadAsync('d/'+DOGK+'.jpg'),bmp=await tl.loadAsync('d/'+DOGK+'_bump.jpg');map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;let sk;const b={};
+ r.traverse(n=>{if(n.isBone)b[n.name.replace(P,'')]=n;if(n.isMesh){n.castShadow=n.receiveShadow=true;n.frustumCulled=false;n.material=new T.MeshStandardMaterial({map,bumpMap:bmp,bumpScale:1.2,roughness:.88});patch(n.material);sk=n}});
+ r.updateMatrixWorld(true);
+ // all directions below are in the dog's own frame: y up, z forward
+ const V=(...a)=>new T.Vector3(...a),wq=n=>n.getWorldQuaternion(new T.Quaternion()),wp=n=>n.getWorldPosition(new T.Vector3()),setW=(n,q)=>{n.quaternion.copy(wq(n.parent).invert().multiply(q));n.updateMatrixWorld(true)};
+ g.remove(inner);inner.remove(r);r.updateMatrixWorld(true);
+ const aim=(n,c,d)=>{const q=new T.Quaternion().setFromUnitVectors(wp(b[c]).sub(wp(b[n])).normalize(),V(...d).normalize());setW(b[n],q.multiply(wq(b[n])))};
+ const headQ=wq(b.Head),X=V(1,0,0);
+ const Q0={},P0={};for(const k in b){Q0[k]=b[k].quaternion.clone()}const toe0=wq(b.L_Toe0),toeR=wq(b.R_Toe0),fi0=wq(b.L_Finger0),fiR=wq(b.R_Finger0),dy0=wp(b.L_Toe0).y-wp(b.L_Finger0).y,bip=b.Bip01.quaternion.clone();
+ const pose=pit=>{for(const k in b)b[k].quaternion.copy(Q0[k]);r.updateMatrixWorld(true);
+ setW(b.Bip01,new T.Quaternion().setFromAxisAngle(X,-pit).multiply(wq(b.Bip01)));
+ for(const[s,x]of[['L',1],['R',-1]]){aim(s+'_Thigh',s+'_Calf',[.34*x,-.10,.94]);aim(s+'_Calf',s+'_Foot',[.05*x,-.66,-.74]);aim(s+'_Foot',s+'_Toe0',[.12*x,-.12,.98]);
+  aim(s+'_UpperArm',s+'_Forearm',[.10*x,-.96,.10]);aim(s+'_Forearm',s+'_Hand',[.06*x,-.92,.40]);aim(s+'_Hand',s+'_Finger0',[.04*x,-.80,.60]);setW(b[s+'_Toe0'],s=='L'?toe0:toeR);setW(b[s+'_Finger0'],s=='L'?fi0:fiR)}
+ return wp(b.L_Toe0).y-wp(b.L_Finger0).y-dy0};
+ let lo=0,hi=1.2;for(let i=0;i<18;i++){const m=(lo+hi)/2;pose(m)>0?lo=m:hi=m}window.dogPose=[lo,pose(lo)];
+ aim('Neck','Neck1',[0,.86,.5]);aim('Neck1','Neck2',[0,.9,.42]);aim('Neck2','Head',[0,.86,.5]);
+ setW(b.Head,new T.Quaternion().setFromAxisAngle(X,.10).premultiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-.32)).multiply(headQ));
+ aim('Tail','Tail1',[.1,-.30,-.95]);aim('Tail1','Tail2',[.25,-.12,-.96]);aim('Tail2','Tail3',[.4,.02,-.9]);
+ r.scale.setScalar(SC);inner.add(r);g.add(inner);g.updateMatrixWorld(true);
+ const bx=new T.Box3().setFromObject(sk,true),c=bx.getCenter(V());inner.position.set(-c.x,-bx.min.y-.004,-c.z);S.add(g);g.updateMatrixWorld(true);
+ // collar and the ring where the lead is tied
+ const n1=wp(b.Neck1),n2=wp(b.Neck2),d=n2.clone().sub(n1).normalize(),R0=BG?.088:.105,col_=new T.Mesh(new T.TorusGeometry(R0,.011,10,40),mat({}));col_.material.vertexColors=false;col_.material.color.set('#b3201b');col_.material.roughness=.5;col_.castShadow=true;col_.position.copy(n1).lerp(n2,.55);col_.quaternion.setFromUnitVectors(V(0,0,1),d);g.add(col_);
+ const tie=new T.Object3D();tie.position.copy(col_.position).add(V(R0*.9,-.02,0));g.add(tie);blob((bx.max.x-bx.min.x)*1.25,.55,0,.006,g,.7);
+ const lead=new B().cyl(.5,0,0,.0085,.0085,1,'#b3201b','x',0,8).mesh();S.add(lead);
+ // the lead is tied where the collar faces the hand; when he pulls from the front it runs past the side of the head
+ const axis=d.clone(),aimTie=h=>{const v=g.worldToLocal(h.clone()).sub(col_.position),f=v.x>0;v.addScaledVector(axis,-v.dot(axis)).normalize();if(f)v.set(.25,0,-1).addScaledVector(axis,-V(.25,0,-1).dot(axis)).normalize();tie.position.copy(col_.position).addScaledVector(v,R0+.008);tie.updateMatrixWorld(true)};
+ return{g,lead,tie,aimTie,bones:b,col:col_}})();
 // the corner on the pavement: he walks round it, the dog slides after him and cuts it
 const PY=.127,CORN=(()=>{ // he walks up the right-hand pavement and steers round; the dog slides after him and cuts the bend
  const o=[],st=.01;let x=3.55,z=12.4,dg=[3.55,14.05];for(let s=0;s<9;s+=st){const u=Math.min(1,Math.max(0,(s-3.6)/2.2)),h=Math.PI/2+.95*Math.sin(Math.PI*u)*Math.sin(Math.PI*u)*(.55);x+=Math.cos(h)*st;z-=Math.sin(h)*st;
@@ -236,7 +258,7 @@ const look=(x,y,z,k=1)=>{const p=MAN.g.position,h=MAN.g.rotation.y;let w=Math.at
  MAN.turn('Bip01_Spine2',[0,1,0],w*.18);MAN.turn('Bip01_Neck',[0,1,0],w*.3);MAN.turn('Bip01_Head',[0,1,0],w*.32);MAN.turn('Bip01_Head',[0,0,1],v*.6);MAN.eye=[w*.45,v*.5]};
 const nOf=(t,a,b)=>{const u=(t-a)/(b-a),w=2*u-1;return-6.6+15*(.10*w+.9*Math.pow(w,7))};
 const arm=(q,u,up,fo)=>{if(u<=0)return;const z=q=='L'?-1:1,B=['UpperArm','Forearm'].map(k=>MAN.bones[`Bip01_${q}_${k}`]),o=B.map(b=>b.quaternion.clone());MAN.aim(`Bip01_${q}_UpperArm`,`Bip01_${q}_Forearm`,[up[0],up[1],up[2]*z]);const A=B[0].quaternion.clone();B[0].quaternion.copy(o[0]).slerp(A,u);MAN.aim(`Bip01_${q}_Forearm`,`Bip01_${q}_Hand`,[fo[0],fo[1],fo[2]*z]);const F=B[1].quaternion.clone();B[1].quaternion.copy(o[1]).slerp(F,u)};
-const lead=()=>{MAN.g.updateMatrixWorld(true);DOG.g.updateMatrixWorld(true);const h=new T.Vector3();MAN.bones.Bip01_R_Finger1.getWorldPosition(h);const n=DOG.tie.getWorldPosition(new T.Vector3()),d=h.sub(n);DOG.lead.visible=true;DOG.lead.position.copy(n);DOG.lead.scale.x=d.length();DOG.lead.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize())};
+const lead=()=>{MAN.g.updateMatrixWorld(true);DOG.g.updateMatrixWorld(true);const h=new T.Vector3();MAN.bones.Bip01_R_Finger1.getWorldPosition(h);DOG.aimTie(h);const n=DOG.tie.getWorldPosition(new T.Vector3()),d=h.sub(n);DOG.lead.visible=true;DOG.lead.position.copy(n);DOG.lead.scale.x=d.length();DOG.lead.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize())};
 const put=(x,z,h)=>{MAN.g.position.set(x,PY,z);MAN.g.rotation.y=h};
 const WK='m_walk_neutral_01',IDL='m_idle_neutral_01',TK='m_gestic_talk_neutral_01',NV='m_idle_nervous_01',CY=()=>MAN.clips[WK].d;
 const walkAt=t=>16.4-1.22*(t-e.walk);
