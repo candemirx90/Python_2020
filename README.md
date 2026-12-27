@@ -133,7 +133,8 @@ pip install -r requirements-video.txt   # faster-whisper, for captions
   usage data and the feedback report its skill otherwise sends after a render.
 - **For free commercial videos:** use Kokoro or your own voice recording. Avoid HyperFrames' optional MusicGen music (its model is
   non-commercial) and paid services such as HeyGen or ElevenLabs. Details: `reports/Free commercial video skills.md`.
-- **Network:** speech models download from `huggingface.co`, which must be allowed in a cloud environment.
+- **Network:** speech models download from `huggingface.co` and `us.aws.cdn.hf.co`. In a cloud environment, allow both and set
+  `HF_HUB_DISABLE_XET=1`.
 - `scripts/sync_skills.py` does not cover these libraries; update them by hand from the commits in `docs/video-skills/manifest.json`.
 
 ### Updating from upstream

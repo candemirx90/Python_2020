@@ -1,2 +1,4 @@
-# Speech-to-text for captions (MIT). The speech model downloads from huggingface.co on first use.
+# Speech-to-text for captions (MIT). The speech model downloads from Hugging Face on first use.
 faster-whisper
+# faster-whisper 1.2.1 fails with av 19 ("unexpected keyword argument metadata_errors")
+av<19
