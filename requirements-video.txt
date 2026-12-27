@@ -1,0 +1,2 @@
+# Speech-to-text for captions (MIT). The speech model downloads from huggingface.co on first use.
+faster-whisper

@@ -2,7 +2,8 @@
 
 ## Engineering skills for Claude Code
 
-This repository bundles five third-party Agent Skills libraries so Claude Code can use them here:
+This repository bundles third-party Agent Skills libraries so Claude Code can use them here. The five engineering, research and
+writing libraries are listed below; the video libraries are under [Skills: video](#skills-video).
 
 | Library | License | What it adds |
 |---|---|---|
@@ -19,7 +20,9 @@ This repository bundles five third-party Agent Skills libraries so Claude Code c
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
 | `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
+| `docs/video-skills/` | Licenses, upstream READMEs and `manifest.json` (upstream commits) for the video skills. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
+| `requirements-video.txt` | Speech-to-text package for video captions. |
 
 Claude Code only discovers `.claude/skills/<name>/SKILL.md`, so the sync script copies each upstream skill there
 under its frontmatter `name`. Some names differ from the upstream folder (e.g. `thinking/fluid-dynamics` →
@@ -118,6 +121,21 @@ if missing) and Node.js for its X search client; `yt-dlp` adds YouTube. The firs
 - **Cloud sessions** only reach allowed hosts; add e.g. `www.reddit.com`, `hn.algolia.com` and
   `gamma-api.polymarket.com` to the environment's network settings to research from there.
 
+### Setup: video skills
+
+32 skills from five libraries, all MIT or Apache-2.0. They need Node 22.19+, FFmpeg and Chromium; `motion-reel` also needs `uv`.
+
+```bash
+pip install -r requirements-video.txt   # faster-whisper, for captions
+```
+
+- **Tracking is off.** `.claude/settings.json` sets `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1`, which stops HyperFrames'
+  usage data and the feedback report its skill otherwise sends after a render.
+- **For free commercial videos:** use Kokoro or your own voice recording. Avoid HyperFrames' optional MusicGen music (its model is
+  non-commercial) and paid services such as HeyGen or ElevenLabs. Details: `reports/Free commercial video skills.md`.
+- **Network:** speech models download from `huggingface.co`, which must be allowed in a cloud environment.
+- `scripts/sync_skills.py` does not cover these libraries; update them by hand from the commits in `docs/video-skills/manifest.json`.
+
 ### Updating from upstream
 
 ```bash
@@ -151,6 +169,16 @@ committing — skills are instructions Claude will follow.
 | `print3d` | Slice with OrcaSlicer; hand off to Bambu Connect or Bambu Studio |
 | `sendcutsend` | Preflight DXF/STEP files against SendCutSend's rules before you order (it does not order) |
 | `robot-simulation` | URDF, SRDF and MJCF for ROS, MoveIt and MuJoCo |
+
+### Skills: video
+
+| Library | Skills | Use for |
+|---|---|---|
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | Making whole videos from HTML |
+| [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (MIT) | `ffmpeg-skill` | Cutting, captions, vertical crop, loudness |
+| [motion-reel](https://github.com/Aries-Spring/motion-reel) (MIT) | `motion-reel` | 2D and Three.js reels with music made in code |
+| [motion-graphics](https://github.com/Barty-Bart/motion-graphics) (MIT) | `explainer-default`, `explainer-engaging`, `explainer-high-energy`, `motion-broll`, `object-separation`, `sound-effects` | Explainers, B-roll, cutouts, sound effects |
+| [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (MIT) | 18 `threejs-*` skills | Three.js 0.188 reference |
 
 ### Skills: research
 
