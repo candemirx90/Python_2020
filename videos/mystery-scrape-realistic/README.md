@@ -4,6 +4,7 @@ The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic mod
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
+- The man's long trousers were made from his own shorts: `legs.py` reads the model and `trousers.py` writes `trousers.bin` and the two `trousers_*.jpg` pictures. `preview-3.jpg` shows them.
 
 ## Models
 

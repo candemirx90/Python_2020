@@ -27,6 +27,15 @@ export async function loadMan(dir,mat,anim=[]){
   const list=Array.isArray(m.material)?m.material:[m.material];
   const M=list.map(q=>{const kind=/opac/i.test(q.name)?'o':/head/i.test(q.name)?'h':'b',map=kind=='o'?op:kind=='h'?hc:bc,x=mat({map:map||hc,matte:kind=='b'?0:.12});x.gradientMap=soft;x.normalMap=kind=='b'?bn:kind=='h'?hn:null;x.normalScale=new T.Vector2(.8,.8);if(kind=='o'){x.alphaTest=.45;x.side=T.DoubleSide}else x.side=T.FrontSide;x.userData.u.uId.value=.37;if(kind!='b')x.userData.flat=true;return x});
   m.material=Array.isArray(m.material)?M:M[0];m.castShadow=m.receiveShadow=true;m.frustumCulled=false}
+ // long trousers in place of the shorts and bare legs (made by trousers.py)
+ for(const o of mesh.slice()){const[tc,tn,buf]=await Promise.all([tex('trousers_color.jpg',1),tex('trousers_normal.jpg'),fetch('trousers.bin').then(r=>r.arrayBuffer())]),F=new Float32Array(buf),n=F.length/16,G=new T.BufferGeometry();
+  const pick=(k,c)=>{const A=new Float32Array(n*c);for(let i=0;i<n;i++)for(let j=0;j<c;j++)A[i*c+j]=F[i*16+k+j];return new T.BufferAttribute(A,c)};
+  G.setAttribute('position',pick(0,3));G.setAttribute('normal',pick(3,3));G.setAttribute('uv',pick(6,2));G.setAttribute('skinIndex',new T.BufferAttribute(new Uint16Array(pick(8,4).array),4));G.setAttribute('skinWeight',pick(12,4));
+  G.setAttribute('aK',new T.BufferAttribute(new Float32Array(n).fill(9),1));G.setAttribute('aI',new T.BufferAttribute(new Float32Array(n),1));
+  const x=mat({map:tc,matte:.25,rough:.95});x.normalMap=tn;x.normalScale=new T.Vector2(.8,.8);x.side=T.DoubleSide;x.userData.u.uId.value=.37;
+  const L=new T.SkinnedMesh(G,x);L.position.copy(o.position);L.quaternion.copy(o.quaternion);L.scale.copy(o.scale);o.parent.add(L);L.bind(o.skeleton,o.bindMatrix);L.castShadow=L.receiveShadow=true;L.frustumCulled=false;
+  // take the old shorts and bare legs away
+  const g0=o.geometry,p=g0.attributes.position,uv=g0.attributes.uv;for(const gr of g0.groups)if(gr.materialIndex==0)for(let i=gr.start;i<gr.start+gr.count;i+=3){const U=uv.getX(i),V=1-(uv.getY(i)+uv.getY(i+1)+uv.getY(i+2))/3;if((U<.31||U>.69)&&V<.435)for(const j of[1,2])p.setXYZ(i+j,p.getX(i),p.getY(i),p.getZ(i))}}
  root.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(root),h=bb.max.y-bb.min.y,sc=h>20?.01:1;const inner=new T.Group();inner.add(root);root.scale.multiplyScalar(sc);inner.rotation.y=Math.PI/2;g.add(inner);
  const rest={};for(const k in bones)rest[k]=bones[k].quaternion.clone();
  const face=(a,b,u=0,blink=0,look=[0,0])=>{const A=FACE[a]||{},Bq=FACE[b]||A;for(const m of mesh)if(m.morphTargetDictionary)for(const[k,i]of Object.entries(m.morphTargetDictionary)){let v=(A[k]||0)*(1-u)+(Bq[k]||0)*u;if(/EyeBlink/.test(k))v=Math.max(v,blink);

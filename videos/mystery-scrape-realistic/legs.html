@@ -1,0 +1,6 @@
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const r=await new FBXLoader().loadAsync('m/01/a.fbx');r.updateMatrixWorld(true);const out=[];
+r.traverse(n=>{if(!n.isMesh)return;const G=n.geometry,p=G.attributes.position,uv=G.attributes.uv,v=new T.Vector3(),a=[];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(n.matrixWorld);a.push([v.x,v.y,v.z,uv.getX(i),uv.getY(i)].map(q=>+q.toFixed(4)))}
+const sk=G.attributes.skinIndex,sw=G.attributes.skinWeight;out.push({mw:n.matrixWorld.elements.slice(),bones:n.skeleton.bones.map(b=>b.name),si:Array.from(sk.array),sw:Array.from(sw.array).map(q=>+q.toFixed(4)),n:Array.from(G.attributes.normal.array).map(q=>+q.toFixed(4)),name:n.name,mats:[].concat(n.material).map(m=>m.name),groups:G.groups,index:!!G.index,morphs:(G.morphAttributes.position||[]).length,a})});
+window.out=out;window.ok=true</script>
