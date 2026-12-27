@@ -43,7 +43,7 @@ def tag(t,c,sz=58):
     d.rounded_rectangle((20,20,20+w,20+h),h//2,fill=c,outline=(18,16,22),width=7);d.text((20+w/2,20+h/2),t,font=f,fill=(18,16,22) if c[1]>190 else (255,255,255),anchor='mm');return np.array(im)
 A1=lab('ACKERMANN',132,(255,211,74),14);A2=lab('STEERING GEOMETRY',84,(255,255,255),12)
 TC=tag('turning center',(245,201,60),50);TB=tag('front: wide',(31,143,206),54);TR_=tag('back: tight',(240,64,44),54)
-O1=lab('BACK WHEELS',138,(255,255,255),15);O2=lab("CAN'T STEER",158,(240,72,48),16);OT=tag('Ackermann steering, explained',(245,201,60),50)
+SK=lab('SKRRRT!',190,(255,211,74),17);O1=lab('BACK WHEELS',138,(255,255,255),15);O2=lab("CAN'T STEER",158,(240,72,48),16);OT=tag('Ackermann steering, explained',(245,201,60),50)
 E1=lab('FRONT STEERS',122,(70,180,240),14);E2=lab('BACK FOLLOWS',122,(240,72,48),14);E3=lab('GIVE IT ROOM',122,(255,211,74),14)
 def load_photos(g):
     for n,f,r in(('c',0,0),('b',4.68*.94,-4.68*.34),('r',3.75*.80,-3.75*.60)):TG[n]=g.evaluate(f'proj({f},{r})')
@@ -68,6 +68,8 @@ def deco(fr,t):
         if t>e['ack']:paste(fr,A1,540,215,u(e['ack']),2);paste(fr,A2,540,345,u(e['ack']+.12) if t>e['ack']+.12 else .01,2)
         if t>e['closer']+1.2:paste(fr,TR_,TG['r'][0]+150,TG['r'][1]+75,u(e['closer']+1.2))
         if t>e['closer']+2.2:paste(fr,TB,TG['b'][0]+60,TG['b'][1]-75,u(e['closer']+2.2))
+    if e['ZOOM']+1.05<=t<e['ZOOM']+2.95:
+        k=t-e['ZOOM']-1.05;paste(fr,SK,540,300,pop(k) if k<.4 else 1,4+1.5*np.sin(k*40)*max(0,1-k))
     if t<e['walk']-.05:
         paste(fr,O1,540,265,1,3);paste(fr,O2,540,425,1,3);paste(fr,OT,540,570)
     if t>=e['take']+.9:

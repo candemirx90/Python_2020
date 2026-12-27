@@ -226,8 +226,9 @@ shot(e.cut,e.drag,[6.4,9.0,3.0],[2.0,0,-2.0],54,[5.6,10.8,1.2],[2.3,0,-2.7],54);
 shot(e.drag,e.fix-.05,lz(-5.2,3.6,2.5),lz(.5,.5,.8),48,lz(-4.2,3.2,1.9),lz(.4,.7,.8),44);
 shot(e.fix-.05,e.miss-.05,[6.6,9.2,5.4],[1.3,.2,-1.6],50,[6.8,8.6,3.0],[2.2,.3,-3.4],50);
 shot(e.miss-.05,e.fast-.08,[6.8,8.6,3.0],[2.2,.3,-3.4],50,[6.6,6.6,1.4],[2.8,.4,-3.7],50);
-shot(e.fast-.08,e.ZOOM+.35,[1.35,1.75,12.4],[1.15,1.3,4],46,[1.4,1.7,11.4],[1.25,1.3,4],44);
-shot(e.ZOOM+.35,e.take-.05,[1.4,1.7,11.4],[1.25,1.3,4],44,[1.45,1.6,10.2],[1.45,1.4,4],42);
+shot(e.fast-.08,e.ZOOM+.45,[1.35,1.75,12.4],[1.15,1.3,4],46,[1.4,1.7,11.4],[1.25,1.3,4],44);
+shot(e.ZOOM+.45,e.dont-.06,[5.4,12.0,2.9],[.35,0,-3.0],56,[6.6,11.2,2.0],[2.5,0,-4.6],55);
+shot(e.dont-.06,e.take-.05,[1.4,1.7,11.4],[1.25,1.3,4],44,[1.45,1.6,10.2],[1.45,1.4,4],42);
 const lz_=0;const v3=(a,b,u)=>new T.Vector3(...a.map((q,i)=>lerp(q,b[i],u)));
 const pass=(v,t,a,b,stop)=>{// drive north along the street, slowest in the middle of the frame
  const u=(t-a)/(b-a);v.visible=u>-.15&&u<(stop?9:1.2);if(!v.visible)return;const w=2*u-1;const n=stop?lerp(-20,stop,1-Math.pow(1-cl(u),2.6)):-6.6+15*(.10*w+.9*Math.pow(w,7));pose(v,0,n,0,0,n)};
@@ -267,7 +268,8 @@ function show(t){
   if(t>e.stuck&&t<e.line-.05){V.updateMatrixWorld(true);near(aR,V_.W4[1]);glow(V_.W4[1],REDc,.4);glow(V_.W4[0],REDc,.4)}}
  else V_.body.visible=true;
  if(t>=e.fix-.05&&t<e.fast-.08){V.visible=true;RG.userData.set(IC);const u=(t-e.fix)/(e.fast-e.fix);const i=lerp(150,P2.findIndex(p=>p[0]>3.1),1-Math.pow(1-cl(u*1.02),1.3));onPath(V,P2,i);setTracks(F2,R2,i)}
- if(t>=e.fast-.08){const z=t-(e.ZOOM-.05);V.visible=z>-.1&&z<.9;const n=-22+z*46;pose(V,0,n,0,0,n)}
+ if(t>=e.fast-.08){const z=t-(e.ZOOM-.05);V.visible=z>-.1&&z<.52;const n=-22+z*46;pose(V,0,n,0,0,n)}
+ drift(t);
  const lead=(hx,hy,hz)=>{const n=new T.Vector3(.4,.24,0).applyMatrix4(DOG.g.matrixWorld),d=new T.Vector3(hx,hy,hz).sub(n);DOG.lead.visible=true;DOG.lead.position.copy(n);DOG.lead.scale.x=d.length();DOG.lead.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize())};
  if(t>=e.dog-.05&&t<e.line-.05){V.visible=aR.visible=false;const p=WALK[Math.floor(lerp(415,655,cl((t-e.dog)/(e.line-e.dog))))];
   Y.g.visible=true;Y.g.position.set(p[0],.03,-p[1]);Y.g.rotation.y=Math.PI/2-p[2];Y.legs.forEach((l,i)=>l.rotation.z=.5*Math.sin(t*9+i*Math.PI));Y.arms[0].rotation.z=-.35*Math.sin(t*9);Y.arms[1].rotation.z=-.75;
@@ -321,6 +323,23 @@ let back;const ALT=[],CX=2.41,CZ=-2.97;
   for(let i=0;i<13;i++)E.cyl(x+.36+i*.148,.78,z,.018,.018,1.1+.22*Math.sin(i/12*Math.PI),INK);for(const y of[.3,1.2])E.box(x+1.25,y,z,1.94,.05,.05,INK);E.box(x+1.25,.78,z,.05,1.1,.06,INK).sph(x+1.17,.8,z-.05,.045,'#d9b44a');
   E.box(x+16.2,.1,z+16.2,32,.1,32,'#86b85c',3);E.box(x+1.25,.115,z+2.6,1.3,.1,5,'#d9c49c',1);
   paint(E,x-.28,z-.28)}));back.traverse(o=>o.castShadow=false)}
+// ---------- the handbrake turn: the nose points right, the locked back wheels slide out to the left
+const DR=(()=>{const x0=.4,r=3.6,nc=1.2,bm=50*Math.PI/180,on=1.4,A=nc+9,arc=r*Math.PI/2,tot=A+arc+7,sm=(a,b,x)=>ez((x-a)/(b-a));
+ const at=s=>{let x,n,th;if(s<A){x=x0;n=nc-A+s;th=0}else if(s<A+arc){th=(s-A)/r;x=x0+r-r*Math.cos(th);n=nc+r*Math.sin(th)}else{x=x0+r+s-A-arc;n=nc+r;th=Math.PI/2}
+  const b=bm*sm(A+on,A+arc*.42+on+1.2,s)*(1-sm(A+arc*.72,A+arc+3.4,s)),h=th+b;return{x:x-L*Math.sin(h),n:n-L*Math.cos(h),h,b,th}};
+ const S0=A-3.6,S1=tot,sOf=u=>S0+(S1-S0)*(u+.075*Math.sin(2*Math.PI*u)),a0=A+on+.25,a1=A+arc+2.6,N=110,wheelAt=(s,q)=>{const p=at(s);return[p.x+Math.cos(p.h)*q*TR/2,p.n-Math.sin(p.h)*q*TR/2,p]};
+ const marks=[-1,1].map(q=>{const v=[];let pr;for(let i=0;i<=N;i++){const s=a0+(a1-a0)*i/N,a=wheelAt(s,q),c=wheelAt(s+.03,q);let dx=c[0]-a[0],dn=c[1]-a[1],l=Math.hypot(dx,dn)||1;const w=.13*Math.min(1,i/8,(N-i)/14)+.012,A_=[a[0]-dn/l*w,a[1]+dx/l*w],B_=[a[0]+dn/l*w,a[1]-dx/l*w];
+   if(pr){const y=.011,P=(k)=>[k[0],y,-k[1]];v.push(...P(pr[0]),...P(pr[1]),...P(B_),...P(pr[0]),...P(B_),...P(A_))}pr=[A_,B_]}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(v,3));G.computeVertexNormals();const m=new B().add(G,'#121217',8).mesh();m.material.side=T.DoubleSide;m.castShadow=false;S.add(m);return m});
+ const puffs=[];for(let i=0;i<34;i++){const m=new B().sph(0,0,0,1,i%2?'#eceef2':'#dcdfe6',8,1,.8,1,12).mesh();m.castShadow=false;S.add(m);puffs.push(m)}
+ return{at,sOf,a0,a1,N,marks,puffs,wheelAt}})();
+function drift(t){const T0=e.ZOOM+.45,T1=e.dont-.06,D=T1-T0,u=(t-T0)/D;DR.puffs.forEach(m=>m.visible=false);DR.marks.forEach(m=>m.visible=false);if(u<0)return;
+ const s=DR.sOf(Math.min(1,u)),g=cl((s-DR.a0)/(DR.a1-DR.a0));for(const m of DR.marks){m.visible=g>.01;m.geometry.setDrawRange(0,Math.floor(g*DR.N)*6)}
+ if(u>=1)return;Y.g.visible=false;const p=DR.at(s);V.visible=true;pose(V,p.x,p.n,p.h,-.75*p.b+(p.th>0&&p.b<.12?.12:0)||0,s);
+ const lock=cl(p.b/.12);for(const k of V.userData.W4)if(!k.x)k.w.rotation.z=-(lock>0?DR.a0:s)/.33;V.userData.body.rotation.x=-.10*Math.sin(p.b)/Math.sin(.87);V.rotation.y+=.012*lock*Math.sin(t*38);
+ if(lock>0)for(const k of V.userData.W4)if(!k.x)k.w.material.userData.u.uGlow.value.set(REDc).multiplyScalar(.45*lock);
+ // smoke left hanging where the back tyres were
+ DR.puffs.forEach((m,i)=>{const q=i%2?1:-1,si=DR.a0+(DR.a1-.9-DR.a0)*(i>>1)/16;let lo=0,hi=1;for(let k=0;k<18;k++){const c=(lo+hi)/2;if(DR.sOf(c)<si)lo=c;else hi=c}const age=(u-lo)*D/.75;if(age<0||age>1)return;const a=DR.wheelAt(si,q);m.visible=true;m.position.set(a[0]-.25*age,.12+.75*age,-a[1]);m.scale.setScalar(.10+.42*Math.sin(Math.PI*Math.min(1,age*1.05))*(1-.35*age))})}
 window.photo=k=>{const o=shots.map(q=>q);show(k?e.follow+.3:e.why+.05);Y.g.visible=false;aS.visible=aB.visible=aR.visible=false;gulls.forEach(g=>g.visible=false);
  if(k){V.visible=false;back.visible=true;for(const r of[F1,R1,F2,R2,RG])r.visible=false;cam.position.set(.1,1.55,-5.3);cam.lookAt(2.75,.98,-2.55);cam.fov=46}
  else{pose(V3,0,-6.7,0,0,0);V3.visible=true;V1.visible=V2.visible=false;back.visible=false;back.visible=true;cam.position.set(2.15,1.45,9.0);cam.lookAt(.72,.72,5.75);cam.fov=54}

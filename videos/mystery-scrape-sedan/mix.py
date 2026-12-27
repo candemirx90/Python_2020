@@ -37,7 +37,10 @@ pop(.05);pop(e['open2'],620);pop(e['dog'],420);pop(e['take']+.9,700);pop(e['take
 for j,q in enumerate((150,120)):t=tt(.16);add(fx,e['dog']+1.95+j*.24,np.sin(2*np.pi*(q*3*t-700*t*t))*np.exp(-t/.05),.16)
 pop(e['why'],600);pop(e['steer'],800);pop(e['stuck'],560);pop(e['meet']+1.0,700);pop(e['ack'],820);pop(e['closer']+.1,520);whoosh(e['line']+.1,.9,.4);whoosh(e['closer']+.1,1.2,.4);pop(e['drag']+.7,620)
 for j,f in enumerate((784,988,1175,1568)):add(fx,e['miss']+.9+j*.08,pluck(f,.7,.2),.12)
-engine(e['ZOOM']-.35,1.1,150,95,.10);whoosh(e['ZOOM']-.2,.95,2.0,16)
+engine(e['ZOOM']-.35,1.0,120,175,.10);engine(e['ZOOM']+.45,3.0,150,110,.06)
+sq=tt(2.1);fq=1050+90*np.sin(2*np.pi*7*sq)-160*sq;ph=2*np.pi*np.cumsum(fq)/sr;nz=np.convolve(rng.normal(size=len(sq)),np.ones(6)/6,'same')
+add(fx,e['ZOOM']+1.0,(np.sin(ph)+.6*np.sin(1.51*ph)+.35*np.sin(2.03*ph)+1.1*nz)*np.minimum(sq/.06,1)*np.minimum((2.1-sq)/.5,1),.085)
+whoosh(e['ZOOM']-.2,.95,2.0,16)
 def shutter(t0):
     add(fx,t0,noise(.05,.008),.5);add(fx,t0+.07,noise(.06,.012),.4);pop(t0+.12,520,.08)
 shutter(e['snap']+.78);shutter(e['clue']+.98);pop(e['solve']+.05,520);pop(e['solve']+.75,640)
