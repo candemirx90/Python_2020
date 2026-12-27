@@ -81,7 +81,8 @@ def deco(fr,t):
     if e['ZOOM']+1.05<=t<e['ZOOM']+2.95:
         k=t-e['ZOOM']-1.05;paste(fr,SK,540,300,pop(k) if k<.4 else 1,4+1.5*np.sin(k*40)*max(0,1-k))
     if t<e['walk']-.05:
-        paste(fr,OB,540,335,1,3);paste(fr,O1,540,1470,1,3);paste(fr,O2,540,1592,1,3)
+        paste(fr,OB,540,335,1,3)
+        if t<.02:paste(fr,O1,540,1470,1,3);paste(fr,O2,540,1592,1,3) # on the cover picture only
     if t>=e['take']+.9:
         for im,k,y in((E1,e['take']+.9,190),(E2,e['take2'],330),(E3,e['take3'],470)):
             if t>k+.02:paste(fr,im,540,y,pop(t-k) if t-k<.4 else 1,2)
