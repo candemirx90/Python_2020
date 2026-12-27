@@ -92,7 +92,7 @@ def deco(fr,t):
     h=t-e['HIT']
     if 0<=h<.95:paste(fr,BU,540,470,pop(h),-6+2*np.sin(h*30)*max(0,1-h*2))
     for a,b,w in caps:
-        if a<=t<b:paste(fr,cap(w),540,635 if t<e['walk']-.05 else 1290 if t>=e['take']-.05 else 1470,.86+.14*min(1,(t-a)/.07));break
+        if a<=t<b:paste(fr,cap(w),540,1290 if t>=e['take']-.05 else 1470,.86+.14*min(1,(t-a)/.07));break
     return fr
 if __name__=='__main__':
     f0,f1,name,ss,port=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],float(sys.argv[4]),8123

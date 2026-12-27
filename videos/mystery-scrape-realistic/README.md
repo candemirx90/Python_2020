@@ -1,6 +1,6 @@
 # The Mystery Scrape: realistic version
 
-The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v9.mp4` is the finished film, and `cover.png` is its first picture. Earlier versions: v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render.
+The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v10.mp4` is the finished film, and `cover.png` is its first picture. Earlier versions: v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
