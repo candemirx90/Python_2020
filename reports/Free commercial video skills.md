@@ -9,6 +9,43 @@
 - **[Search only]:** the page was blocked here, so I saw only a search summary. Open the link before relying on it.
 - **[Inference]:** my conclusion, not a statement in the licence.
 
+## Final ranking: earlier list plus the 15 article repositories
+
+Added 27 December 2026 from "15 Best GitHub Repositories to Turn Claude Code Into an AI Video Production Studio" (Vivek Naskar, 7 December 2026). The article itself says to check each licence before commercial use, so each repository's licence and README were read at source. Three of the 15 were already in this report: HyperFrames, claude-shorts and motion-skills.
+
+**Best free picks for commercial reels** (no company-size limit, no paid service required)
+
+| Rank | Pick | Use it for | Licence |
+|---|---|---|---|
+| 1 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Making a whole reel | Apache-2.0 |
+| 2 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (kajisho5) | Cutting, captions, vertical crop, sound level, final checks | [MIT](https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/LICENSE) |
+| 3 | [Motion Reel](https://github.com/Aries-Spring/motion-reel) | 3D reels with music made in code | MIT |
+| 4 | [motion-graphics](https://github.com/Barty-Bart/motion-graphics) (Barty-Bart) | Animated graphics, product explainers, sound effects | [MIT](https://raw.githubusercontent.com/Barty-Bart/motion-graphics/HEAD/LICENSE) |
+| 5 | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) (CloudAI-X) | Better Three.js code; a guide, not a video maker | [MIT](https://raw.githubusercontent.com/CloudAI-X/threejs-skills/HEAD/LICENSE) |
+| Helper | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Captions from speech | [MIT](https://raw.githubusercontent.com/SYSTRAN/faster-whisper/HEAD/LICENSE) |
+
+The order is a judgement from licences and documentation [Inference]. None was installed or tested.
+
+**All 15 article repositories**
+
+| # | Repository | Licence | Free for commercial reels? |
+|---|---|---|---|
+| 1 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | [Unlicense](https://raw.githubusercontent.com/yt-dlp/yt-dlp/HEAD/LICENSE) | Tool: yes. Downloaded videos: only if you own them or have permission |
+| 2 | [OpenAI Whisper](https://github.com/openai/whisper) | [MIT, code and models](https://raw.githubusercontent.com/openai/whisper/HEAD/README.md) | Yes. faster-whisper does the same job and says it is faster |
+| 3 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | [MIT](https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/LICENSE) | **Yes, top pick for editing.** No account or API key |
+| 4 | [claude-ffmpeg-skill](https://github.com/ychoi-kr/claude-ffmpeg-skill) | [MIT](https://raw.githubusercontent.com/ychoi-kr/claude-ffmpeg-skill/HEAD/LICENSE) | Yes, but simpler than number 3 |
+| 5 | [ghost-editor](https://github.com/kurbaitaev/ghost-editor) | [MIT](https://raw.githubusercontent.com/kurbaitaev/ghost-editor/HEAD/LICENSE) | Yes, with care: Apple silicon Macs, talking-head video. Its [Mixkit music](https://raw.githubusercontent.com/kurbaitaev/ghost-editor/HEAD/docs/THIRD_PARTY/audio.md) is fine for web and social video, not TV or radio. An optional check sends frames to Google |
+| 6 | [claude-shorts](https://github.com/AgriciDaniel/claude-shorts) | [MIT](https://raw.githubusercontent.com/AgriciDaniel/claude-shorts/HEAD/LICENSE) | Conditional: Remotion's company-size limit applies |
+| 7 | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) | [MIT](https://raw.githubusercontent.com/CloudAI-X/threejs-skills/HEAD/LICENSE) | **Yes.** Now targets Three.js 0.188, the version your reel uses |
+| 8 | [Three.js Skill Package](https://github.com/Impertio-Studio/Three.js-Claude-Skill-Package) (Impertio) | [MIT](https://raw.githubusercontent.com/Impertio-Studio/Three.js-Claude-Skill-Package/HEAD/LICENSE) | Yes, but written for older Three.js versions; choose number 7 |
+| 9 | [motion-skills](https://github.com/iart-ai/motion-skills) | [MIT](https://raw.githubusercontent.com/iart-ai/motion-skills/HEAD/LICENSE) | Mixed: explainer-video, chart-animation and remotion-video use Remotion, so its limit applies. [javascript-animation](https://raw.githubusercontent.com/iart-ai/motion-skills/HEAD/skills/javascript-animation/SKILL.md) lists only Node, FFmpeg and a browser |
+| 10 | [motion-graphics](https://github.com/Barty-Bart/motion-graphics) | [MIT](https://raw.githubusercontent.com/Barty-Bart/motion-graphics/HEAD/LICENSE) | **Yes.** Its [bundled sounds are CC0](https://raw.githubusercontent.com/Barty-Bart/motion-graphics/HEAD/skills/sound-effects/LICENSES.md); the default typing sound comes from Mixkit. The background-removal model's licence was not checked |
+| 11 | [Motion-graphics-skill](https://github.com/mattypark/Motion-graphics-skill) | None found | **No.** README says ["All rights reserved"](https://raw.githubusercontent.com/mattypark/Motion-graphics-skill/HEAD/README.md) |
+| 12 | [MotionClone](https://github.com/LPengYang/MotionClone) | None found | **No.** Research code, no permission granted, and it relies on other models with their own terms |
+| 13 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | [MIT](https://raw.githubusercontent.com/SYSTRAN/faster-whisper/HEAD/LICENSE) | **Yes, top pick for captions** |
+| 14 | [hyperframes](https://github.com/heygen-com/hyperframes) | [Apache-2.0](https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/LICENSE) | **Yes, top pick overall** |
+| 15 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | [CC0, the list only](https://raw.githubusercontent.com/zhuyansen/awesome-claude-video-skills/HEAD/LICENSE) | A directory, not a tool. Each listed project has its own licence |
+
 ## Safe to use: five skills with no company-size limit
 
 | Skill | Good for | Licence | Watch for |
@@ -36,7 +73,7 @@ Kokoro and FFmpeg rely on some parts under a stricter "share your code" licence 
 ## Free with conditions: check these before use
 
 **Skills**
-- **Remotion and skills built on it:** free, including commercial videos, for [individuals, businesses with up to 3 employees and non-profits](https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md). Larger companies must pay. This also applies to [claude-shorts](https://raw.githubusercontent.com/AgriciDaniel/claude-shorts/main/README.md), [motion-skills](https://raw.githubusercontent.com/iart-ai/motion-skills/master/packages/iart-local/README.md) and [digitalsamba's toolkit](https://raw.githubusercontent.com/digitalsamba/claude-code-video-toolkit/main/.claude/skills/remotion/SKILL.md). Remotion's [official skills](https://github.com/remotion-dev/skills) have no licence file of their own, so do not redistribute them.
+- **Remotion and skills built on it:** free, including commercial videos, for [individuals, businesses with up to 3 employees and non-profits](https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md). Larger companies must pay. This also applies to [claude-shorts](https://raw.githubusercontent.com/AgriciDaniel/claude-shorts/main/README.md), the Remotion-based parts of [motion-skills](https://raw.githubusercontent.com/iart-ai/motion-skills/master/packages/iart-local/README.md) and [digitalsamba's toolkit](https://raw.githubusercontent.com/digitalsamba/claude-code-video-toolkit/main/.claude/skills/remotion/SKILL.md). Remotion's [official skills](https://github.com/remotion-dev/skills) have no licence file of their own, so do not redistribute them.
 - **video-shotcraft:** the Remotion limit applies. Replace its bundled sounds, because [some have unknown origins](https://github.com/Vincentwei1021/video-shotcraft/blob/main/template/public/audio/ATTRIBUTION.md).
 - **OpenMontage:** its [AGPL licence](https://raw.githubusercontent.com/calesthio/OpenMontage/main/LICENSE) should not reach ordinary videos you make privately [Inference]. The Remotion limit applies when it uses Remotion.
 
