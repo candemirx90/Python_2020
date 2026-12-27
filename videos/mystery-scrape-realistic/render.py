@@ -52,22 +52,25 @@ def banner():
     d.rectangle((0,140,1400,560),fill=K);d.rectangle((0,152,1400,398),fill=(240,72,48));tx('ACKERMANN',1010,(255,255,255),275,1.22);tx('STEERING EXPLAINED',990,(255,211,74),478,1.12);return np.array(im)
 OB=banner()
 E1=lab('FRONT STEERS',122,(70,180,240),14);E2=lab('BACK FOLLOWS',122,(240,72,48),14);E3=lab('GIVE IT ROOM',122,(255,211,74),14)
+WIN=[]
 def load_photos(g):
     for n,f,r in(('c',0,0),('b',4.68*.94,-4.68*.34),('r',3.75*.80,-3.75*.60)):TG[n]=g.evaluate(f'proj({f},{r})')
     for k in(0,1):
         a=cv2.imdecode(np.frombuffer(base64.b64decode(g.evaluate(f'photo({k})').split(',')[1]),np.uint8),1)[:,:,::-1];h,w=a.shape[:2];ch=int(w*1.12);y0=(h-ch)//2
-        PH.append(polaroid(a[y0:y0+ch].copy(),700))
+        PH.append(polaroid(a[y0:y0+ch].copy(),700));z=np.zeros((ch,w,3),np.uint8);A_,B_=polaroid(z,700),polaroid(z+255,700);WIN.append((np.abs(A_[...,:3].astype(int)-B_[...,:3]).max(2)/255).astype(np.float32))
 ez=lambda u:(lambda u:u*u*(3-2*u))(min(1,max(0,u)))
-def photo_at(fr,k,t,a,b,x,y,rot,sc=1):
+FL=.3
+def photo_at(fr,k,t,a,b,x,y,rot,sc=1,blink=False):
     if not a<=t<b:return
-    i=ez((t-a)/.22);o=ez((t-b+.22)/.22);paste(fr,PH[k],x+(1200*o),y+90*(1-i),sc*(1.25-.25*i),rot-6*(1-i))
-def flash(fr,t,a):
-    if a<=t<a+.22:q=1-(t-a)/.22;fr[:]=(fr*(1-q)+255*q).astype(np.uint8)
+    im=PH[k]
+    if blink and t<a+FL: # the camera flash lights up only the picture inside the frame
+        q=(1-(t-a)/FL)**1.5;m=WIN[k][...,None]*q;im=im.astype(np.float32);im[...,:3]=im[...,:3]*(1-m)+255*m
+    i=ez((t-a)/.22);o=ez((t-b+.22)/.22);paste(fr,im,x+(1200*o),y+90*(1-i),sc*(.82+.18*i if blink else 1.25-.25*i),rot-6*(1-i))
 def deco(fr,t):
     if PH:
         sn,cl,so=e['snap']+.8,e['clue']+1.0,e['solve']
-        photo_at(fr,0,t,sn,e['why']+.35,540,760,-4);flash(fr,t,sn)
-        photo_at(fr,1,t,cl,e['front']-.05,540,760,4);flash(fr,t,cl)
+        photo_at(fr,0,t,sn,e['why']+.35,540,760,-4,blink=True)
+        photo_at(fr,1,t,cl,e['front']-.05,540,760,4,blink=True)
         photo_at(fr,1,t,so+.05,e['fix']-.05,355,650,-6,.74);photo_at(fr,0,t,so+.75,e['fix']-.05,725,900,5,.74)
     if TG and e['meet']<=t<e['cut']:
         u=lambda a:pop(t-a) if t-a<.4 else 1
