@@ -1,0 +1,43 @@
+# The Mystery Scrape: realistic version (in progress)
+
+The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. The full film is not rendered yet. `preview-1.jpg` and `preview-2.jpg` show stills.
+
+- `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
+- Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
+
+## Models
+
+Files come from the [Objaverse collection](https://huggingface.co/datasets/allenai/objaverse), which records these licences. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial use if the makers are credited.
+
+| File | Model | Maker | Licence | Source |
+|---|---|---|---|---|
+| `a/4c23a8c8.glb` | Victorian Street Lantern | Shaddy | CC BY 4.0 | https://sketchfab.com/3d-models/4c23a8c8d15c45118c4879e3712eb5b7 |
+| `a/4db0bcbc.glb` | SAAB 9-5 blue sedan of 1997-2001 | blendffnike | CC BY 4.0 | https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f |
+| `a/592cc589.glb` | Nivelles House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/592cc5891ef34ab98abdeaa8b9b1fba8 |
+| `a/65523e6f.glb` | Nivelles House 2 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/65523e6f1e3c46d9930aa727a457cf0f |
+| `a/6b4c99fc.glb` | Nivelles House 4 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/6b4c99fce4c94fc99ba6cfb3b4502e1b |
+| `a/78f76d38.glb` | Oldsmobile Cutlass Supreme Sedan '71 | Barbo | CC BY 4.0 | https://sketchfab.com/3d-models/78f76d386a4341b0b71745bdc50fd5ab |
+| `a/813d5deb.glb` | Cork Shop 1 [Ireland] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/813d5debc1fd4e37a0fb77b1bfe81cf8 |
+| `a/8d8c5341.glb` | Nivelles House 5 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/8d8c5341da4f4487a71897a3762c0aa8 |
+| `a/9304c869.glb` | Feluy Village House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9304c869ff07425399a054d548bdf4fb |
+| `a/9a6bbcb6.glb` | Nivelles House 9 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9a6bbcb6da704592b368e29b87cac11d |
+| `a/9abfce88.glb` | Animated Dog, Shiba Inu | quander | CC BY 4.0 | https://sketchfab.com/3d-models/9abfce885a834399b2c3ccaed51cd474 |
+| `a/b75d4fbb.glb` | Fumay House 1 [France] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/b75d4fbbee614c4898ee5214b9fd04aa |
+| `a/bfc66126.glb` | Nivelles House 10 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/bfc66126b51a448faa3db605d9b6b4a9 |
+| `a/c833292d.glb` | Nivelles House 8 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/c833292dba6e4d41a750d03471ac52c3 |
+| `a/d82c30f8.glb` | Stone Pillar | jayanam | CC BY 4.0 | https://sketchfab.com/3d-models/d82c30f897914892a645c8bdd6e68b8e |
+| `a/e837c48d.glb` | Nivelles House 10b [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/e837c48da1a24890a2b43123857e1fe6 |
+
+Changes made: car badges, number plates and tyre lettering removed; some cars repainted and scraped; shop sign replaced; sizes, colours and poses adjusted.
+
+## Surfaces
+
+From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth). CC0 needs no credit. They were made smaller, and the grass was edited.
+
+| Files | Material | Licence | Source |
+|---|---|---|---|
+| `t/road_*` | acg_asphalt_010 | CC0 | https://www.ambientcg.com/view?id=Asphalt010 |
+| `t/pave_*` | th_large_square_pattern_001 | CC0 | https://polyhaven.com/a/large_square_pattern_01 |
+| `t/wall_*` | th_castle_wall_slates | CC0 | https://polyhaven.com/a/castle_wall_slates |
+| `t/kerb_*` | th_asphalt_004 | CC0 | https://polyhaven.com/a/asphalt_04 |
+| `t/grass_*` | ms_ground_022__grass_002 | CC0 | matsynth |
