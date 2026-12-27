@@ -1,7 +1,11 @@
 """Rate and measure audio or video files. Usage: python check.py file [file ...]"""
+import os
 import re
 import subprocess
 import sys
+
+# librosa's beat tracker can crash on some processors without this; it must be set before librosa loads
+os.environ.setdefault("NUMBA_CPU_NAME", "generic")
 
 import librosa
 import numpy as np
