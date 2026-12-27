@@ -1,6 +1,6 @@
 # The Mystery Scrape: realistic version
 
-The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v11.mp4` is the finished film, and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render.
+The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v11.mp4` is the latest finished film (version 12, with a new street lamp, is being rendered), and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. v11 still shows the earlier street lantern, which its maker (Shaddy) now sells. Earlier versions: v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence).
@@ -10,7 +10,13 @@ The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic mod
 
 ## Caption credit
 
-> 3D models (modified): Lost Gecko, blendffnike, Barbo, quander, jayanam, Shaddy – Sketchfab, CC BY 4.0
+For version 12. Put the full list from the Models table on a page you control and link to it.
+
+> 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, dog by quander, stone pillar by jayanam, street lamp by pgonarg.
+> Licence: creativecommons.org/licenses/by/4.0
+> Full titles, links and changes: [your credits page address]
+
+Versions 6 to 11 show the earlier lantern, so credit "street lantern by Shaddy" with those.
 
 ## Models
 
@@ -18,7 +24,7 @@ Files come from the [Objaverse collection](https://huggingface.co/datasets/allen
 
 | File | Model | Maker | Licence | Source |
 |---|---|---|---|---|
-| `a/4c23a8c8.glb` | Victorian Street Lantern | Shaddy | CC BY 4.0 | https://sketchfab.com/3d-models/4c23a8c8d15c45118c4879e3712eb5b7 |
+| `a/4a53d586.glb` | Victorian street lamp | pgonarg | CC BY 4.0 | https://sketchfab.com/3d-models/victorian-street-lamp-4a53d586dadb499bb785daf868566667 |
 | `a/4db0bcbc.glb` | SAAB 9-5 blue sedan of 1997-2001 | blendffnike | CC BY 4.0 | https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f |
 | `a/592cc589.glb` | Nivelles House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/592cc5891ef34ab98abdeaa8b9b1fba8 |
 | `a/65523e6f.glb` | Nivelles House 2 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/65523e6f1e3c46d9930aa727a457cf0f |

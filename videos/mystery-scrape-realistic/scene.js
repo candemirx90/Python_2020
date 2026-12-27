@@ -81,9 +81,12 @@ const place=(k,x,z,ry,to=CW)=>{const g=new T.Group();for(const[a,m]of HM[k].L){c
  place('65523e6f',.5,31.2,Math.PI);place('6b4c99fc',10.6,31.2,Math.PI);
  let x=-3.3;for(const k of['592cc589','e837c48d','65523e6f','8d8c5341']){const w=HM[k].w;place(k,x+w/2,-9.4,0);x+=w}}
 // street lamps
-const LAMP=[];
-{const g=await glb('4c23a8c8'),L_=LAMP;g.scene.traverse(m=>{if(m.isMesh)L_.push([bake(m,new T.Matrix4().makeScale(.0085,.0085,.0085)),patch(m.material)])});
- for(const[x,z,r]of[[-2.02,3.6,0],[-2.02,14.9,0],[-2.0,-3.9,0],[6.2,-7.98,1],[14.5,-7.98,1]])for(const[a,m]of L_){const q=new T.Mesh(a,m);q.position.set(x,.1,z);q.rotation.y=r?0:Math.PI/2;q.castShadow=q.receiveShadow=true;CW.add(q)}}
+const LAMP=[],LAMP_H=4.4;
+{const g=await glb('4a53d586'),L_=LAMP,M={},bx=new T.Box3().setFromObject(g.scene,true),k=LAMP_H/(bx.max.y-bx.min.y),c=bx.getCenter(new T.Vector3()),F=new T.Matrix4().makeScale(k,k,k).multiply(new T.Matrix4().makeTranslation(-c.x,-bx.min.y,-c.z));
+ // iron, glass and bulb: one mesh each
+ g.scene.traverse(m=>{if(m.isMesh)(M[m.material.name]??={m:m.material,g:[]}).g.push(bake(m,F))});
+ for(const q of Object.values(M)){const m=q.m;if(m.transparent){m.depthWrite=false;m.emissiveIntensity=.12;m.userData.glass=true}L_.push([mergeGeometries(q.g),m.transparent?m:patch(m)])}
+ for(const[x,z,r]of[[-2.02,3.6,0],[-2.02,14.9,0],[-2.0,-3.9,0],[6.2,-7.98,1],[14.5,-7.98,1]])for(const[a,m]of L_){const q=new T.Mesh(a,m);q.position.set(x,.1,z);q.rotation.y=r?0:Math.PI/2;q.receiveShadow=true;q.castShadow=!m.userData.glass;CW.add(q)}}
 CW.add(E.mesh({rough:.8}));
 // sky
 let SKY;
@@ -378,5 +381,5 @@ const NX=new T.Group(),NR=new T.Group();NX.visible=false;S.add(NX);NX.add(NR);
    if(p>ZF){const b=q+SP,m=(p+q)/2;rd.box(s*32.1,-.051,m,60.4,.1,e1-b+.1); // the side street, its kerbs and its narrow pavements
     for(const[z0,z1,zk]of[[p,e1,e1+.09],[b,q,b-.09]]){const x0=s<0?px-pw/2:px+pw/2;pv.box(x0+s*27,.06,(z0+z1)/2,54,.12,Math.abs(z0-z1));for(let i=0;i<14;i++)kb.box(kx+s*(.6+i*.92),.066,zk,.908,.142,.18)}a=b}}}
  for(const t of[rd,pv,kb,gr])t.mesh(NX);NX.add(L.mesh({rough:.8}));
- for(let zz=14.9;zz>ZH;zz-=11.5){let y=zz;for(const[p,q]of gl)if(y<p+.6&&y>q-.6)y=q-.9;for(const[a,m]of LAMP){const q=new T.Mesh(a,m);q.position.set(LX-.36,.1,y);q.rotation.y=Math.PI/2;q.castShadow=q.receiveShadow=true;NX.add(q)}}
+ for(let zz=14.9;zz>ZH;zz-=11.5){let y=zz;for(const[p,q]of gl)if(y<p+.6&&y>q-.6)y=q-.9;for(const[a,m]of LAMP){const q=new T.Mesh(a,m);q.position.set(LX-.36,.1,y);q.rotation.y=Math.PI/2;q.receiveShadow=true;q.castShadow=!m.userData.glass;NX.add(q)}}
  window.GAPS=[gl,gr_]}
