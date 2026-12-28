@@ -89,6 +89,6 @@ From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth
 
 Flicker: window ledges, lintels, door surrounds, wall bands and kerbs lay exactly level with the brick or paving behind them, so the two showed in turn. `mk10.py` sets them apart by a few millimetres. `techniques/cop.js` (run by `cop.py`) lists house parts that still overlap.
 
-To rebuild the work folder in a new session, run `build/setup.sh` and follow `ReelCreation.md` at the top of the project. `build/` also holds the scripts that cut the film into pieces, redraw, join and check.
+To rebuild the work folder in a new session, run `build/setup.sh` and follow `TAKEOVER.md` in this folder. `build/` also holds the scripts that cut the film into pieces, redraw, join and check.
 
 Small changes: draw again only the 41-frame pieces that hold the changed scene, then run the join script. Version 19 took about 7 minutes that way instead of an hour.
