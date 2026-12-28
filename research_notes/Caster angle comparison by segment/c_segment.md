@@ -180,3 +180,10 @@ Makers specify caster at different load and height conditions, so cross-brand di
 
 ### Gaps
 - VW's, Toyota's and Mercedes' exact load conditions for these models were not found.
+
+## Follow-up: Fiat Egea/Tipo and Mercedes A-Class
+
+- **Fiat Tipo 356 SW 1.4 T-Jet (2017):** caster 4°29' ±30' = 4.48° (3.98-4.98°). PAGE READ. Owner relaying manufacturer values given by phone by a Fiat dealer in Krakow. Another member asked whether it applies to the 1.4 95 hp saloon; nobody confirmed. A member in a separate thread says only toe is adjustable. [Fiat Klub Polska](https://fiatklubpolska.pl/zawieszenie-i-uklad-hamulcowy-tipo-537/geometria-zawieszenia-fabryczne-parametry-45004/)
+- **Mercedes A45 AMG W176 (P84):** front caster "+7.09'", camber "-1.48'". SNIPPET ONLY; the site uses an anti-bot check, so the page was not opened. Notation ambiguous: 7.09° or 7°09' (7.15°). No caster tolerance shown. Members say the A45 has unique settings. [A-Class Club](https://www.aclassclub.co.uk/threads/wheel-alignment.4256/page-3)
+- **Not found:** ordinary W176, any W177, Tipo/Egea saloon or hatchback. The 1.83-2.83° J&L "Tipo" entries are the 1990s car.
+- **Verified by opening the page:** Astra H (5-door 3°55'/4°05'/3°50' ±45'; estate 3°20'/3°30' ±1°) and Focus Mk2 (3°11', sport 3°14', wagon 3°15', ST 3°19').
