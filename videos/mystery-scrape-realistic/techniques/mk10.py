@@ -42,5 +42,6 @@ for a,b in [('b.box(Tm,x,y-.055,.03,a+.26,.11,.42);', 'b.box(Tm,x,y-.05,.03,a+.2
 r('{depth:.06,bevelEnabled:false,curveSegments:9}).translate(0,0,-.03)','{depth:.06,bevelEnabled:false,curveSegments:9}).translate(0,-.008,-.03)')
 r('run(pv,px,ph/2,pw,ph,a,e1)','run(pv,px,ph/2,pw,ph,a-.008,e1+.008)')
 r('[[p,e1,e1+.09],[b,q,b-.09]]','[[p,e1,e1+.082],[b,q,b-.082]]')
+r("R2=ribbon(PATH.P2,0,REDc),RG=ribbon(PATH.P1,0,'#f3a79c',.09)","R2=ribbon(PATH.P2,0,'#2fb34a'),RG=ribbon(PATH.P1,0,REDc,.09)") # the safe path is green, the old one red
 s+='\nwindow.DBG={HM,S,T,CW,NX};\n'+open('extra.js').read()+'\nwindow.fx_=fx;window.ready=true;\n'
 open('scene.js','w').write(s)

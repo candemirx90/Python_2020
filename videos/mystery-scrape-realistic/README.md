@@ -1,8 +1,8 @@
 # The Mystery Scrape: realistic version
 
-> **Versions 6 to 14 were removed on 28 December 2026.** Their houses and shop were models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Don't post copies of them commercially. Versions 15 to 18 have new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
+> **Versions 6 to 14 were removed on 28 December 2026.** Their houses and shop were models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Don't post copies of them commercially. Versions 15 to 19 have new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
 
-The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v18.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It is version 17 without the flicker on the window ledges. Version 17 adds 3D debris, dust and smoke, glossier cars, a worn dry road and leaves, on a sunny day without haze. Version 16 is version 15 with a more realistic crash sound. All four have new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v19.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It is version 18 with the safe back-wheel path in green and the one that hits the gatepost in red. Version 18 is version 17 without the flicker on the window ledges. Version 17 adds 3D debris, dust and smoke, glossier cars, a worn dry road and leaves, on a sunny day without haze. Version 16 is version 15 with a more realistic crash sound. All five have new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
@@ -15,7 +15,7 @@ The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mys
 
 ## Caption credit
 
-For versions 15 to 18. The pinned comment holds the four titles, links and changes.
+For versions 15 to 19. The pinned comment holds the four titles, links and changes.
 
 > 3D models (modified), from Sketchfab, CC BY 4.0: cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0
@@ -23,7 +23,7 @@ For versions 15 to 18. The pinned comment holds the four titles, links and chang
 
 ## Models
 
-Versions 15 to 18 use only the two cars, the pillar and the street lamp. The labels such as `592cc589` in `scene.js` and `houses/hset.js` are only names for the new houses; no old house file is loaded.
+Versions 15 to 19 use only the two cars, the pillar and the street lamp. The labels such as `592cc589` in `scene.js` and `houses/hset.js` are only names for the new houses; no old house file is loaded.
 
 Files come from the [Objaverse collection](https://huggingface.co/datasets/allenai/objaverse), which records these licences. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial use if the makers are credited.
 
@@ -79,8 +79,10 @@ From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth
 | Car crash, inside the car | PauliusI | https://freesound.org/s/346300/ |
 | `dull_metal_collision_02`, `metal_grit_01` | Black Lodge Games | https://opengameart.org/content/27-metal-audio-samples-sfx |
 
-## 3D techniques (versions 17 and 18)
+## 3D techniques (versions 17 to 19)
 
-`techniques/mk10.py` turns the version 15 scene into `scene.js`, using `post.js` (glow, and haze and puddles that are switched off: `haze:0`, `wet:0`) and `extra.js` (debris, dust, smoke, leaves, street reflections on the cars). `chips.glb` holds the stones, paint flake and leaf, made in Blender by `techniques/chips.py`. Everything is drawn in code, so nothing here needs a credit. `join18.py` puts the film together. `techniques/choice.jpg` shows two looks that were offered; the finished film has neither puddles nor haze.
+`techniques/mk10.py` turns the version 15 scene into `scene.js`, using `post.js` (glow, and haze and puddles that are switched off: `haze:0`, `wet:0`) and `extra.js` (debris, dust, smoke, leaves, street reflections on the cars). `chips.glb` holds the stones, paint flake and leaf, made in Blender by `techniques/chips.py`. Everything is drawn in code, so nothing here needs a credit. `join19.py` puts the film together. `techniques/choice.jpg` shows two looks that were offered; the finished film has neither puddles nor haze.
 
 Flicker: window ledges, lintels, door surrounds, wall bands and kerbs lay exactly level with the brick or paving behind them, so the two showed in turn. `mk10.py` sets them apart by a few millimetres. `techniques/cop.js` (run by `cop.py`) lists house parts that still overlap.
+
+Small changes: draw again only the 41-frame pieces that hold the changed scene, then run the join script. Version 19 took about 7 minutes that way instead of an hour.

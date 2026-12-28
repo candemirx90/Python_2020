@@ -251,7 +251,7 @@ const onPath=(v,P,i,dOver)=>{i=Math.max(0,Math.min(P.length-1.001,i));const a=Ma
 // ---------- tracks on the ground
 function ribbon(P,f,c,w=.17,to=P.length-1){const v=[];const pt=i=>{const[x,n,h]=P[i];return[x+Math.sin(h)*f+Math.cos(h)*TR/2,n+Math.cos(h)*f-Math.sin(h)*TR/2]};let pr;for(let i=0;i<=to;i+=6){const a=pt(i),b=pt(Math.min(i+4,P.length-1));let dx=b[0]-a[0],dn=b[1]-a[1],l=Math.hypot(dx,dn)||1;const q=[[a[0]-dn/l*w/2,a[1]+dx/l*w/2],[a[0]+dn/l*w/2,a[1]-dx/l*w/2]];if(pr){const y=w<.1?.012:f?.022:.042,A=[pr[0][0],y,-pr[0][1]],B_=[pr[1][0],y,-pr[1][1]],C=[q[1][0],y,-q[1][1]],D=[q[0][0],y,-q[0][1]];v.push(...A,...B_,...C,...A,...C,...D)}pr=q}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();const m=new B().add(g,c,8).mesh();m.castShadow=false;S.add(m);m.userData.set=i=>{m.visible=i>6;m.geometry.setDrawRange(0,Math.max(0,Math.floor(i/6)*6))};return m}
-const BLU='#1f9fd6',REDc='#f0402c',F1=ribbon(PATH.P1,L,BLU),R1=ribbon(PATH.P1,0,REDc),F2=ribbon(PATH.P2,L,BLU),R2=ribbon(PATH.P2,0,REDc),RG=ribbon(PATH.P1,0,'#f3a79c',.09);
+const BLU='#1f9fd6',REDc='#f0402c',F1=ribbon(PATH.P1,L,BLU),R1=ribbon(PATH.P1,0,REDc),F2=ribbon(PATH.P2,L,BLU),R2=ribbon(PATH.P2,0,'#2fb34a'),RG=ribbon(PATH.P1,0,REDc,.09);
 // steering diagram drawn on the street: every wheel's axle line meets at the turning centre
 const DG=(()=>{const q=P1C(),g=new T.Group();S.add(g);
  const bar=c=>{const m=new B().box(.5,0,0,1,.05,.085,c,8).mesh();m.castShadow=false;g.add(m);return m};
