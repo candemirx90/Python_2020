@@ -48,10 +48,12 @@ else:
     if W=='2':
         add(fx,H-.33,env(rd(FS+'340608.wav',2.1,2.75,.8,200),.25,.3),.42);add(fx,H+.10,env(rd(FS+'340522.wav',2.55,3.6,.75,150),.03,.7),.5)
     if W=='3':
-        add(fx,H-.045,env(rd(OT+'dull_metal_collision_02_44k_32bit_stereo.wav',.175,None,.8),.004,.3),1.0)
-        add(fx,H-.03,sat(env(rd(FS+'340494.wav',1.185,1.7,.7),.004,.4),1.8),1.0);add(fx,H+.13,env(rd(FS+'340494.wav',.12,.5,.62),.004,.3),.55)
-        add(fx,H,sat(env(rd(FS+'383450.wav',.635,1.5,.5),.004,.7),2.5),.85);add(fx,H+.05,env(rd(OT+'metal_grit_01_44k_32bit_stereo.wav',0,None,.7),.03,.8),.6)
-        add(fx,H-.045,inn,.4)
+        cr=np.zeros(n)
+        add(cr,H-.045,env(rd(OT+'dull_metal_collision_02_44k_32bit_stereo.wav',.175,None,.8),.004,.3),1.0)
+        add(cr,H-.03,sat(env(rd(FS+'340494.wav',1.185,1.7,.7),.004,.4),1.8),1.0);add(cr,H+.13,env(rd(FS+'340494.wav',.12,.5,.62),.004,.3),.55)
+        add(cr,H,sat(env(rd(FS+'383450.wav',.635,1.5,.5),.004,.7),2.5),.85);add(cr,H+.05,env(rd(OT+'metal_grit_01_44k_32bit_stereo.wav',0,None,.7),.03,.8),.6)
+        add(cr,H-.045,inn,.4)
+        fx+=cr*float(os.environ.get('CV','1'))  # crash volume
 t=tt(1.0);add(fx,e['lift'],np.sin(2*np.pi*(200*t+260*t*t))*np.sin(np.pi*t)**1.5,.07);whoosh(e['lift'],1.0,.5);whoosh(e['drag']-.1,.5,.5)
 pop(.05);pop(e['open2'],620);pop(e['dog'],420);pop(e['take']+.9,700);pop(e['take2'],560);pop(e['take3'],880);
 for j,q in enumerate((150,120)):t=tt(.16);add(fx,e['dog']+1.95+j*.24,np.sin(2*np.pi*(q*3*t-700*t*t))*np.exp(-t/.05),.16)

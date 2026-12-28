@@ -1,8 +1,8 @@
 # The Mystery Scrape: realistic version
 
-> **Post only version 15 commercially.** The houses and the shop in versions 6 to 14 are models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Version 15 has new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
+> **Post only version 15 or 16 commercially.** The houses and the shop in versions 6 to 14 are models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Version 15 has new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
 
-The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v15.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It has new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v16.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It is version 15 with a more realistic crash sound. Both have new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
@@ -15,7 +15,7 @@ The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mys
 
 ## Caption credit
 
-For version 15. The pinned comment holds the four titles, links and changes.
+For versions 15 and 16. The pinned comment holds the four titles, links and changes.
 
 > 3D models (modified), from Sketchfab, CC BY 4.0: cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0
@@ -23,7 +23,7 @@ For version 15. The pinned comment holds the four titles, links and changes.
 
 ## Models
 
-Version 15 uses only the two cars, the pillar and the street lamp. The Lost Gecko files were used in versions 6 to 14.
+Versions 15 and 16 use only the two cars, the pillar and the street lamp. The Lost Gecko files were used in versions 6 to 14.
 
 Files come from the [Objaverse collection](https://huggingface.co/datasets/allenai/objaverse), which records these licences. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial use if the makers are credited.
 
@@ -78,3 +78,14 @@ From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth
 | Clay Roof Tiles 03 | https://polyhaven.com/a/clay_roof_tiles_03 |
 | Dark Wood | https://polyhaven.com/a/dark_wood |
 | Green Metal Rust | https://polyhaven.com/a/green_metal_rust |
+
+## Crash sound (version 16)
+
+`crash-sound/mix16.py` makes the sound mix (run with `CR=3 CV=0.68`); `outro/sound-v16.flac` is the finished sound. All recordings are CC0, slowed down and layered. Proof is in the two `records.json` files and in `reports/Free car crunch sound alternatives.md`.
+
+| Recording | Maker | Source |
+|---|---|---|
+| Steel sheet hitting | mickyman5000 | https://freesound.org/s/340494/ |
+| Crushed drinks can | deleted Freesound account | https://freesound.org/s/383450/ |
+| Car crash, inside the car | PauliusI | https://freesound.org/s/346300/ |
+| `dull_metal_collision_02`, `metal_grit_01` | Black Lodge Games | https://opengameart.org/content/27-metal-audio-samples-sfx |
