@@ -1,8 +1,8 @@
 # The Mystery Scrape: realistic version
 
-> **Correction, 28 December 2026:** hold commercial posting of every version in this folder. Search extracts show their maker saying, about another house, that the wall photos come from Google Street View, so the maker may not have been able to license them. Wait until this is settled or the buildings are replaced. See `reports/Mystery Scrape remaining licence doubts.md`.
+> **Post only version 15 commercially.** The houses and the shop in versions 6 to 14 are models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Version 15 has new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
 
-The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v14.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. In it the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In both, the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v15.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It has new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
@@ -15,15 +15,15 @@ The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mys
 
 ## Caption credit
 
-For versions 12 and 13. Put the full list from the Models table on a page you control and link to it.
+For version 15. The pinned comment holds the four titles, links and changes.
 
-> 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
+> 3D models (modified), from Sketchfab, CC BY 4.0: cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0
 > Full titles, links and changes: see the pinned comment
 
-Versions 6 to 11 show the earlier lantern, so credit "street lantern by Shaddy" with those.
-
 ## Models
+
+Version 15 uses only the two cars, the pillar and the street lamp. The Lost Gecko files were used in versions 6 to 14.
 
 Files come from the [Objaverse collection](https://huggingface.co/datasets/allenai/objaverse), which records these licences. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial use if the makers are credited.
 
@@ -45,7 +45,7 @@ Files come from the [Objaverse collection](https://huggingface.co/datasets/allen
 | `a/d82c30f8.glb` | Stone Pillar | jayanam | CC BY 4.0 | https://sketchfab.com/3d-models/d82c30f897914892a645c8bdd6e68b8e |
 | `a/e837c48d.glb` | Nivelles House 10b [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/e837c48da1a24890a2b43123857e1fe6 |
 
-Changes made: car badges, number plates and tyre lettering removed; some cars repainted and scraped; shop sign replaced; sizes, colours and poses adjusted.
+Changes made: car badges, number plates and tyre lettering removed; some cars repainted and scraped; sizes, colours and poses adjusted.
 
 ## Surfaces
 
@@ -60,3 +60,21 @@ From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth
 | `t/grass_*` | ms_ground_022__grass_002 | CC0 | matsynth |
 
 - `fx/fx.html` draws the metal star (`star(5)`) with three.js and `fx/star2x.png` is the result; it uses no outside picture. `impact.py` draws the sparks, dust and stone chips. `join14.py` puts version 14 together. The `fx/choice-*.jpg` pictures show the effects that were offered. Licence check: `reports/Mystery Scrape licence recheck v14.md`.
+
+## Houses (version 15)
+
+`houses/houses.js` builds every house from shapes, `hstyles.js` and `hset.js` hold the surfaces and the four styles, and `mk9.py` puts them into `scene.js`. Style 1, red brick, is in the film; `houses/choice.jpg` shows all four. Room interiors, curtains, loaves and the shop sign are drawn in code. `join15.py` puts the film together. The surfaces are CC0 photographs from Poly Haven and need no credit; proof for each is in `t/h/records.json`. `paint_*` and `plast_*` were made from Green Metal Rust and White Stucco 02.
+
+| Surface | Source |
+|---|---|
+| Red Brick | https://polyhaven.com/a/red_brick |
+| Red Brick 03 | https://polyhaven.com/a/red_brick_03 |
+| Factory Brick | https://polyhaven.com/a/factory_brick |
+| White Stucco 02 | https://polyhaven.com/a/white_stucco_02 |
+| Old Stone Wall | https://polyhaven.com/a/old_stone_wall |
+| Castle Wall Slates | https://polyhaven.com/a/castle_wall_slates |
+| Medieval Blocks 03 | https://polyhaven.com/a/medieval_blocks_03 |
+| Grey Roof Tiles 02 | https://polyhaven.com/a/grey_roof_tiles_02 |
+| Clay Roof Tiles 03 | https://polyhaven.com/a/clay_roof_tiles_03 |
+| Dark Wood | https://polyhaven.com/a/dark_wood |
+| Green Metal Rust | https://polyhaven.com/a/green_metal_rust |
