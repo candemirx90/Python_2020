@@ -1,0 +1,5 @@
+window.HTEX={brickR:['h/brick_red',1.4,{tint:'#f0dcd2'}],brickD:['h/brick_dark',1.0,{tint:'#ffeee4'}],brickB:['h/brick_brown',1.5,{tint:'#fff0e2'}],stoneO:['h/stone_old',2.0,{tint:'#fff4e2'}],stoneR:['h/stone_rubble',2.5,{tint:'#f3ebdc'}],stoneB:['h/stone_blocks',2.0,{tint:'#fff3e0'}],
+ plCream:['h/plast',1.8,{tint:'#e6d6b2'}],plSage:['h/plast',1.8,{tint:'#a9b79c'}],plBlue:['h/plast',1.8,{tint:'#a3b9c6'}],plRose:['h/plast',1.8,{tint:'#d2a08c'}],plOchre:['h/plast',1.8,{tint:'#d6b06a'}],plWhite:['h/plast',1.8,{tint:'#e4e0d6'}],
+ trimS:['kerb',1.7,{noR:1,rough:.85,tint:'#fffaf0'}],trimW:['h/plast',1.8,{tint:'#ece9e2',ns:.4}],step:['kerb',1.7,{noR:1,rough:.85,tint:'#c9c5be'}],
+ slate:['h/roof_slate',1.5,{tint:'#c6c9d0'}],clay:['h/roof_clay',2.6,{tint:'#f2dfd2'}],
+ white:['h/paint',1,{tint:'#ebe8df',ns:.3}],pGreen:['h/paint',1,{tint:'#1f4a33',ns:.5}],pBlue:['h/paint',1,{tint:'#20405e',ns:.5}],pRed:['h/paint',1,{tint:'#7c1f1d',ns:.5}],pBlack:['h/paint',1,{tint:'#1c1e21',ns:.5}],pGrey:['h/paint',1,{tint:'#7f959f',ns:.5}],pSage:['h/paint',1,{tint:'#5f7a66',ns:.5}],wood:['h/wood_shop',2,{tint:'#a98a72'}]};

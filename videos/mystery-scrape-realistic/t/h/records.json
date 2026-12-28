@@ -1,0 +1,1104 @@
+[
+ {
+  "short_name": "brick_red",
+  "asset": "Red Brick",
+  "asset_id": "red_brick",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/red_brick",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/red_brick",
+  "width_m": 1.4,
+  "height_m": 1.4,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/red_brick",
+  "maps": {
+   "b": {
+    "file": "red_brick_diff_1k.jpg",
+    "md5": "269e69449755abd1ede473e634b670e7",
+    "official": "269e69449755abd1ede473e634b670e7",
+    "match": true,
+    "sha256": "6dea3a2b5a3185ff48d299d182c405a9f787129d79677792db6de4afd81c47f6"
+   },
+   "n": {
+    "file": "red_brick_nor_gl_1k.jpg",
+    "md5": "3a49f27fb909b2db794f60bf1ce6659f",
+    "official": "3a49f27fb909b2db794f60bf1ce6659f",
+    "match": true,
+    "sha256": "99bd2c60dfdb02b011cc3551bd9ab51d9b0be2807e3ba8f7a53c8a4c945b2f87"
+   },
+   "r": {
+    "file": "red_brick_rough_1k.jpg",
+    "md5": "7ffbf7a7d2e0cff0a9c5f8848f9fada2",
+    "official": "7ffbf7a7d2e0cff0a9c5f8848f9fada2",
+    "match": true,
+    "sha256": "9bc9ece8264eb53d6f290bd2950ece5e462f83ce9e65b945fb1caf9972973ab9"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "brick_dark",
+  "asset": "Red Brick 03",
+  "asset_id": "red_brick_03",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/red_brick_03",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/red_brick_03",
+  "width_m": 1.0,
+  "height_m": 1.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/red_brick_03",
+  "maps": {
+   "b": {
+    "file": "red_brick_03_diff_1k.jpg",
+    "md5": "d157c6d6dd774762b4269927a87fe9b5",
+    "official": "d157c6d6dd774762b4269927a87fe9b5",
+    "match": true,
+    "sha256": "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f"
+   },
+   "n": {
+    "file": "red_brick_03_nor_gl_1k.jpg",
+    "md5": "e89ce432d9160edb7c902f901756865f",
+    "official": "e89ce432d9160edb7c902f901756865f",
+    "match": true,
+    "sha256": "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503"
+   },
+   "r": {
+    "file": "red_brick_03_rough_1k.jpg",
+    "md5": "8f16439361c5fe27f9df03be279ce8c9",
+    "official": "8f16439361c5fe27f9df03be279ce8c9",
+    "match": true,
+    "sha256": "cd865623c1422926848024e877103e9dfe857b2ca8221fce49264b74c9ff48b1"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "brick_brown",
+  "asset": "Factory Brick",
+  "asset_id": "factory_brick",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/factory_brick",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/factory_brick",
+  "width_m": 1.5,
+  "height_m": 1.5,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/factory_brick",
+  "maps": {
+   "b": {
+    "file": "factory_brick_diff_1k.jpg",
+    "md5": "bc502c7667ac15f641c57e18bd725cce",
+    "official": "bc502c7667ac15f641c57e18bd725cce",
+    "match": true,
+    "sha256": "3de1dbf92a786ce7785bac87447961f496404cb4f76dc80510f6e967e6577e6a"
+   },
+   "n": {
+    "file": "factory_brick_nor_gl_1k.jpg",
+    "md5": "fba45dbffac876040ceadfcf82207f68",
+    "official": "fba45dbffac876040ceadfcf82207f68",
+    "match": true,
+    "sha256": "7bb81d1b359f260094faa6afc31454602a912b3aa7d8c08842680459ed3029fc"
+   },
+   "r": {
+    "file": "factory_brick_rough_1k.jpg",
+    "md5": "a659f07dfcfcd1e6cbda12398020a59e",
+    "official": "a659f07dfcfcd1e6cbda12398020a59e",
+    "match": true,
+    "sha256": "912c0aa1c82171c3989d517c24f74eb05e49d71374471c8f9782069cfe53a128"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "plaster_white",
+  "asset": "White Stucco 02",
+  "asset_id": "white_stucco_02",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Dimitrios Savva": "All"
+  },
+  "photographer": [
+   "Dimitrios Savva"
+  ],
+  "item_page": "https://polyhaven.com/a/white_stucco_02",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Dimitrios Savva: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/white_stucco_02",
+  "width_m": 1.8,
+  "height_m": 1.8,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/white_stucco_02",
+  "maps": {
+   "b": {
+    "file": "white_stucco_02_diff_1k.jpg",
+    "md5": "388388828a5999a17da48921494a4039",
+    "official": "388388828a5999a17da48921494a4039",
+    "match": true,
+    "sha256": "1bd4c13b65d5a56615ef14d077f39b8907a71ea7cea6c2414cf55f900d03adbc"
+   },
+   "n": {
+    "file": "white_stucco_02_nor_gl_1k.jpg",
+    "md5": "07670dfc9f6198642f621ad1aa5e3e08",
+    "official": "07670dfc9f6198642f621ad1aa5e3e08",
+    "match": true,
+    "sha256": "539f968b2e74f111e5c4624151c1313725f9e2234b87462f8c0793513bdee669"
+   },
+   "r": {
+    "file": "white_stucco_02_rough_1k.jpg",
+    "md5": "e1959e8627e36625a61e4c618e36c1e5",
+    "official": "e1959e8627e36625a61e4c618e36c1e5",
+    "match": true,
+    "sha256": "2c147915ad5afaa1f43109c05a3a2bb1dfb685813829662706578d33f3b17a43"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "plaster_yellow",
+  "asset": "Yellow Plaster",
+  "asset_id": "yellow_plaster",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/yellow_plaster",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/yellow_plaster",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/yellow_plaster",
+  "maps": {
+   "b": {
+    "file": "yellow_plaster_diff_1k.jpg",
+    "md5": "8f2c93e6c9b4e81006cd0f3e3a80696e",
+    "official": "8f2c93e6c9b4e81006cd0f3e3a80696e",
+    "match": true,
+    "sha256": "5e67931012314b632569864200881850b67337360059f995e487f94f594c9353"
+   },
+   "n": {
+    "file": "yellow_plaster_nor_gl_1k.jpg",
+    "md5": "f8f193b43abd6c25a4781a6340b74409",
+    "official": "f8f193b43abd6c25a4781a6340b74409",
+    "match": true,
+    "sha256": "785d8a69535fbae8c38aa80f086c3963f22fbff014638b122368bd7b0aa491ee"
+   },
+   "r": {
+    "file": "yellow_plaster_rough_1k.jpg",
+    "md5": "7dd7033b98705986f8bfde1a71549a86",
+    "official": "7dd7033b98705986f8bfde1a71549a86",
+    "match": true,
+    "sha256": "1c534787eede81e59ad95914dc872f3da65545eaa0bc5eb43079cf0f11ead8dc"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "plaster_rose",
+  "asset": "Red Plaster Weathered",
+  "asset_id": "red_plaster_weathered",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Amal Kumar": "All"
+  },
+  "photographer": [
+   "Amal Kumar"
+  ],
+  "item_page": "https://polyhaven.com/a/red_plaster_weathered",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Amal Kumar: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/red_plaster_weathered",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/red_plaster_weathered",
+  "maps": {
+   "b": {
+    "file": "red_plaster_weathered_diff_1k.jpg",
+    "md5": "67a54f08b3cba2bc58616a377f65884f",
+    "official": "67a54f08b3cba2bc58616a377f65884f",
+    "match": true,
+    "sha256": "b49519d865609f137b1796114234183f512d936a51989b74a17a67b47d3bf668"
+   },
+   "n": {
+    "file": "red_plaster_weathered_nor_gl_1k.jpg",
+    "md5": "8bc4d81b4a8d5c10fa05c275795879b6",
+    "official": "8bc4d81b4a8d5c10fa05c275795879b6",
+    "match": true,
+    "sha256": "72ee053a5ea8a0e9c9a33bd6d84ab576cb218961c62f97b08804c3e19f824d5f"
+   },
+   "r": {
+    "file": "red_plaster_weathered_rough_1k.jpg",
+    "md5": "740d141bbca9560dd9d92c5d17448f09",
+    "official": "740d141bbca9560dd9d92c5d17448f09",
+    "match": true,
+    "sha256": "89422e3f798cb011289f1a6117b6b3c9234ff9fb14ea18a83947f81f57aeafba"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "stone_old",
+  "asset": "Old Stone Wall",
+  "asset_id": "old_stone_wall",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Charlotte Baglioni": "All"
+  },
+  "photographer": [
+   "Charlotte Baglioni"
+  ],
+  "item_page": "https://polyhaven.com/a/old_stone_wall",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Charlotte Baglioni: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/old_stone_wall",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/old_stone_wall",
+  "maps": {
+   "b": {
+    "file": "old_stone_wall_diff_1k.jpg",
+    "md5": "6cc7415f446cd7a04d86461ddbac0a28",
+    "official": "6cc7415f446cd7a04d86461ddbac0a28",
+    "match": true,
+    "sha256": "76210155ce0a17f006664f602305583e145a8a00be77bea8a0e3341df5148710"
+   },
+   "n": {
+    "file": "old_stone_wall_nor_gl_1k.jpg",
+    "md5": "e4f02b4c5956e69719d2dafa002085e5",
+    "official": "e4f02b4c5956e69719d2dafa002085e5",
+    "match": true,
+    "sha256": "f847656c8f8e62dd78189ca6ff3ee2f42f9127cfa7834ebd3d313df1699e9c28"
+   },
+   "r": {
+    "file": "old_stone_wall_rough_1k.jpg",
+    "md5": "f707aa4f2052cd6e8523937f85700d88",
+    "official": "f707aa4f2052cd6e8523937f85700d88",
+    "match": true,
+    "sha256": "d6811fb6431f30d3c9295a8b3f3e22b66f61bafcf11f53d98709ad0a8ddcf4d5"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "stone_rubble",
+  "asset": "Castle Wall Slates",
+  "asset_id": "castle_wall_slates",
+  "library": "Poly Haven",
+  "use": "wall",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/castle_wall_slates",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/castle_wall_slates",
+  "width_m": 2.5,
+  "height_m": 2.5,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/castle_wall_slates",
+  "maps": {
+   "b": {
+    "file": "castle_wall_slates_diff_1k.jpg",
+    "md5": "0f32f47b63c6303ba0d2c79d6672a402",
+    "official": "0f32f47b63c6303ba0d2c79d6672a402",
+    "match": true,
+    "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003"
+   },
+   "n": {
+    "file": "castle_wall_slates_nor_gl_1k.jpg",
+    "md5": "e2909f4123b3dce0a4774de14e5f8685",
+    "official": "e2909f4123b3dce0a4774de14e5f8685",
+    "match": true,
+    "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba"
+   },
+   "r": {
+    "file": "castle_wall_slates_rough_1k.jpg",
+    "md5": "d8bf1af4754dea48327002d4ec417925",
+    "official": "d8bf1af4754dea48327002d4ec417925",
+    "match": true,
+    "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "stone_cut",
+  "asset": "Stone Tile Wall",
+  "asset_id": "stone_tile_wall",
+  "library": "Poly Haven",
+  "use": "window frames and base",
+  "maker": {
+   "Charlotte Baglioni": "All"
+  },
+  "photographer": [
+   "Charlotte Baglioni"
+  ],
+  "item_page": "https://polyhaven.com/a/stone_tile_wall",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Charlotte Baglioni: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/stone_tile_wall",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/stone_tile_wall",
+  "maps": {
+   "b": {
+    "file": "stone_tile_wall_diff_1k.jpg",
+    "md5": "b93d8e02c9bce4fd0910d8ef99969ac8",
+    "official": "b93d8e02c9bce4fd0910d8ef99969ac8",
+    "match": true,
+    "sha256": "3e93afc3a1fe84acba1184d816474166c26e04a3e0cc7d7b6e1097be48b1b90c"
+   },
+   "n": {
+    "file": "stone_tile_wall_nor_gl_1k.jpg",
+    "md5": "45e971f7f7de63f0d5bf50542a32b1a4",
+    "official": "45e971f7f7de63f0d5bf50542a32b1a4",
+    "match": true,
+    "sha256": "a8c93f867e4b8428d7543c4c1146667619311983c60dd9fe524e53c1a365bc49"
+   },
+   "r": {
+    "file": "stone_tile_wall_rough_1k.jpg",
+    "md5": "534a863e13c4330a4000e025fa1f2f1f",
+    "official": "534a863e13c4330a4000e025fa1f2f1f",
+    "match": true,
+    "sha256": "416cb51752adbe662034197b6853a4d72c8d5d78e769f038dd32dc763bc87b0e"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "stone_blocks",
+  "asset": "Medieval Blocks 03",
+  "asset_id": "medieval_blocks_03",
+  "library": "Poly Haven",
+  "use": "base",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/medieval_blocks_03",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/medieval_blocks_03",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/medieval_blocks_03",
+  "maps": {
+   "b": {
+    "file": "medieval_blocks_03_diff_1k.jpg",
+    "md5": "05e4e5292463b7edbde4b4a16bce1b3d",
+    "official": "05e4e5292463b7edbde4b4a16bce1b3d",
+    "match": true,
+    "sha256": "3852b4a60e0f62d2914c895f884df8d58d8d12d788851d814859dae05b7620cf"
+   },
+   "n": {
+    "file": "medieval_blocks_03_nor_gl_1k.jpg",
+    "md5": "1372aac76bbc3316292e592e1f38a1b8",
+    "official": "1372aac76bbc3316292e592e1f38a1b8",
+    "match": true,
+    "sha256": "52350ed4b577c9fd6b03effda069181ca0ed39ee99d88b912685266f6270c943"
+   },
+   "r": {
+    "file": "medieval_blocks_03_rough_1k.jpg",
+    "md5": "2dd70625ebfc3c4d0f9694849e91fdac",
+    "official": "2dd70625ebfc3c4d0f9694849e91fdac",
+    "match": true,
+    "sha256": "9eba5fed68b8a705c5280a274a9d8238be89bf82fa783154b25325211d67373b"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "roof_slate",
+  "asset": "Grey Roof Tiles 02",
+  "asset_id": "grey_roof_tiles_02",
+  "library": "Poly Haven",
+  "use": "roof",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/grey_roof_tiles_02",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/grey_roof_tiles_02",
+  "width_m": 1.5,
+  "height_m": 1.5,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/grey_roof_tiles_02",
+  "maps": {
+   "b": {
+    "file": "grey_roof_tiles_02_diff_1k.jpg",
+    "md5": "1c0ba5a73f832ae3e47921f083a38163",
+    "official": "1c0ba5a73f832ae3e47921f083a38163",
+    "match": true,
+    "sha256": "3f001b2f07b5b1f4f8475187ed8fde2699319b15dfcf72ea4741570679560fe7"
+   },
+   "n": {
+    "file": "grey_roof_tiles_02_nor_gl_1k.jpg",
+    "md5": "7aaab6831321d2afad5b1d86fbf6420f",
+    "official": "7aaab6831321d2afad5b1d86fbf6420f",
+    "match": true,
+    "sha256": "94a3f9eebe085b0df60efb34dff132caf85bc77b66c8d50c44404cdcbc5c67e7"
+   },
+   "r": {
+    "file": "grey_roof_tiles_02_rough_1k.jpg",
+    "md5": "7527fc78bd6f9ade635b7d86c7ebcec0",
+    "official": "7527fc78bd6f9ade635b7d86c7ebcec0",
+    "match": true,
+    "sha256": "0af82d86578118d8bf90a58a1b2107c24ee4763bec2a3e91bbf28772198185e9"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "roof_slate_fine",
+  "asset": "Roof Slates 03",
+  "asset_id": "roof_slates_03",
+  "library": "Poly Haven",
+  "use": "roof (first rows at top edge are the ridge: repeat shows a band)",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/roof_slates_03",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/roof_slates_03",
+  "width_m": 3.0,
+  "height_m": 3.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/roof_slates_03",
+  "maps": {
+   "b": {
+    "file": "roof_slates_03_diff_1k.jpg",
+    "md5": "b416c53d9720ff8b057631ccc6331bf3",
+    "official": "b416c53d9720ff8b057631ccc6331bf3",
+    "match": true,
+    "sha256": "ad7caff0fae22a67c2429021129840d3d9247ec4370bafadc2c031e1693fe8a9"
+   },
+   "n": {
+    "file": "roof_slates_03_nor_gl_1k.jpg",
+    "md5": "bc28f302d4f9345ba462e19436aed93a",
+    "official": "bc28f302d4f9345ba462e19436aed93a",
+    "match": true,
+    "sha256": "0eb010215ea6e2de800adf6cf86fd5fb9e9a24b0d12d1297bb4b8d56b205c87d"
+   },
+   "r": {
+    "file": "roof_slates_03_rough_1k.jpg",
+    "md5": "a9d3cec6ba6480e9aa18817d391a53d4",
+    "official": "a9d3cec6ba6480e9aa18817d391a53d4",
+    "match": true,
+    "sha256": "7c0ba13dd4695647e2ac6fd0dbceb457497ce853d879a1d1d860a6301832bf8f"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "roof_clay",
+  "asset": "Clay Roof Tiles 03",
+  "asset_id": "clay_roof_tiles_03",
+  "library": "Poly Haven",
+  "use": "roof",
+  "maker": {
+   "Amal Kumar": "All"
+  },
+  "photographer": [
+   "Amal Kumar"
+  ],
+  "item_page": "https://polyhaven.com/a/clay_roof_tiles_03",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Amal Kumar: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/clay_roof_tiles_03",
+  "width_m": 2.6,
+  "height_m": 2.6,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/clay_roof_tiles_03",
+  "maps": {
+   "b": {
+    "file": "clay_roof_tiles_03_diff_1k.jpg",
+    "md5": "3600516ecf26b60a8d46dabe2007a7ba",
+    "official": "3600516ecf26b60a8d46dabe2007a7ba",
+    "match": true,
+    "sha256": "6719293429932a27c8ed3526b22cd65d1cd1d43194ce30fa5f4590bb3c513844"
+   },
+   "n": {
+    "file": "clay_roof_tiles_03_nor_gl_1k.jpg",
+    "md5": "61b471769ef1f72674d1647ff08cc87b",
+    "official": "61b471769ef1f72674d1647ff08cc87b",
+    "match": true,
+    "sha256": "7db087939613b6b0ef1d0c21a3956eafcf7e9d0f146267290e409448f1adc17b"
+   },
+   "r": {
+    "file": "clay_roof_tiles_03_rough_1k.jpg",
+    "md5": "5cdfb71209d75ba0642b9ac03256b335",
+    "official": "5cdfb71209d75ba0642b9ac03256b335",
+    "match": true,
+    "sha256": "7fff6d8344688df8aa3abddeb7d099700ebba291f05a516d4d9dcaeb47f2da8b"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "roof_clay_old",
+  "asset": "Roof 09",
+  "asset_id": "roof_09",
+  "library": "Poly Haven",
+  "use": "roof",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/roof_09",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/roof_09",
+  "width_m": 4.0,
+  "height_m": 4.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/roof_09",
+  "maps": {
+   "b": {
+    "file": "roof_09_diff_1k.jpg",
+    "md5": "b9ab9e6b8ae7c83e19efaea6442511e7",
+    "official": "b9ab9e6b8ae7c83e19efaea6442511e7",
+    "match": true,
+    "sha256": "6baaf5dca30d14566791ad6603e3b3dbd69b76990fd8d1314efc35dd2655e818"
+   },
+   "n": {
+    "file": "roof_09_nor_gl_1k.jpg",
+    "md5": "a97decabde63b9ab0671563231c6850f",
+    "official": "a97decabde63b9ab0671563231c6850f",
+    "match": true,
+    "sha256": "60fc61343316bbe73399cdddfb3da8b47d41c2d147e2b3384f244f8be9ed1668"
+   },
+   "r": {
+    "file": "roof_09_rough_1k.jpg",
+    "md5": "714cce88275374d9fa3b9823ad486e1d",
+    "official": "714cce88275374d9fa3b9823ad486e1d",
+    "match": true,
+    "sha256": "82ebb728f9e128202b9f03f2be4589331c02517a86b6921002af203b20fef124"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "wood_white",
+  "asset": "White Planks Clean",
+  "asset_id": "white_planks_clean",
+  "library": "Poly Haven",
+  "use": "painted wood; tint for doors and window frames",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/white_planks_clean",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/white_planks_clean",
+  "width_m": 1.8,
+  "height_m": 1.8,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/white_planks_clean",
+  "maps": {
+   "b": {
+    "file": "white_planks_clean_diff_1k.jpg",
+    "md5": "50b7addfff3f66b46c0182d23faf2882",
+    "official": "50b7addfff3f66b46c0182d23faf2882",
+    "match": true,
+    "sha256": "1be65e3940b59a4e7eb902f47da5d00ddb2b427b5ef18e7959fd82f17a3afb2c"
+   },
+   "n": {
+    "file": "white_planks_clean_nor_gl_1k.jpg",
+    "md5": "12225d3539c1404b79eb5d21e7d28a89",
+    "official": "12225d3539c1404b79eb5d21e7d28a89",
+    "match": true,
+    "sha256": "8d9ceef61dbc4bd567ba1b10691c890caf74cddb9861b576f194533b7089ff7e"
+   },
+   "r": {
+    "file": "white_planks_clean_rough_1k.jpg",
+    "md5": "ae63701219ba6fa760868c43f18dd1eb",
+    "official": "ae63701219ba6fa760868c43f18dd1eb",
+    "match": true,
+    "sha256": "a707c6ffc7cfa8f354e0e62e351009e1ced71a6150738d39eb20faa814ac39f1"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "wood_blue",
+  "asset": "Blue Painted Planks",
+  "asset_id": "blue_painted_planks",
+  "library": "Poly Haven",
+  "use": "painted wood",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/blue_painted_planks",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/blue_painted_planks",
+  "width_m": 1.0,
+  "height_m": 1.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/blue_painted_planks",
+  "maps": {
+   "b": {
+    "file": "blue_painted_planks_diff_1k.jpg",
+    "md5": "a2fadd58576963dfd977c50bf1501300",
+    "official": "a2fadd58576963dfd977c50bf1501300",
+    "match": true,
+    "sha256": "31bab926cd4fb1f1df9e863af6bbf49e678a0e3b960cbc543e6a36000aaa6b13"
+   },
+   "n": {
+    "file": "blue_painted_planks_nor_gl_1k.jpg",
+    "md5": "7f509d7193c898e646a2639279bc1443",
+    "official": "7f509d7193c898e646a2639279bc1443",
+    "match": true,
+    "sha256": "f5649969385a67d9c0f89ab376fbb8c2e21d6ddc85ee906f645d574c5540e596"
+   },
+   "r": {
+    "file": "blue_painted_planks_rough_1k.jpg",
+    "md5": "edb6d1b5aeabe98b80a860e701f2b01c",
+    "official": "edb6d1b5aeabe98b80a860e701f2b01c",
+    "match": true,
+    "sha256": "0863461eb7921b30a514c5e89e2a3f2aaf5971e30bb94f21f70b419f45df74c9"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "wood_black",
+  "asset": "Black Painted Planks",
+  "asset_id": "black_painted_planks",
+  "library": "Poly Haven",
+  "use": "shop front, door",
+  "maker": {
+   "Dimitrios Savva": "All"
+  },
+  "photographer": [
+   "Dimitrios Savva"
+  ],
+  "item_page": "https://polyhaven.com/a/black_painted_planks",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Dimitrios Savva: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/black_painted_planks",
+  "width_m": 1.6,
+  "height_m": 1.6,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/black_painted_planks",
+  "maps": {
+   "b": {
+    "file": "black_painted_planks_diff_1k.jpg",
+    "md5": "022e0acf62a86c57186685a9aee16a15",
+    "official": "022e0acf62a86c57186685a9aee16a15",
+    "match": true,
+    "sha256": "47ce0f57b7ae902f4eb194e70569a0da34523f1df57ba2c4116216f403c301d2"
+   },
+   "n": {
+    "file": "black_painted_planks_nor_gl_1k.jpg",
+    "md5": "fc5869477f12de6939ae075e7b9c7e24",
+    "official": "fc5869477f12de6939ae075e7b9c7e24",
+    "match": true,
+    "sha256": "3ea2d1add30314e45036fa8dc5f0f862588e9b260c45592ab332240b4e25a337"
+   },
+   "r": {
+    "file": "black_painted_planks_rough_1k.jpg",
+    "md5": "e364221e2e17f4372444804e86b2a091",
+    "official": "e364221e2e17f4372444804e86b2a091",
+    "match": true,
+    "sha256": "2a7a0922fae95dd8e5af8a1183d014a769353fc6788d17c40f8c2fb19b61800f"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "wood_shop",
+  "asset": "Dark Wood",
+  "asset_id": "dark_wood",
+  "library": "Poly Haven",
+  "use": "shop front, varnished door",
+  "maker": {
+   "Dario Barresi": "Baking",
+   "Dimitrios Savva": "Photography",
+   "Rico Cilliers": "Tiling"
+  },
+  "photographer": [
+   "Dimitrios Savva"
+  ],
+  "item_page": "https://polyhaven.com/a/dark_wood",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Dario Barresi: Baking; Dimitrios Savva: Photography; Rico Cilliers: Tiling",
+  "photo_origin_source": "https://api.polyhaven.com/info/dark_wood",
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/dark_wood",
+  "maps": {
+   "b": {
+    "file": "dark_wood_diff_1k.jpg",
+    "md5": "47fa883f1bb33acc5711245f64b75975",
+    "official": "47fa883f1bb33acc5711245f64b75975",
+    "match": true,
+    "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+   },
+   "n": {
+    "file": "dark_wood_nor_gl_1k.jpg",
+    "md5": "ca74ffa4c1b7ff5afe7316bbfa87f9a0",
+    "official": "ca74ffa4c1b7ff5afe7316bbfa87f9a0",
+    "match": true,
+    "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+   },
+   "r": {
+    "file": "dark_wood_rough_1k.jpg",
+    "md5": "b1acb7bf90785d3945a85eca408dbc6c",
+    "official": "b1acb7bf90785d3945a85eca408dbc6c",
+    "match": true,
+    "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "metal_green",
+  "asset": "Green Metal Rust",
+  "asset_id": "green_metal_rust",
+  "library": "Poly Haven",
+  "use": "rail, gutter",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/green_metal_rust",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/green_metal_rust",
+  "width_m": 1.0,
+  "height_m": 1.0,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/green_metal_rust",
+  "maps": {
+   "b": {
+    "file": "green_metal_rust_diff_1k.jpg",
+    "md5": "f69d8c507961f0629019652162090917",
+    "official": "f69d8c507961f0629019652162090917",
+    "match": true,
+    "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc"
+   },
+   "n": {
+    "file": "green_metal_rust_nor_gl_1k.jpg",
+    "md5": "a6cefc436aa41f73f15347dcf7a791d0",
+    "official": "a6cefc436aa41f73f15347dcf7a791d0",
+    "match": true,
+    "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80"
+   },
+   "r": {
+    "file": "green_metal_rust_rough_1k.jpg",
+    "md5": "22cb8ebbd84cd90667a2734114fc4732",
+    "official": "22cb8ebbd84cd90667a2734114fc4732",
+    "match": true,
+    "sha256": "f214f22608dd75aa3e7b4da8bffac97c344cbacbc50f49ba0beb0236701a622c"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "metal_blue",
+  "asset": "Blue Metal Plate",
+  "asset_id": "blue_metal_plate",
+  "library": "Poly Haven",
+  "use": "rail, gutter",
+  "maker": {
+   "Rob Tuytel": "All"
+  },
+  "photographer": [
+   "Rob Tuytel"
+  ],
+  "item_page": "https://polyhaven.com/a/blue_metal_plate",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as Rob Tuytel: All",
+  "photo_origin_source": "https://api.polyhaven.com/info/blue_metal_plate",
+  "width_m": 2.5,
+  "height_m": 2.5,
+  "pixels": [
+   1024,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/blue_metal_plate",
+  "maps": {
+   "b": {
+    "file": "blue_metal_plate_diff_1k.jpg",
+    "md5": "a906d0e554596fb76c6969f2f644c5e6",
+    "official": "a906d0e554596fb76c6969f2f644c5e6",
+    "match": true,
+    "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750"
+   },
+   "n": {
+    "file": "blue_metal_plate_nor_gl_1k.jpg",
+    "md5": "f14c0f01832f8b18c39f07e4b5d6f749",
+    "official": "f14c0f01832f8b18c39f07e4b5d6f749",
+    "match": true,
+    "sha256": "970f0273c9e2e3b4fc8338bfd58a28c413b70ac4d1734d9dc8a136724bde56e6"
+   },
+   "r": {
+    "file": "blue_metal_plate_rough_1k.jpg",
+    "md5": "76c3911d8ad2416e4db3104a2ef831c7",
+    "official": "76c3911d8ad2416e4db3104a2ef831c7",
+    "match": true,
+    "sha256": "37168cf57144db28dd0743dab47fbebc09147fac919d5e2b5610b069c0b13a46"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "curtain",
+  "asset": "Crepe Satin",
+  "asset_id": "crepe_satin",
+  "library": "Poly Haven",
+  "use": "curtains behind modelled glass",
+  "maker": {
+   "colormass": "Photography",
+   "Rico Cilliers": "Processing"
+  },
+  "photographer": [
+   "colormass"
+  ],
+  "item_page": "https://polyhaven.com/a/crepe_satin",
+  "licence": "CC0 1.0",
+  "licence_quote": "CC0 1.0 Universal - public domain dedication, no attribution required",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Credited as colormass: Photography; Rico Cilliers: Processing",
+  "photo_origin_source": "https://api.polyhaven.com/info/crepe_satin",
+  "width_m": 0.263,
+  "height_m": 0.268,
+  "pixels": [
+   1024,
+   1042
+  ],
+  "copy_source": "https://huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k/tree/main/crepe_satin",
+  "maps": {
+   "b": {
+    "file": "crepe_satin_diff_1k.jpg",
+    "md5": "671816ccd82b5b619cd64bcb77cc9bfd",
+    "official": "671816ccd82b5b619cd64bcb77cc9bfd",
+    "match": true,
+    "sha256": "403b5af633cb194117bcd63b3158497507290ee3fd7b7092fb5638d05426bb86"
+   },
+   "n": {
+    "file": "crepe_satin_nor_gl_1k.jpg",
+    "md5": "47b0d77868a6e16f8dcd8b1ebf6c5dff",
+    "official": "47b0d77868a6e16f8dcd8b1ebf6c5dff",
+    "match": true,
+    "sha256": "a60130ba163d1742644793ccce3332efc6b5c76e051fcb4805d57fdf98a0359f"
+   },
+   "r": {
+    "file": "crepe_satin_rough_1k.jpg",
+    "md5": "29342a1b8e6c286c10d06aa107e19c33",
+    "official": "29342a1b8e6c286c10d06aa107e19c33",
+    "match": true,
+    "sha256": "8aa2fc46a9028f7404cecd9337b24f5b312a94bdee8301a281b955ebb4e877eb"
+   }
+  },
+  "matches_official": true
+ },
+ {
+  "short_name": "door_glazed",
+  "asset": "Door 001",
+  "asset_id": "Door001",
+  "library": "ambientCG",
+  "use": "whole door; _o is the opacity mask (glass grey)",
+  "maker": "ambientCG (Lennart Demes, per search extract)",
+  "photographer": null,
+  "item_page": "https://ambientcg.com/a/Door001",
+  "licence": "CC0 1.0",
+  "licence_quote": "All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances.",
+  "licence_quote_read_on_item_page_today": true,
+  "photo_origin": "Item page: Technique \"Surface Photogrammetry\"; photographer NOT named",
+  "photo_origin_source": "https://ambientcg.com/a/Door001",
+  "width_m": 0.8,
+  "height_m": 2.0,
+  "pixels": [
+   512,
+   1024
+  ],
+  "copy_source": "https://huggingface.co/datasets/nyuuzyou/ambientcg",
+  "maps": {
+   "b": {
+    "file": "Door001_1K-JPG_Door001_1K-JPG_Color.jpg",
+    "tar": "dataset_05.tar",
+    "sha256": "76654109feed72ad971d630233df5eaebbc180fc31a1abb1bad75a793b0af50a",
+    "match": null
+   },
+   "n": {
+    "file": "Door001_1K-JPG_Door001_1K-JPG_NormalGL.jpg",
+    "tar": "dataset_05.tar",
+    "sha256": "62ae341c45ba8463d643fad73630a2e3ac5e519fa1f4bd5b1e9a094752f74352",
+    "match": null
+   },
+   "r": {
+    "file": "Door001_1K-JPG_Door001_1K-JPG_Roughness.jpg",
+    "tar": "dataset_05.tar",
+    "sha256": "a6b6c204dae5a4a94c1a1fa1bc0e6fdc93af10d02dbc8f3327c7b6a9e55dc23e",
+    "match": null
+   },
+   "o": {
+    "file": "Door001_1K-JPG_Door001_1K-JPG_Opacity.jpg",
+    "tar": "dataset_05.tar",
+    "sha256": "bd41c3a7de5bba1d06c48948a4572eaf4326edbf3f2b320d423210e42c8f27f8",
+    "match": null
+   }
+  },
+  "matches_official": "not checkable: official host blocked, and the copy is recompressed"
+ }
+]

@@ -1,0 +1,11 @@
+flat('leaf','#3d5f2e',.9);flat('bloomA','#c8324a',.8);flat('bloomB','#e9d8ea',.8);flat('dark','#2a2c2f',.7);flat('ridge','#70706e',.85);
+{const G={'9a6bbcb6':{w:9.4,n:4,door:1,fl:[3.3,3.0,2.7],ww:1.0,dorm:[-2.2,2.2]},'c833292d':{w:7,n:3,door:0,fl:[3.2,3.0,2.6],ww:1.02},'813d5deb':{w:8,n:3,shop:1,fl:[3.55,3.0,2.6],ww:1.05,chim:[-1]},'e837c48d':{w:6.2,n:2,door:1,fl:[3.2,2.9],ww:1.1,dorm:[0]},'bfc66126':{w:6.2,n:2,door:0,fl:[3.3,3.0,2.6],ww:1.1,chim:[-1,1]},'65523e6f':{w:12,n:5,door:2,fl:[3.4,3.0,2.6],ww:1.02,dorm:[-3.4,0,3.4],chim:[-1,1]},'592cc589':{w:10,n:4,door:3,fl:[3.2,2.8],ww:1.05,dorm:[-2.5,2.5]},'6b4c99fc':{w:8,n:3,door:1,fl:[3.3,3.1,2.7],ww:1.1,rail:1},'8d8c5341':{w:8,n:3,door:2,fl:[3.2,2.9],ww:1.08,dorm:[-1.7,1.7]},'9304c869':{w:8,n:3,door:0,fl:[3.1,2.8],ww:1.05,dorm:[0]},'b75d4fbb':{w:6.3,n:2,door:1,fl:[3.2,2.9,2.5],ww:1.08}};
+ const D_=['pGreen','pBlue','pRed','pBlack'];
+ const br=(W,i)=>({wall:W,trim:'trimS',frame:'white',arch:i%2?.13:0,hood:i%2?0:1,sash:1,nx:2,band:1,roof:'slate',dent:i%2,dp:D_[i%4],shop:'pGreen',cb:W,side:W});
+ const pl=(W,i)=>({wall:W,trim:'trimW',frame:'white',sur:.13,shut:['pGrey','pSage','pBlue','pGreen'][i%4],gshut:1,boxes:1,band:i%2,roof:'clay',dp:['pBlue','wood','pGreen','pRed'][i%4],shop:'pBlue',cb:'brickR',side:'plWhite',glz:i%2});
+ const st=(W,i)=>({wall:W,trim:'trimS',frame:i%2?'white':'pGrey',sur:.15,quoin:1,corner:1,arch:i%3==1?.12:0,shut:i%3==1?0:['pGrey','pSage','wood'][i%3],gshut:0,roof:'slate',dp:['wood','pGrey','pGreen'][i%3],shop:'pBlack',cb:W,side:W,boxes:i%2,glz:i%2});
+ const P=['plCream','plBlue','plOchre','plRose','plSage','plWhite'],Q=['stoneO','stoneB','stoneR'],K=['brickR','brickD','brickB'];
+ // order in which they stand on the main street, so that neighbours differ
+ const O=['bfc66126','9304c869','813d5deb','c833292d','9a6bbcb6','6b4c99fc','592cc589','e837c48d','65523e6f','8d8c5341','b75d4fbb'];
+ O.forEach((k,i)=>{let s;if(HSTYLE=='1')s=br(K[i%3],i);else if(HSTYLE=='2')s=pl(P[i%6],i);else if(HSTYLE=='3')s=st(Q[i%3],i);else s=[()=>br(K[i%3],i),()=>pl(P[(i*5+1)%6],i),()=>st(Q[(i>>1)%3],i),()=>br(K[(i+1)%3],i),()=>pl(P[(i+3)%6],i)][i%5]();
+  const g={...G[k]};s.shop=g.shop?s.shop:0;if(s.shut&&g.w/g.n<g.ww*2+.22)g.ww=(g.w/g.n-.22)/2;house(k,{...s,...g,shop:s.shop})})}
