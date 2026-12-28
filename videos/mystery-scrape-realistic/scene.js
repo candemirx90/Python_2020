@@ -10,7 +10,7 @@ const {ev,caps}=await J('ev.json'),PATH=await J('path.json');
 const Q=new URLSearchParams(location.search),SS=+(Q.get('ss')||1),W=1080,H=1920;
 const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setSize(W*SS,H*SS,false);R.setPixelRatio(1);document.body.append(R.domElement);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
-const S=new T.Scene(),cam=new T.PerspectiveCamera(50,W/H,.2,900);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(50,W/H,+(Q.get('near')||.2),900);
 S.fog=new T.FogExp2('#b9cbd8',.0045);
 let ID=1;const nid=()=>(ID=(ID*73+31)%1021)/1021+.0004;
 // ---------- materials: photographic surfaces, lit by the sun and a real sky
@@ -130,10 +130,10 @@ function house(k,o){const b=new HB(),w=o.w,X=w/2,TH=.32,D=8.5,Fh=o.fl,H=Fh.reduc
   const f=.065;for(const s of[-1,1])b.box(Fr,x+s*(a/2-f/2),y+h/2,z,f,h,.08);b.box(Fr,x,y+f/2,z,a,f,.08).box(Fr,x,y+h-f/2-(rr?rr*.35:0),z,a,f+rr*.9,.08);
   if(q.sash){b.box(Fr,x,y+h*.52,z+.015,a,.06,.08);for(let i=1;i<(q.nx||2);i++)b.box(Fr,x0+a*i/(q.nx||2),y+h/2,z,.028,h,.05);for(const v of[.26,.77])b.box(Fr,x,y+h*v,z,a,.026,.045)}
   else{b.box(Fr,x,y+h*.36,z,.09,h*.72,.09).box(Fr,x,y+h*.72,z+.01,a,.085,.1);for(const s of[-1,1]){b.box(Fr,x+s*a/4,y+h*.36,z,a/2,.028,.05)}b.box(Fr,x,y+h*.86,z,.05,h*.28,.06)}
-  b.box(Tm,x,y-.055,.03,a+.26,.11,.42);
+  b.box(Tm,x,y-.05,.03,a+.26,.12,.42);
   if(o.sur){const j=o.sur;for(const s of[-1,1]){if(o.quoin){let n=Math.round(h/.32),e=h/n;for(let i=0;i<n;i++)b.box(Tm,x+s*(a/2+(i%2?.16:.11)),y+(i+.5)*e,.0,i%2?.32:.22,e-.008,.06)}else b.box(Tm,x+s*(a/2+j/2),y+h/2,-.0,j,h,.07)}}
-  if(rr){const g=new T.Shape(),t=.24;g.moveTo(x0-.02,y+h-rr);g.quadraticCurveTo(x,y+h+rr,x1+.02,y+h-rr);g.lineTo(x1+.1,y+h-rr+t);g.quadraticCurveTo(x,y+h+rr+t,x0-.1,y+h-rr+t);b.put(o.arc||Tm,new T.ExtrudeGeometry(g,{depth:.06,bevelEnabled:false,curveSegments:9}).translate(0,0,-.03))}
-  else{b.box(Tm,x,y+h+.12,.005,a+(o.sur?o.sur*2:.3),.24,.08);if(o.hood)b.box(Tm,x,y+h+.285,.07,a+.5,.09,.2).box(Tm,x,y+h+.215,.045,a+.4,.06,.13)}
+  if(rr){const g=new T.Shape(),t=.24;g.moveTo(x0-.02,y+h-rr);g.quadraticCurveTo(x,y+h+rr,x1+.02,y+h-rr);g.lineTo(x1+.1,y+h-rr+t);g.quadraticCurveTo(x,y+h+rr+t,x0-.1,y+h-rr+t);b.put(o.arc||Tm,new T.ExtrudeGeometry(g,{depth:.06,bevelEnabled:false,curveSegments:9}).translate(0,-.008,-.03))}
+  else{b.box(Tm,x,y+h+.116,.005,a+(o.sur?o.sur*2:.3),.248,.08);if(o.hood)b.box(Tm,x,y+h+.285,.07,a+.5,.09,.2).box(Tm,x,y+h+.215,.045,a+.4,.06,.13)}
   if(rr||o.hood)b.box(Tm,x,y+h+(rr?rr*.12:0)+.12,.05,.17,.3,.09);
   if(q.shut)for(const s of[-1,1]){const cx=x+s*(a/2+a*.25+.05),sw=a*.5;b.box(q.shut,cx-s*0-sw/2+.03,y+h/2,.055,.06,h,.045).box(q.shut,cx+sw/2-.03,y+h/2,.055,.06,h,.045);for(const v of[0,.5,1])b.box(q.shut,cx,y+.035+(h-.07)*v,.055,sw,.07,.045);const n=Math.round(h/.075);for(let i=0;i<n;i++)b.put(q.shut,new T.BoxGeometry(sw-.1,.062,.012).rotateX(.6).translate(cx,y+(i+.5)*h/n,.05));for(const v of[.15,.85])b.box('iron',cx-s*sw*.3,y+h*v,.08,sw*.45,.03,.012)}
   if(q.rail){const n=Math.round(a/.11),yy=y+.02;for(let i=0;i<=n;i++)b.box('iron',x0+a*i/n,yy+.38,.12,.016,.72,.016);b.box('iron',x,yy+.75,.12,a+.1,.03,.035).box('iron',x,yy+.06,.12,a+.06,.022,.022);for(const s of[-1,1])b.box('iron',x+s*a/2,yy+.75,.05,.02,.02,.16)}
@@ -144,7 +144,7 @@ function house(k,o){const b=new HB(),w=o.w,X=w/2,TH=.32,D=8.5,Fh=o.fl,H=Fh.reduc
   b.box(P,x,y+h+.035,z+.02,a,.08,.1);pane(x,y+h+tr/2+.03,z-.01,a,tr,0);b.box(P,x,y+h+tr/2,z+.005,.03,tr,.04);
   for(const s of[-1,1])b.box(P,x+s*(a/2-.025),y+A/2,z+.02,.05,A,.1);b.put('brass',new T.SphereGeometry(.034,10,8).translate(x+.4,y+1.02,z+.085)).box('brass',x,y+1.13,z+.04,.22,.045,.012);
   b.box('step',x,.085,.12,a+.5,.17,.62);
-  const s0=o.pil??.2;for(const s of[-1,1])b.box(Tm,x+s*(a/2+s0/2),y+A/2,.01,s0,A+.0,.1).box(Tm,x+s*(a/2+s0/2),.27,.03,s0+.06,.24,.13);b.box(Tm,x,y+A+.13,.02,a+2*s0+.06,.26,.13).box(Tm,x,y+A+.29,.09,a+2*s0+.26,.08,.28)};
+  const s0=o.pil??.2;for(const s of[-1,1])b.box(Tm,x+s*(a/2+s0/2-.004),y+A/2,.01,s0+.008,A+.0,.1).box(Tm,x+s*(a/2+s0/2),.27,.03,s0+.06,.24,.13);b.box(Tm,x,y+A+.126,.02,a+2*s0+.06,.268,.13).box(Tm,x,y+A+.29,.09,a+2*s0+.26,.08,.28)};
  // ground floor
  const n=o.n,bay=w/n,cx=i=>-X+bay*(i+.5);
  if(o.shop){const y1=2.45,a=w-1.1;S_.holes.push(gate(-a/2,a/2,0,y1,0));const P=o.shop,z=-.08;b.box(P,0,.3,z-.03,a,.6,.1);
@@ -153,14 +153,14 @@ function house(k,o){const b=new HB(),w=o.w,X=w/2,TH=.32,D=8.5,Fh=o.fl,H=Fh.reduc
   for(const s of[-1,1])b.box(P,s*(a/2+.16),1.6,.05,.34,3.2,.16).box(P,s*(a/2+.16),.2,.07,.4,.4,.2).box(P,s*(a/2+.16),3.12,.12,.4,.24,.32);b.box(P,0,2.86,.08,a+.1,.82,.16).box(P,0,3.32,.16,a+.8,.1,.42).box(P,0,3.24,.12,a+.7,.07,.3).box('zinc',0,3.38,.15,a+.8,.02,.42)}
  else for(let i=0;i<n;i++){if(i==o.door)door(cx(i),{p:o.dp,arch:o.arch&&0,glz:o.glz});else win(cx(i),.95,o.gw||o.ww,Fh[0]-1.42-(o.arch?.1:0),{sash:o.sash,nx:o.nx,arch:o.arch,shut:o.gshut&&o.shut,box:o.boxes&&r()<.5?'dark':0})}
  // upper floors
- let y=Fh[0];for(let f=1;f<Fh.length;f++){const h=Math.min(Fh[f]-1.05,f==1?1.85:1.6)*(o.hk||1);for(let i=0;i<n;i++)win(cx(i),y+(o.rail&&f==1?.42:.58),o.ww,h,{sash:o.sash,nx:o.nx,arch:o.arch,shut:o.shut,rail:o.rail&&f==1,box:o.boxes&&!o.rail&&r()<.35?'dark':0});if(o.band&&!(o.shop&&f==1))b.box(Tm,0,y+.06,.02,w,.17,.12);y+=Fh[f]}
+ let y=Fh[0];for(let f=1;f<Fh.length;f++){const h=Math.min(Fh[f]-1.05,f==1?1.85:1.6)*(o.hk||1);for(let i=0;i<n;i++)win(cx(i),y+(o.rail&&f==1?.42:.58),o.ww,h,{sash:o.sash,nx:o.nx,arch:o.arch,shut:o.shut,rail:o.rail&&f==1,box:o.boxes&&!o.rail&&r()<.35?'dark':0});if(o.band&&!(o.shop&&f==1))b.box(Tm,0,y+.06,.02,w-.012,.17,.12);y+=Fh[f]}
  b.put(W,new T.ExtrudeGeometry(S_,{depth:TH,bevelEnabled:false,curveSegments:9}).translate(0,0,-TH));
  // dark box behind the panes
  // plinth in two or more pieces, left and right of the door
- if(!o.shop){const c=cx(o.door),q=.51+(o.pil??.2);for(const[a,e]of[[-X,c-q],[c+q,X]])if(e-a>.05)b.box(o.base||Tm,(a+e)/2,.28,.02,e-a,.56,.1).box(o.base||Tm,(a+e)/2,.575,.01,e-a,.05,.07)}
+ if(!o.shop){const c=cx(o.door),q=.51+(o.pil??.2);for(const[a,e]of[[-X+.006,c-q],[c+q,X-.006]])if(e-a>.05)b.box(o.base||Tm,(a+e)/2,.28,.02,e-a,.56,.1).box(o.base||Tm,(a+e)/2,.575,.01,e-a,.05,.07)}
  if(o.corner){let N=Math.round(H/.34),e=H/N;for(const s of[-1,1])for(let i=0;i<N;i++){const q=i%2?.42:.28;b.box(Tm,s*(X-q/2),(i+.5)*e,-.01,q,e-.008,.06)}}
  // eaves
- const cz=.0;b.box(Tm,0,H-.16,.04,w,.32,.12).box(Tm,0,H+.04,.12,w,.09,.3).box(Tm,0,H+.12,.17,w,.08,.42);if(o.dent)for(let i=0,m=Math.round(w/.26);i<m;i++)b.box(Tm,-X+(i+.5)*w/m,H-.05,.12,.12,.1,.12);
+ const cz=.0;b.box(Tm,0,H-.16,.04,w-.012,.32,.12).box(Tm,0,H+.04,.12,w-.012,.09,.3).box(Tm,0,H+.12,.17,w-.012,.08,.42);if(o.dent)for(let i=0,m=Math.round(w/.26);i<m;i++)b.box(Tm,-X+(i+.5)*w/m,H-.05,.12,.12,.1,.12);
  b.cyl('zinc',0,H+.17,.36,.065,w-.02,'x',10).cyl('zinc',X-.14,H/2+.05,.09,.045,H,'y',8);for(let i=1;i<4;i++)b.box('zinc',X-.14,H*i/4,.05,.13,.035,.1);
  // roof, gable walls, chimneys, dormers
  const rise=o.rise??3,z0=.38,zr=-D/2,ln=Math.hypot(z0-zr,rise),an=Math.atan2(rise,z0-zr);for(const s of[1,-1]){const g=new T.BoxGeometry(w+.02,.07,ln+.02);const M=new T.Matrix4().makeTranslation(0,H+.16+rise/2,(zr+(s>0?z0:-D-z0))/2).multiply(new T.Matrix4().makeRotationX(s*an));b.put(o.roof,g,M)}
@@ -550,9 +550,9 @@ const NX=new T.Group(),NR=new T.Group();NX.visible=false;S.add(NX);NX.add(NR);
  const run=(t,x,y,w,h,a,b)=>{for(let z=a;z>b+.01;z-=24){const l=Math.min(24,z-b);t.box(x,y,z-l/2,w,h,l)}};
  run(rd,(LX+RX)/2,-.05,RX-LX+.3,.1,Z0,ZF);gr.box(0,-.32,-430,900,.2,900);
  for(const[s,g]of[[-1,gl],[1,gr_]]){const kx=s<0?LX-.09:RX+.09,px=s<0?LX-1.75:RX+3.6,pw=s<0?3.2:7,ph=s<0?.12:.135,lines=z=>{if(s<0)for(const o of[.12,.26])L.box(LX+o,.004,(z[0]+z[1])/2,.07,.012,z[0]-z[1],'#d9a520',10)};
-  let a=Z0;for(const[p,q]of[...g,[ZF,ZF]]){const e1=Math.max(ZF,p-(p>ZF?SP:0));run(pv,px,ph/2,pw,ph,a,e1);for(let z=a;z>e1+.02;){const l=Math.min(z>-70?.92:24,z-e1);kb.box(kx,.062,z-l/2,.18,.13,l-(z>-70?.012:0));z-=l}lines([a,e1]);
+  let a=Z0;for(const[p,q]of[...g,[ZF,ZF]]){const e1=Math.max(ZF,p-(p>ZF?SP:0));run(pv,px,ph/2,pw,ph,a-.008,e1+.008);for(let z=a;z>e1+.02;){const l=Math.min(z>-70?.92:24,z-e1);kb.box(kx,.062,z-l/2,.18,.13,l-(z>-70?.012:0));z-=l}lines([a,e1]);
    if(p>ZF){const b=q+SP,m=(p+q)/2;rd.box(s*32.1,-.051,m,60.4,.1,e1-b+.1); // the side street, its kerbs and its narrow pavements
-    for(const[z0,z1,zk]of[[p,e1,e1+.09],[b,q,b-.09]]){const x0=s<0?px-pw/2:px+pw/2;pv.box(x0+s*27,.06,(z0+z1)/2,54,.12,Math.abs(z0-z1));for(let i=0;i<14;i++)kb.box(kx+s*(.6+i*.92),.066,zk,.908,.142,.18)}a=b}}}
+    for(const[z0,z1,zk]of[[p,e1,e1+.082],[b,q,b-.082]]){const x0=s<0?px-pw/2:px+pw/2;pv.box(x0+s*27,.06,(z0+z1)/2,54,.12,Math.abs(z0-z1));for(let i=0;i<14;i++)kb.box(kx+s*(.6+i*.92),.066,zk,.908,.142,.18)}a=b}}}
  for(const t of[rd,pv,kb,gr])t.mesh(NX);NX.add(L.mesh({rough:.8}));
  for(let zz=14.9;zz>ZH;zz-=11.5){let y=zz;for(const[p,q]of gl)if(y<p+.6&&y>q-.6)y=q-.9;for(const[a,m]of LAMP){const q=new T.Mesh(a,m);q.position.set(LX-.36,.1,y);q.rotation.y=Math.PI/2;q.receiveShadow=true;q.castShadow=!m.userData.glass;NX.add(q)}}
  window.GAPS=[gl,gr_]}
@@ -562,6 +562,8 @@ window.pick=(x,y)=>{const r=new T.Raycaster();r.setFromCamera(new T.Vector2(x/54
 window.where=()=>{const q=HITP.clone().project(cam);return[(q.x+1)*540,(1-q.y)*960]};
 
 window.eye=(p,q,f)=>{NX.visible=false;CW.rotation.y=0;CW.position.set(0,0,0);back.visible=true;cam.position.set(...p);cam.fov=f;cam.updateProjectionMatrix();cam.lookAt(...q);cam.updateMatrixWorld();sun.target.position.set(q[0],0,q[2]);pM.uniforms.amt.value=0;draw();return R.domElement.toDataURL("image/jpeg",.94)};
+window.DBG={HM,S,T,CW,NX};
+
 // ---------- crash debris, leaves and smoke. Stone, paint flakes and leaf were modelled in Blender (bl/chips.py)
 const CHP={};(await GL.loadAsync('chips.glb')).scene.traverse(m=>{if(m.isMesh)CHP[m.name]=m.geometry});
 let sr=4242;const rr=()=>(sr=(sr*16807)%2147483647)/2147483647;const O3=new T.Object3D(),C3=new T.Color();
