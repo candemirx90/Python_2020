@@ -1,5 +1,7 @@
 # Replace the dog, then release
 
+> **Correction, 28 December 2026:** do not rely on the verdict below for the houses and the shop. Search extracts show their maker saying, about another house, that the wall photos come from Google Street View, so the maker may not have been able to license them. Hold commercial posting until this is settled or the buildings are replaced. See `reports/Mystery Scrape remaining licence doubts.md`.
+
 **No, not every asset in version 12 is safe to use commercially yet. One must go: the Shiba Inu dog uploaded by quander.** Its Sketchfab page says commercial use is allowed, but there are strong signs that it was copied from Microsoft's 3D library. If quander had no rights to it, that permission is worth nothing. Everything else passes: the other 15 Sketchfab models are free for commercial use with credit, and the man, surfaces, sounds, music, voice and font need no credit in the film. Two small points are still unconfirmed: four Kenney sound effects and the grass. **Versions 6 to 11 contain the same dog, so don't post those commercially either.** The best replacement is a dog from Microsoft's own Rocketbox library, where the man comes from.
 
 *Checked 27 December 2026. General information, not legal advice.*

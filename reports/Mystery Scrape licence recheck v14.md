@@ -1,5 +1,7 @@
 # Version 14 clears for commercial posting
 
+> **Correction, 28 December 2026:** do not rely on the verdict below for the houses and the shop. Search extracts show their maker saying, about another house, that the wall photos come from Google Street View, so the maker may not have been able to license them. Hold commercial posting until this is settled or the buildings are replaced. See `reports/Mystery Scrape remaining licence doubts.md`.
+
 **No licence problem was found that stops you posting version 14 as an ordinary commercial Instagram reel.** Every outside item allows commercial use. Only the 15 Sketchfab models need a credit. The new metal star is the project's own drawing, and the beige repaint is allowed. The suspect Shiba dog from version 12 is gone, replaced by Microsoft's Beagle. The main task left is Instagram's AI label, which is a platform rule, not a licence. Paid adverts need a second look, covered below.
 
 *Checked 28 December 2026. General information, not legal advice.*
