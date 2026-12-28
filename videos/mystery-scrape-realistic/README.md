@@ -1,6 +1,6 @@
 # The Mystery Scrape: realistic version
 
-> **Post only version 15 or 16 commercially.** The houses and the shop in versions 6 to 14 are models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Version 15 has new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
+> **Versions 6 to 14 were removed on 28 December 2026.** Their houses and shop were models by Lost Gecko, whose wall photos may come from Google Street View (the maker said so about another house). See `reports/Mystery Scrape remaining licence doubts.md`. Don't post copies of them commercially. Versions 15 and 16 have new houses built in this project; see `reports/Mystery Scrape licence check v15.md`.
 
 The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v16.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. It is version 15 with a more realistic crash sound. Both have new red brick houses and a new bakery, and every story frame was redrawn. Version 14 has the same story with the old houses. In both, the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In versions 13 to 15 the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
@@ -23,7 +23,7 @@ For versions 15 and 16. The pinned comment holds the four titles, links and chan
 
 ## Models
 
-Versions 15 and 16 use only the two cars, the pillar and the street lamp. The Lost Gecko files were used in versions 6 to 14.
+Versions 15 and 16 use only the two cars, the pillar and the street lamp. The labels such as `592cc589` in `scene.js` and `houses/hset.js` are only names for the new houses; no old house file is loaded.
 
 Files come from the [Objaverse collection](https://huggingface.co/datasets/allenai/objaverse), which records these licences. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial use if the makers are credited.
 
@@ -31,19 +31,8 @@ Files come from the [Objaverse collection](https://huggingface.co/datasets/allen
 |---|---|---|---|---|
 | `a/4a53d586.glb` | Victorian street lamp | pgonarg | CC BY 4.0 | https://sketchfab.com/3d-models/victorian-street-lamp-4a53d586dadb499bb785daf868566667 |
 | `a/4db0bcbc.glb` | SAAB 9-5 blue sedan of 1997-2001 | blendffnike | CC BY 4.0 | https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f |
-| `a/592cc589.glb` | Nivelles House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/592cc5891ef34ab98abdeaa8b9b1fba8 |
-| `a/65523e6f.glb` | Nivelles House 2 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/65523e6f1e3c46d9930aa727a457cf0f |
-| `a/6b4c99fc.glb` | Nivelles House 4 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/6b4c99fce4c94fc99ba6cfb3b4502e1b |
 | `a/78f76d38.glb` | Oldsmobile Cutlass Supreme Sedan '71 | Barbo | CC BY 4.0 | https://sketchfab.com/3d-models/78f76d386a4341b0b71745bdc50fd5ab |
-| `a/813d5deb.glb` | Cork Shop 1 [Ireland] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/813d5debc1fd4e37a0fb77b1bfe81cf8 |
-| `a/8d8c5341.glb` | Nivelles House 5 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/8d8c5341da4f4487a71897a3762c0aa8 |
-| `a/9304c869.glb` | Feluy Village House 1 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9304c869ff07425399a054d548bdf4fb |
-| `a/9a6bbcb6.glb` | Nivelles House 9 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/9a6bbcb6da704592b368e29b87cac11d |
-| `a/b75d4fbb.glb` | Fumay House 1 [France] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/b75d4fbbee614c4898ee5214b9fd04aa |
-| `a/bfc66126.glb` | Nivelles House 10 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/bfc66126b51a448faa3db605d9b6b4a9 |
-| `a/c833292d.glb` | Nivelles House 8 [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/c833292dba6e4d41a750d03471ac52c3 |
 | `a/d82c30f8.glb` | Stone Pillar | jayanam | CC BY 4.0 | https://sketchfab.com/3d-models/d82c30f897914892a645c8bdd6e68b8e |
-| `a/e837c48d.glb` | Nivelles House 10b [Belgium] | Lost Gecko | CC BY 4.0 | https://sketchfab.com/3d-models/e837c48da1a24890a2b43123857e1fe6 |
 
 Changes made: car badges, number plates and tyre lettering removed; some cars repainted and scraped; sizes, colours and poses adjusted.
 
