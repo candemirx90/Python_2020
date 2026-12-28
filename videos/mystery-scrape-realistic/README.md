@@ -1,6 +1,6 @@
 # The Mystery Scrape: realistic version
 
-The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v12.mp4` is the latest finished film, with a new street lamp and a beagle, and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v13.mp4` (90 seconds) is the latest finished film. In it the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without these two changes, and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
@@ -8,9 +8,12 @@ The same 82-second film as `../mystery-scrape-sedan`, redrawn with realistic mod
 
 - `full.sh` renders the whole film in eight parts and adds the sound. The sound comes from `../mystery-scrape-sedan` (see its `SOUND.md`); the paths at the top of the script are from the original work folder.
 
+- `outro` holds the closing scene: `outro3.html` draws it, `r3.py` renders it, `voice.py` makes its voice line and `sound-v13.flac` is the sound of the whole film. `join13.py` puts the parts together. The scripts use paths from the original work folder.
+- The closing-scene icons are from [Phosphor Icons](https://github.com/phosphor-icons/core), MIT licence. Keep `outro/LICENSE-Phosphor.txt` with them. See `reports/Closing scene icon licence check.md`.
+
 ## Caption credit
 
-For version 12. Put the full list from the Models table on a page you control and link to it.
+For versions 12 and 13. Put the full list from the Models table on a page you control and link to it.
 
 > 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0

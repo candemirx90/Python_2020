@@ -163,8 +163,8 @@ const aB=arrow(BLU),aR=arrow(REDc),aS=arrow(REDc);
 // ---------- "you": a realistic man with a face that moves (see man.js). faces +x; stays on the pavement
 const MAN=await loadMan('m/01',mat,['m_walk_neutral_01','m_idle_neutral_01','m_idle_breathe_01','m_gestic_talk_neutral_01','m_idle_nervous_01']);S.add(MAN.g);for(const x of mats)if(x.userData.flat)x.userData.u.uFlat.value=1;
 // a dog that refuses to walk: flat on its belly, pulled along by the lead. local +x = nose
-// the dog that refuses to walk: sits down and braces its front legs (Microsoft Rocketbox, MIT). local +x = nose
-const DOGK='Beagle';
+// the dog that refuses to walk: dragged along on its belly, and sitting at the end (Microsoft Rocketbox, MIT). local +x = nose
+const DOGK='Beagle',LIE=Object.assign({gap:.3,sink:.6,th:[.62,-.05,-.55],ca:[.30,-.05,-.95],fo:[.10,-.05,-1],toe:2.5,ua:[.75,-.12,.45],fa:[.12,-.10,1],ha:[.05,-.06,1],fin:-1.0,n:[[0,.62,.78],[0,.8,.6],[0,.75,.66]],hd:.05,t:[[.1,-.25,-.97],[.2,-.2,-.96],[.35,.0,-.94]]},window.LIE_||{});
 const DOG=await(async()=>{const BG=DOGK=='Beagle',P=BG?'beagle_':'dog_',SC=BG?.0128:.0094,r=await new FBXLoader().loadAsync('d/'+DOGK+'.fbx'),g=new T.Group(),inner=new T.Group();inner.add(r);inner.rotation.y=Math.PI/2;g.add(inner);
  const tl=new T.TextureLoader(),map=await tl.loadAsync('d/'+DOGK+'.jpg'),bmp=await tl.loadAsync('d/'+DOGK+'_bump.jpg');map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;let sk;const b={};
  r.traverse(n=>{if(n.isBone)b[n.name.replace(P,'')]=n;if(n.isMesh){n.castShadow=n.receiveShadow=true;n.frustumCulled=false;n.material=new T.MeshStandardMaterial({map,bumpMap:bmp,bumpScale:1.2,roughness:.88});patch(n.material);sk=n}});
@@ -175,24 +175,41 @@ const DOG=await(async()=>{const BG=DOGK=='Beagle',P=BG?'beagle_':'dog_',SC=BG?.0
  const aim=(n,c,d)=>{const q=new T.Quaternion().setFromUnitVectors(wp(b[c]).sub(wp(b[n])).normalize(),V(...d).normalize());setW(b[n],q.multiply(wq(b[n])))};
  const headQ=wq(b.Head),X=V(1,0,0);
  const Q0={},P0={};for(const k in b){Q0[k]=b[k].quaternion.clone()}const toe0=wq(b.L_Toe0),toeR=wq(b.R_Toe0),fi0=wq(b.L_Finger0),fiR=wq(b.R_Finger0),dy0=wp(b.L_Toe0).y-wp(b.L_Finger0).y,bip=b.Bip01.quaternion.clone();
- const pose=pit=>{for(const k in b)b[k].quaternion.copy(Q0[k]);r.updateMatrixWorld(true);
- setW(b.Bip01,new T.Quaternion().setFromAxisAngle(X,-pit).multiply(wq(b.Bip01)));
+ const reset=()=>{for(const k in b)b[k].quaternion.copy(Q0[k]);r.updateMatrixWorld(true)},snap=()=>Object.fromEntries(Object.entries(b).map(([k,n])=>[k,n.quaternion.clone()])),paws=()=>{for(const[s,t,f]of[['L',toe0,fi0],['R',toeR,fiR]]){setW(b[s+'_Toe0'],t);setW(b[s+'_Finger0'],f)}},turn=(ax,a)=>new T.Quaternion().setFromAxisAngle(V(...ax),a);
+ // sitting: braced front legs; the body leans back until all four paws are level
+ const sit=pit=>{reset();setW(b.Bip01,turn([1,0,0],-pit).multiply(wq(b.Bip01)));
  for(const[s,x]of[['L',1],['R',-1]]){aim(s+'_Thigh',s+'_Calf',[.34*x,-.10,.94]);aim(s+'_Calf',s+'_Foot',[.05*x,-.66,-.74]);aim(s+'_Foot',s+'_Toe0',[.12*x,-.12,.98]);
-  aim(s+'_UpperArm',s+'_Forearm',[.10*x,-.96,.10]);aim(s+'_Forearm',s+'_Hand',[.06*x,-.92,.40]);aim(s+'_Hand',s+'_Finger0',[.04*x,-.80,.60]);setW(b[s+'_Toe0'],s=='L'?toe0:toeR);setW(b[s+'_Finger0'],s=='L'?fi0:fiR)}
- return wp(b.L_Toe0).y-wp(b.L_Finger0).y-dy0};
- let lo=0,hi=1.2;for(let i=0;i<18;i++){const m=(lo+hi)/2;pose(m)>0?lo=m:hi=m}window.dogPose=[lo,pose(lo)];
- aim('Neck','Neck1',[0,.86,.5]);aim('Neck1','Neck2',[0,.9,.42]);aim('Neck2','Head',[0,.86,.5]);
- setW(b.Head,new T.Quaternion().setFromAxisAngle(X,.10).premultiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-.32)).multiply(headQ));
- aim('Tail','Tail1',[.1,-.30,-.95]);aim('Tail1','Tail2',[.25,-.12,-.96]);aim('Tail2','Tail3',[.4,.02,-.9]);
- r.scale.setScalar(SC);inner.add(r);g.add(inner);g.updateMatrixWorld(true);
- const bx=new T.Box3().setFromObject(sk,true),c=bx.getCenter(V());inner.position.set(-c.x,-bx.min.y-.004,-c.z);S.add(g);g.updateMatrixWorld(true);
- // collar and the ring where the lead is tied
- const n1=wp(b.Neck1),n2=wp(b.Neck2),d=n2.clone().sub(n1).normalize(),R0=BG?.088:.105,col_=new T.Mesh(new T.TorusGeometry(R0,.011,10,40),mat({}));col_.material.vertexColors=false;col_.material.color.set('#b3201b');col_.material.roughness=.5;col_.castShadow=true;col_.position.copy(n1).lerp(n2,.55);col_.quaternion.setFromUnitVectors(V(0,0,1),d);g.add(col_);
- const tie=new T.Object3D();tie.position.copy(col_.position).add(V(R0*.9,-.02,0));g.add(tie);blob((bx.max.x-bx.min.x)*1.25,.55,0,.006,g,.7);
+  aim(s+'_UpperArm',s+'_Forearm',[.10*x,-.96,.10]);aim(s+'_Forearm',s+'_Hand',[.06*x,-.92,.40]);aim(s+'_Hand',s+'_Finger0',[.04*x,-.80,.60])}
+ paws();return wp(b.L_Toe0).y-wp(b.L_Finger0).y-dy0};
+ let lo=0,hi=1.2;for(let i=0;i<18;i++){const m=(lo+hi)/2;sit(m)>0?lo=m:hi=m}sit(lo);
+ aim('Neck','Neck1',[0,.86,.5]);aim('Neck1','Neck2',[0,.9,.42]);aim('Neck2','Head',[0,.86,.5]);setW(b.Head,turn([0,1,0],-.32).multiply(turn([1,0,0],.10)).multiply(headQ));
+ aim('Tail','Tail1',[.1,-.30,-.95]);aim('Tail1','Tail2',[.25,-.12,-.96]);aim('Tail2','Tail3',[.4,.02,-.9]);const Q={sit:snap()};
+ // lying: flat on its belly, back legs trailing, front legs stretched towards the man who pulls
+ // each part's lowest skin point decides the angles, so chest, belly, knees, elbows, paws, chin and ears all rest on the ground
+ const SI=sk.geometry.attributes.skinIndex,SW=sk.geometry.attributes.skinWeight,part={};
+ for(let i=0;i<SI.count;i++){let m=0;for(let k=1;k<4;k++)if(SW.getComponent(i,k)>SW.getComponent(i,m))m=k;const n=sk.skeleton.bones[SI.getComponent(i,m)].name.replace(P,''),q=/Forearm/.test(n)?'elbow':/(Hand|Finger)/.test(n)?'paw':/Calf/.test(n)?'knee':/(Foot|Toe)/.test(n)?'foot':/Ear_?[LR]/.test(n)?'ear':/(Head|Xtra)/.test(n)?'chin':/^(Spine1|Spine2|Neck|._Clavicle)$/.test(n)?'chest':/^(Spine|Pelvis|Bip01)$/.test(n)?'rear':'';if(q)(part[q]??=[]).push(i)}
+ const low=q=>{r.updateMatrixWorld(true);sk.skeleton.update();const v=V();let m=1e9;for(const i of part[q]){sk.getVertexPosition(i,v).applyMatrix4(sk.matrixWorld);if(v.y<m)m=v.y}return m};
+ const solve=(f,lo,hi)=>{for(let i=0;i<14;i++){const m=(lo+hi)/2;f(m)>0?lo=m:hi=m}f((lo+hi)/2);return(lo+hi)/2},rep_={},both=f=>{f('L',1);f('R',-1)};
+ const seg=(n,c,d,y)=>both((s,x)=>aim(s+'_'+n,s+'_'+c,[d[0]*x,-y,d[2]])),flat=(n,a,l,q)=>both(s=>setW(b[s+n],turn([1,0,0],a).multiply(s=='L'?l:q)));
+ rep_.pit=solve(p=>{reset();setW(b.Bip01,turn([1,0,0],-p).multiply(wq(b.Bip01)));return low('rear')-low('chest')-LIE.gap},0,.5);
+ const gnd=Math.max(low('chest'),low('rear'))+LIE.sink,to=q=>low(q)-gnd;
+ solve(y=>{seg('Thigh','Calf',LIE.th,y);seg('Calf','Foot',LIE.ca,0);return to('knee')},-.5,2);
+ solve(y=>{seg('Calf','Foot',LIE.ca,y);seg('Foot','Toe0',LIE.fo,.05);flat('_Toe0',LIE.toe,toe0,toeR);return to('foot')},-1,2);
+ solve(y=>{seg('UpperArm','Forearm',LIE.ua,y);seg('Forearm','Hand',LIE.fa,0);return to('elbow')},-2,2);
+ solve(y=>{seg('Forearm','Hand',LIE.fa,y);seg('Hand','Finger0',LIE.ha,.05);flat('_Finger0',LIE.fin,fi0,fiR);return to('paw')},-1.5,2);
+ rep_.neck=solve(y=>{aim('Neck1','Neck2',[-.05,-y,1]);aim('Neck2','Head',[-.10,-y,1]);setW(b.Head,turn([0,1,0],-.22).multiply(turn([1,0,0],LIE.hd)).multiply(headQ));return to('chin')},-1.5,2.5);
+ const eL=wq(b.Ear_L),eR=wq(b.EarR);rep_.ear=solve(a=>{setW(b.Ear_L,turn([0,0,1],1.5-a).multiply(eL));setW(b.EarR,turn([0,0,1],a-1.5).multiply(eR));return to('ear')},0,1.5);
+ for(const q in part)rep_[q]=+to(q).toFixed(2);window.LIEr=rep_;
+ aim('Tail','Tail1',LIE.t[0]);aim('Tail1','Tail2',LIE.t[1]);aim('Tail2','Tail3',LIE.t[2]);Q.lie=snap();
+ r.scale.setScalar(SC);inner.add(r);g.add(inner);S.add(g);
+ const R0=.088,col_=new T.Mesh(new T.TorusGeometry(R0,.011,10,40),mat({}));col_.material.vertexColors=false;col_.material.color.set('#b3201b');col_.material.roughness=.5;col_.castShadow=true;g.add(col_);
+ const tie=new T.Object3D();g.add(tie);const axis=V(),PO={};
+ for(const k in Q){for(const n in b)b[n].quaternion.copy(Q[k][n]);inner.position.set(0,0,0);g.updateMatrixWorld(true);const bx=new T.Box3().setFromObject(sk,true),c=bx.getCenter(V());inner.position.set(-c.x,k=='lie'?-gnd*SC-.002:-bx.min.y-.004,-c.z);g.updateMatrixWorld(true);const n1=wp(b.Neck1),n2=wp(b.Neck2),d=n2.clone().sub(n1).normalize(),sh=new T.Group();g.add(sh);blob((bx.max.x-bx.min.x)*1.25,k=='lie'?.62:.55,0,.006,sh,k=='lie'?.85:.7);window['BB_'+k]=[bx.min.y+inner.position.y,bx.max.x-bx.min.x];PO[k]={q:Q[k],p:inner.position.clone(),c:n1.lerp(n2,.55),d,sh}}
+ let now='';const pose=k=>{if(now==k)return;now=k;for(const n in b)b[n].quaternion.copy(PO[k].q[n]);inner.position.copy(PO[k].p);col_.position.copy(PO[k].c);axis.copy(PO[k].d);col_.quaternion.setFromUnitVectors(V(0,0,1),axis);for(const j in PO)PO[j].sh.visible=j==k;g.updateMatrixWorld(true)};pose('sit');
  const lead=new B().cyl(.5,0,0,.0085,.0085,1,'#b3201b','x',0,8).mesh();S.add(lead);
  // the lead is tied where the collar faces the hand; when he pulls from the front it runs past the side of the head
- const axis=d.clone(),aimTie=h=>{const v=g.worldToLocal(h.clone()).sub(col_.position),f=v.x>0;v.addScaledVector(axis,-v.dot(axis)).normalize();if(f)v.set(.25,0,-1).addScaledVector(axis,-V(.25,0,-1).dot(axis)).normalize();tie.position.copy(col_.position).addScaledVector(v,R0+.008);tie.updateMatrixWorld(true)};
- return{g,lead,tie,aimTie,bones:b,col:col_}})();
+ const aimTie=h=>{window.LZ=g.worldToLocal(h.clone()).toArray().map(x=>+x.toFixed(2));const k_=now;const v=g.worldToLocal(h.clone()).sub(col_.position),f=v.x>0;v.addScaledVector(axis,-v.dot(axis)).normalize();if(f){const u=k_=='lie'?V(0,1,0):V(.1,0,-1);v.copy(u).addScaledVector(axis,-u.dot(axis)).normalize()}tie.position.copy(col_.position).addScaledVector(v,R0+.008);tie.updateMatrixWorld(true)};
+ return{g,pose,lead,tie,aimTie,bones:b,col:col_}})();
 // the corner on the pavement: he walks round it, the dog slides after him and cuts it
 const PY=.127,CORN=(()=>{ // he walks up the right-hand pavement and steers round; the dog slides after him and cuts the bend
  const o=[],st=.01;let x=3.55,z=12.4,dg=[3.55,14.05];for(let s=0;s<9;s+=st){const u=Math.min(1,Math.max(0,(s-3.6)/2.2)),h=Math.PI/2+.95*Math.sin(Math.PI*u)*Math.sin(Math.PI*u)*(.55);x+=Math.cos(h)*st;z-=Math.sin(h)*st;
@@ -279,7 +296,7 @@ function actor(t,opening){
    feel(t,[[0,'curious'],[e.clue+.05,'surprised',.18],[e.front,'curious'],[e.HIT-.02,'scared',.1],[31.95,'surprised',.1],[32.42,'curious',.3],[e.lift,'surprised'],[e.steer,'curious']])}}
  else if(t<e.line-.05){ // the dog that won't walk, dragged round the corner
   const s=lerp(2.75,6.9,(t-e.dog+.05)/(e.line-e.dog)),p=CORN[Math.floor(s*100)];put(p[0],p[1],p[2]);MAN.play([[WK,s/ST*CY(),1]]);MAN.turn('Bip01_Spine',[0,0,1],-.16);arm('R',1,[-.55,-.75,.3],[-.75,-.5,.1]);look(p[3],.2,p[4],.75);feel(t,[[0,'uneasy']]);
-  V.visible=aR.visible=aB.visible=false;DOG.g.visible=true;DOG.g.position.set(p[3],PY,p[4]);DOG.g.rotation.set(0,p[5]+.05*Math.sin(t*11),0);lead()}
+  V.visible=aR.visible=aB.visible=false;DOG.g.visible=true;DOG.pose('lie');DOG.g.position.set(p[3],PY,p[4]);DOG.g.rotation.set(0,p[5]+.05*Math.sin(t*11),0);lead()}
  else if(t<e.fast-.08){put(...SPOT,SH);MAN.play([[IDL,t+3,1]]);const p=V.position;look(p.x,.9,p.z,.9);feel(t,[[0,'surprised'],[e.fix,'curious'],[e.miss,'happy']])}
  else if(t<e.take-.05){ // the bad idea, the fast car, the plea
   put(...HOME,-1.79);MAN.play([[NV,t+2,.25],[IDL,t,.75]]);const Zc=22-(t-e.ZOOM+.05)*46-1.5,z=t-e.ZOOM;
@@ -288,7 +305,7 @@ function actor(t,opening){
   feel(t,[[0,'curious'],[67.15,'cheeky',.3],[e.ZOOM-.45,'surprised',.12],[e.ZOOM-.18,'scared',.12]])}
  else{ // calm again, the dog beside him
   put(...HOME,-2.01);MAN.play([[IDL,t,.55],[TK,t-e.take+4,.45]]);arm('R',1,[.25,-1,.2],[.55,-.55,.15]);if(t>e.take3)arm('L',step(t,e.take3,.25),[.5,-.45,.35],[.25,1,.05]);look(2.29,1.7,HOME[1]+4.05,.9);
-  feel(t,[[0,'worried'],[e.take+.35,'happy',.5]]);DOG.g.visible=true;DOG.g.position.set(2.92,PY,HOME[1]+.75);DOG.g.rotation.set(0,-1.99,0);lead()}
+  feel(t,[[0,'worried'],[e.take+.35,'happy',.5]]);DOG.g.visible=true;DOG.pose('sit');DOG.g.position.set(2.92,PY,HOME[1]+.75);DOG.g.rotation.set(0,-1.99,0);lead()}
 }
 // cameras that belong to him
 const V_3=(a,b,u)=>a.map((q,i)=>lerp(q,b[i],u));
