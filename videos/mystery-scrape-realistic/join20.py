@@ -1,6 +1,6 @@
 # version 17: every story frame newly drawn (b_*.mp4), then the closing scene and the sound
 import subprocess,glob,re
-SZ=1080*1920*3//2;O='final/mystery-scrape-realistic-v19.mp4'
+SZ=1080*1920*3//2;O='final/mystery-scrape-realistic-v20.mp4'
 def rd(f):
     p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-map','0:v','-fps_mode','passthrough','-f','rawvideo','-pix_fmt','yuv420p','-'],stdout=subprocess.PIPE,bufsize=SZ)
     while len(x:=p.stdout.read(SZ))==SZ:yield x
@@ -12,5 +12,5 @@ for a,f in sorted((int(re.findall(r'b_(\d+)',f)[0]),f) for f in glob.glob('b_*.m
     for d in rd(f):w.stdin.write(d);n+=1
 assert n==2457,n
 for i in 0,1,2:
-    for d in rd(f'../outro/o3_{i}.mp4'):w.stdin.write(d);n+=1
+    for d in rd(f'../stem/o4_{i}.mp4'):w.stdin.write(d);n+=1
 w.stdin.close();print('frames',n,'exit',w.wait())
