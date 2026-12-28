@@ -1,9 +1,9 @@
 import sys,json,base64,subprocess,os,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from playwright.sync_api import sync_playwright
-import shoot
+import shoot,impact
 D=json.load(open('ev.json'));e=D['ev'];caps=D['caps'];W,H=1080,1920
-F=os.environ.get('POPPINS','Poppins-Bold.ttf')
+F='/tmp/claude-0/s/334097276221/scratchpad/tts/Poppins-Bold.ttf'
 def lab(txt,sz,fill,st,out=(18,16,22),w=1080,h=None,sh=8):
     f=ImageFont.truetype(F,sz);h=h or int(sz*1.7);im=Image.new('RGBA',(w,h),(0,0,0,0));d=ImageDraw.Draw(im)
     while d.textlength(txt,font=f)>w-150:sz-=3;f=ImageFont.truetype(F,sz)
@@ -31,7 +31,11 @@ def burst():
         d.polygon(p,fill=o)
     star(1.05,(18,16,22));star(1.0,(255,211,74));star(.86,(255,240,190))
     b=np.array(im);tx=Image.fromarray(lab('CRUNCH!',168,(240,72,48),15,w=1000,h=620));im.alpha_composite(tx);return np.array(im)
-BU=burst();pop=lambda u:min(1.12,.55+u*6.5) if u<.09 else 1+.12*max(0,1-(u-.09)/.08)
+def burst3d(): # the solid metal star (fx/star2x.png, drawn by crunch/build/fx.html) with the same word in front
+    a=Image.open('fx/star2x.png').convert('RGBA');a=a.crop(a.getbbox());a=a.resize((900,int(a.height*900/a.width)),Image.LANCZOS);c=np.zeros((620,1000,4),np.uint8);im=np.array(a);y=(620-im.shape[0])//2-4;c[y:y+im.shape[0],50:950]=im
+    m=np.zeros_like(c);m[...,3]=(cv2.GaussianBlur(np.roll(c[...,3],(14,8),(0,1)),(0,0),11)*.6).astype(np.uint8)
+    o=Image.alpha_composite(Image.fromarray(m),Image.fromarray(c));w=Image.fromarray(lab('CRUNCH!',168,(240,72,48),15,w=1000,h=620)).rotate(-4,Image.BICUBIC).resize((955,592),Image.LANCZOS);o.alpha_composite(w,(16,14));return np.array(o)
+BU=burst3d();pop=lambda u:min(1.12,.55+u*6.5) if u<.09 else 1+.12*max(0,1-(u-.09)/.08)
 PH=[]
 def polaroid(img,w):
     h=int(w*1.12);b=int(w*.055);im=Image.new('RGBA',(w+2*b+80,h+b+int(w*.2)+80),(0,0,0,0));d=ImageDraw.Draw(im)
@@ -82,7 +86,6 @@ def deco(fr,t):
         k=t-e['ZOOM']-1.05;paste(fr,SK,540,300,pop(k) if k<.4 else 1,4+1.5*np.sin(k*40)*max(0,1-k))
     if t<e['walk']-.05:
         paste(fr,OB,540,335,1,3)
-        if t<.02:paste(fr,O1,540,1470,1,3);paste(fr,O2,540,1592,1,3) # on the cover picture only
     if t>=e['take']+.9:
         for im,k,y in((E1,e['take']+.9,190),(E2,e['take2'],330),(E3,e['take3'],470)):
             if t>k+.02:paste(fr,im,540,y,pop(t-k) if t-k<.4 else 1,2)
@@ -94,6 +97,14 @@ def deco(fr,t):
     for a,b,w in caps:
         if a<=t<b:paste(fr,cap(w),540,1290 if t>=e['take']-.05 else 1470,.86+.14*min(1,(t-a)/.07));break
     return fr
+SPT=[]
+def crash(fr,g,t): # the crash effect of the opening shot; it follows the point where the car meets the post
+    if t>=e['open2']-.08:return
+    if not SPT:g.evaluate('frame(0)');SPT.append(g.evaluate('pick(486,1168)'));print('contact',SPT);g.evaluate(f'frame({t})')
+    x,y=g.evaluate('where()');k=1 if t<1.75 else max(0,1-(t-1.75)/.5);a=fr.copy();impact.impact(a,t,(x+14,y))
+    fr[:]=(fr*(1-k)+a*k).astype(np.uint8)
+    if t<1.45:
+        u=max(0,(t-1.3)/.15);paste(fr,BU,824,1198,.53*(1+.05*np.exp(-t*5)*np.sin(t*38))*(1-.98*u),-3+1.5*np.exp(-t*4)*np.sin(t*30))
 if __name__=='__main__':
     f0,f1,name,ss,port=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],float(sys.argv[4]),8123
     p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 18 -preset veryfast -threads 1 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 tmp_{name}.mp4'.split(),stdin=subprocess.PIPE)
@@ -102,7 +113,7 @@ if __name__=='__main__':
         for i in range(f0,f1):
             t=i/30;j=base64.b64decode(g.evaluate(f'frame({t})').split(',')[1]);fr=cv2.imdecode(np.frombuffer(j,np.uint8),1)
             if fr.shape[0]!=H:fr=cv2.resize(fr,(W,H),interpolation=cv2.INTER_AREA)
-            fr=deco(fr[:,:,::-1].copy(),t);p.stdin.write(fr.tobytes())
+            fr=fr[:,:,::-1].copy();crash(fr,g,t);fr=deco(fr,t);p.stdin.write(fr.tobytes())
             if name=='test':cv2.imwrite(f'q{i}.jpg',fr[:,:,::-1])
         b.close()
     p.stdin.close()

@@ -138,7 +138,7 @@ function car(kind,paint,scar,seed_=7){const c=CARS[kind],G=new T.Group(),body=ne
  const frame=f.mesh({rough:.42,metal:.35});frame.visible=false;ch.add(frame);
  const fresh=decal(panels,[.62,.68,.9],[0,0,0],[1.75,.56,.7],scratch(seed_*7919,scar),body);
  blob(5.6,2.5,1.4,.02,ch,.75);G.userData={body,ch,W4,fresh,frame};S.add(G);return G}
-const V1=car('cut',null,true,3),V2=car('saab','#8f1d18',true,5),V3=car('cut','#cfc6ae',true,11),V=car('saab','#0c2450',false,2);
+const V1=car('cut',null,true,3),V2=car('saab','#8f1d18',true,5),V3=car('cut','#cfc6ae',true,11),V=car('saab','#a89d84',false,2);
 function pose(v,x,n,h,d,roll){v.position.set(x,0,-n);v.rotation.y=Math.PI/2-h;for(const k of v.userData.W4){k.w.rotation.z=-roll/.33;if(k.x)k.p.rotation.y=d?-Math.atan(L/(L/Math.tan(d)-k.z*TR/2)):0}}
 const lerp=(a,b,u)=>a+(b-a)*u,cl=u=>Math.min(1,Math.max(0,u)),ez=u=>{u=cl(u);return u*u*(3-2*u)};
 const onPath=(v,P,i,dOver)=>{i=Math.max(0,Math.min(P.length-1.001,i));const a=Math.floor(i),u=i-a,p=P[a].map((q,k)=>lerp(q,P[a+1][k],u));pose(v,p[0],p[1],p[2],dOver??p[3],i*.02);return p};
@@ -422,3 +422,7 @@ const NX=new T.Group(),NR=new T.Group();NX.visible=false;S.add(NX);NX.add(NR);
  for(const t of[rd,pv,kb,gr])t.mesh(NX);NX.add(L.mesh({rough:.8}));
  for(let zz=14.9;zz>ZH;zz-=11.5){let y=zz;for(const[p,q]of gl)if(y<p+.6&&y>q-.6)y=q-.9;for(const[a,m]of LAMP){const q=new T.Mesh(a,m);q.position.set(LX-.36,.1,y);q.rotation.y=Math.PI/2;q.receiveShadow=true;q.castShadow=!m.userData.glass;NX.add(q)}}
  window.GAPS=[gl,gr_]}
+window.carPaint=h=>{const c=new T.Color(h);V.traverse(o=>{const u=o.isMesh&&o.material.userData.u;if(u&&u.uPaint&&u.uPaint.value.w>0){u.uPaint.value.set(c.r,c.g,c.b,1);if(window.carMetal!=null)o.material.metalness=window.carMetal}})};
+window.seen=t=>{const r=R.render,d=R.domElement.toDataURL;let v=0;R.domElement.toDataURL=()=>'';R.render=(s,c)=>{if(s!==S||v)return;const b=V.userData.body;let q=b,ok=true;for(;q;q=q.parent)if(!q.visible)ok=false;if(!ok)return;S.updateMatrixWorld();c.updateMatrixWorld();const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));if(f.intersectsBox(new T.Box3().setFromObject(b)))v=1};try{frame(t)}finally{R.render=r;R.domElement.toDataURL=d}return v};
+window.pick=(x,y)=>{const r=new T.Raycaster();r.setFromCamera(new T.Vector2(x/540-1,1-y/960),cam);const h=r.intersectObject(V.userData.body,true)[0];window.HITP=h&&h.point.clone();return h?h.point.toArray():null};
+window.where=()=>{const q=HITP.clone().project(cam);return[(q.x+1)*540,(1-q.y)*960]};

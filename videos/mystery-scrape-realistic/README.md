@@ -1,6 +1,6 @@
 # The Mystery Scrape: realistic version
 
-The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v13.mp4` (90 seconds) is the latest finished film. In it the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without these two changes, and `cover.png` is its first picture. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
+The same story as `../mystery-scrape-sedan`, redrawn with realistic models. `mystery-scrape-realistic-v14.mp4` (90 seconds) is the latest finished film, and `cover.png` is its first picture. In it the first car is beige, the cover shows sparks at the clash, a solid metal star stands behind "CRUNCH!", and the cover no longer says "Back wheels can't steer". Version 13 has the earlier dark blue car and flat star. In both, the dog lies on the floor while it is dragged, and a closing scene asks viewers to follow, save and share. Version 12 (82 seconds) has the same story without the lying dog and the closing scene. The man now sees the scraped cars on a second street, the one they reach after the corner, before he walks to the gatepost. Earlier versions: v11 still shows the earlier dog and street lantern, which its maker (Shaddy) now sells; v10 shows that part on the street before the corner, v9 has the opening captions under the title, v8 keeps "Back wheels can't steer" on screen for the whole opening, v7 has a closer cover and lower last captions, and in v6 the camera flash covers the whole screen. `patchblink.py` and `redo.py` redraw chosen moments and `join.py` puts them into the film. The `preview-*.jpg` files show stills made before the final render. **Do not post any version from 6 to 11 commercially:** the Shiba Inu dog in them shows strong signs of having been copied from Microsoft's 3D library. Version 12 has a different dog. See `reports/Mystery Scrape licence recheck v12.md`.
 
 - `scene.js`, `man.js`, `shoot.py` and `render.py` draw the film. `feet.py` checks that the man stays on the pavement.
 - Run `npm install` first and set `POPPINS` to the Poppins Bold font file. `m` and `anim` link to the man in `../mystery-scrape-sedan` (Microsoft Rocketbox, MIT licence). `d` holds the beagle, `Dog_Beagle_01` from the same library; its licence is `d/LICENSE-Rocketbox.md`. No credit is needed in the film, but keep that file with the models.
@@ -17,7 +17,7 @@ For versions 12 and 13. Put the full list from the Models table on a page you co
 
 > 3D models (modified), from Sketchfab, CC BY 4.0: houses and shop by Lost Gecko, cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
 > Licence: creativecommons.org/licenses/by/4.0
-> Full titles, links and changes: [your credits page address]
+> Full titles, links and changes: see the pinned comment
 
 Versions 6 to 11 show the earlier lantern, so credit "street lantern by Shaddy" with those.
 
@@ -56,3 +56,5 @@ From the [MatSynth collection](https://huggingface.co/datasets/gvecchio/MatSynth
 | `t/wall_*` | th_castle_wall_slates | CC0 | https://polyhaven.com/a/castle_wall_slates |
 | `t/kerb_*` | th_asphalt_004 | CC0 | https://polyhaven.com/a/asphalt_04 |
 | `t/grass_*` | ms_ground_022__grass_002 | CC0 | matsynth |
+
+- `fx/fx.html` draws the metal star (`star(5)`) with three.js and `fx/star2x.png` is the result; it uses no outside picture. `impact.py` draws the sparks, dust and stone chips. `join14.py` puts version 14 together. The `fx/choice-*.jpg` pictures show the effects that were offered. Licence check: `reports/Mystery Scrape licence recheck v14.md`.

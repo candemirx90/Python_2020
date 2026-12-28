@@ -24,7 +24,7 @@ def new(k): # the redrawn frame k, or None
 for d in rd(M):
     x=new(n);sw+=x is not None;w.stdin.write(x or D.get(n) or d);n+=1
 print('redrawn frames',sw)
-assert n==2457,n
+assert n==2457 and sw==894,(n,sw)
 for i in 0,1,2:
     for d in rd(f'../outro/o3_{i}.mp4'):w.stdin.write(d);n+=1
 w.stdin.close();print('frames',n,'exit',w.wait())
