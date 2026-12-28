@@ -1,5 +1,7 @@
 # Hold the reel: house photos unresolved
 
+> **Update, 28 December 2026:** the maker's comment is now confirmed. The project owner opened the Steam page and supplied a PDF of it. It reads: "I'm using Blender and the textures come from google street view ;)" (Lost Gecko, 10 July 2017). Where the text below calls the comment unopened or seen only in search extracts, this update replaces it. Replacing all 11 buildings is now the clear recommendation.
+
 **Do not post version 14 commercially yet.** The punch sound and the grass are cleared, and no copied house was found. But the search raised a more serious doubt: the wall photos on all 11 buildings by Lost Gecko (10 houses and the shop) may come from Google Street View. That isn't proven for the film's buildings. If it is true, the maker's licence may not cover those photos. I recommend replacing the buildings.
 
 This withdraws the earlier version 14 report's verdict on the buildings, and so its overall "clear to post". The rest of that report still stands.
