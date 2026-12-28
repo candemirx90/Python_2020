@@ -1,0 +1,554 @@
+[
+ {
+  "id": 346299,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/346299.wav",
+  "title": "Car Crash_EXT.wav",
+  "uploader": "PauliusI",
+  "upload_date": "May 24th, 2016",
+  "link": "https://freesound.org/s/346299/",
+  "tags": [
+   "car",
+   "accident",
+   "crash",
+   "collision"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Real car. 'Actual recording, of an actual Peugeot 406 hitting an actual Ford KA. Exterior, boom mic. Sehnheiser MKH416 > Sound Devices 788t'",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/346299.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 9.958,
+  "sample_rate": 44100,
+  "sha256": "5fa4e618eada577f10a51e6eec2e1f527391ad6ad05358868f743c1c3e3c31db",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": 0.0,
+   "peak_at_s": 3.657,
+   "loudest_5ms_at_s": 3.67,
+   "rise_from_minus20dB_ms": 20,
+   "fall_to_minus20dB_ms": 315,
+   "clipped_samples": 519,
+   "noise_floor_10pct_dbfs": -67.7,
+   "energy_pct_low_mid_high_main_hit": [
+    36,
+    58,
+    7
+   ],
+   "energy_pct_low_mid_high_whole": [
+    27,
+    62,
+    11
+   ],
+   "other_strong_hits_s": [
+    3.66
+   ]
+  }
+ },
+ {
+  "id": 346300,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/346300.wav",
+  "title": "Car Crash_INT.wav",
+  "uploader": "PauliusI",
+  "upload_date": "May 24th, 2016",
+  "link": "https://freesound.org/s/346300/",
+  "tags": [
+   "car",
+   "accident",
+   "crash",
+   "collision"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Real car. 'Actual interior recording, of an actual Peugeot 406 hitting an actual Ford KA. Interior, aggressors perspective. Sehnheiser MKH50 > Sound Devices 788t'",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/346300.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 9.958,
+  "sample_rate": 44100,
+  "sha256": "185da2f94c33ba2a4055f577eb6152a09d53bc45b5e61eb0fdc9018e7aa578a7",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -0.0,
+   "peak_at_s": 3.668,
+   "loudest_5ms_at_s": 3.675,
+   "rise_from_minus20dB_ms": 40,
+   "fall_to_minus20dB_ms": 125,
+   "clipped_samples": 20,
+   "noise_floor_10pct_dbfs": -74.9,
+   "energy_pct_low_mid_high_main_hit": [
+    93,
+    6,
+    0
+   ],
+   "energy_pct_low_mid_high_whole": [
+    86,
+    13,
+    1
+   ],
+   "other_strong_hits_s": [
+    3.65
+   ]
+  }
+ },
+ {
+  "id": 340495,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340495.wav",
+  "title": "Steel_Sheet_Banging.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340495/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340495.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 2.093,
+  "sample_rate": 44100,
+  "sha256": "e16c0974a1500da5205b51b0c490a7051741502803e93fbf52bffe7dceaf0760",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": 0.0,
+   "peak_at_s": 1.476,
+   "loudest_5ms_at_s": 0.8,
+   "rise_from_minus20dB_ms": 10,
+   "fall_to_minus20dB_ms": 185,
+   "clipped_samples": 2,
+   "noise_floor_10pct_dbfs": -61.5,
+   "energy_pct_low_mid_high_main_hit": [
+    29,
+    49,
+    22
+   ],
+   "energy_pct_low_mid_high_whole": [
+    47,
+    35,
+    18
+   ],
+   "other_strong_hits_s": [
+    0.17,
+    0.8,
+    1.46
+   ]
+  }
+ },
+ {
+  "id": 340494,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340494.wav",
+  "title": "Steel_Sheet_Hitting.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340494/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340494.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 1.758,
+  "sample_rate": 44100,
+  "sha256": "be613e169deb86bbd2b051ed7a235575491083258c0be89a6f4af43907354583",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -4.3,
+   "peak_at_s": 1.194,
+   "loudest_5ms_at_s": 1.205,
+   "rise_from_minus20dB_ms": 35,
+   "fall_to_minus20dB_ms": 150,
+   "clipped_samples": 0,
+   "noise_floor_10pct_dbfs": -54.4,
+   "energy_pct_low_mid_high_main_hit": [
+    20,
+    64,
+    16
+   ],
+   "energy_pct_low_mid_high_whole": [
+    44,
+    42,
+    14
+   ],
+   "other_strong_hits_s": [
+    0.12,
+    0.51,
+    0.83,
+    1.18
+   ]
+  }
+ },
+ {
+  "id": 340566,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340566.wav",
+  "title": "Metallic_Smash.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340566/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340566.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 1.622,
+  "sample_rate": 44100,
+  "sha256": "f728fe6c1adcc890e77cc0aedfebd07ac0316c4bcc80b37747adbde59b9ba7ca",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": 0.0,
+   "peak_at_s": 0.127,
+   "loudest_5ms_at_s": 0.145,
+   "rise_from_minus20dB_ms": 35,
+   "fall_to_minus20dB_ms": 805,
+   "clipped_samples": 2158,
+   "noise_floor_10pct_dbfs": -42.3,
+   "energy_pct_low_mid_high_main_hit": [
+    5,
+    31,
+    64
+   ],
+   "energy_pct_low_mid_high_whole": [
+    11,
+    41,
+    48
+   ],
+   "other_strong_hits_s": [
+    0.12
+   ]
+  }
+ },
+ {
+  "id": 340522,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340522.wav",
+  "title": "Metallic_Scraping_Broad_Strokes.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340522/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340522.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 4.224,
+  "sample_rate": 44100,
+  "sha256": "efe7768137c8c7655d363fa7878170531addcb9857e83313fb6fef98f2ad8348",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -3.1,
+   "peak_at_s": 1.355,
+   "loudest_5ms_at_s": 2.96,
+   "rise_from_minus20dB_ms": 195,
+   "fall_to_minus20dB_ms": 290,
+   "clipped_samples": 0,
+   "noise_floor_10pct_dbfs": -29.1,
+   "energy_pct_low_mid_high_main_hit": [
+    0,
+    74,
+    26
+   ],
+   "energy_pct_low_mid_high_whole": [
+    1,
+    60,
+    39
+   ],
+   "other_strong_hits_s": [
+    0.48,
+    1.11,
+    1.35,
+    1.62,
+    2.06,
+    2.23,
+    2.79,
+    3.83
+   ]
+  }
+ },
+ {
+  "id": 340608,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340608.wav",
+  "title": "Steel_Disk_Scraping_Concrete_2.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340608/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340608.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 3.57,
+  "sample_rate": 44100,
+  "sha256": "c54e793be5002105b1c6f299de458493329e78d0c8dd726112c783d5930dc5ad",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -1.6,
+   "peak_at_s": 2.456,
+   "loudest_5ms_at_s": 2.465,
+   "rise_from_minus20dB_ms": 1690,
+   "fall_to_minus20dB_ms": 540,
+   "clipped_samples": 0,
+   "noise_floor_10pct_dbfs": -44.0,
+   "energy_pct_low_mid_high_main_hit": [
+    1,
+    10,
+    89
+   ],
+   "energy_pct_low_mid_high_whole": [
+    1,
+    8,
+    90
+   ],
+   "other_strong_hits_s": [
+    1.06,
+    1.37
+   ]
+  }
+ },
+ {
+  "id": 340510,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/340510.wav",
+  "title": "Steel_Disk_Scraping_Concrete_Fast_2.wav",
+  "uploader": "mickyman5000",
+  "upload_date": "March 21st, 2016",
+  "link": "https://freesound.org/s/340510/",
+  "tags": [
+   "steel",
+   "smash",
+   "hit",
+   "impact",
+   "metal",
+   "friction",
+   "plastic",
+   "bang",
+   "boom",
+   "crash",
+   "tools",
+   "tool"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "Not stated in so many words. 'One of the many sounds in my tools and impacts pack, the name should speak for itself.' Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340510.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 1.12,
+  "sample_rate": 44100,
+  "sha256": "128b2865bc777e5a4b64aa514274ba50efaa9e582980c4433f019f1100f36a8f",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -5.1,
+   "peak_at_s": 0.423,
+   "loudest_5ms_at_s": 0.45,
+   "rise_from_minus20dB_ms": 275,
+   "fall_to_minus20dB_ms": 245,
+   "clipped_samples": 0,
+   "noise_floor_10pct_dbfs": -60.4,
+   "energy_pct_low_mid_high_main_hit": [
+    0,
+    7,
+    93
+   ],
+   "energy_pct_low_mid_high_whole": [
+    0,
+    3,
+    96
+   ],
+   "other_strong_hits_s": [
+    0.34
+   ]
+  }
+ },
+ {
+  "id": 383450,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/383450.wav",
+  "title": "Crushing Aluminum Can",
+  "uploader": "deleted_user_7146007",
+  "upload_date": "March 10th, 2017",
+  "link": "https://freesound.org/s/383450/",
+  "tags": [
+   "aluminum",
+   "can",
+   "crushing"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "WEAK. 'Crushing Aluminum Can' only; account deleted. Not a car.",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/383450.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 2.583,
+  "sample_rate": 44100,
+  "sha256": "e4b4a5abafe69f9b09d81bb8aeda0413d1deff30e72005fa0833898a41f9be8b",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": 0.0,
+   "peak_at_s": 0.663,
+   "loudest_5ms_at_s": 0.66,
+   "rise_from_minus20dB_ms": 40,
+   "fall_to_minus20dB_ms": 250,
+   "clipped_samples": 3,
+   "noise_floor_10pct_dbfs": -60.3,
+   "energy_pct_low_mid_high_main_hit": [
+    0,
+    28,
+    72
+   ],
+   "energy_pct_low_mid_high_whole": [
+    0,
+    37,
+    63
+   ],
+   "other_strong_hits_s": [
+    0.66,
+    0.87,
+    1.39
+   ]
+  }
+ },
+ {
+  "id": 420356,
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/fs/420356.wav",
+  "title": "Crash.wav",
+  "uploader": "CogFireStudios (Eponn in the FSD50K record)",
+  "upload_date": "March 1st, 2018",
+  "link": "https://freesound.org/s/420356/",
+  "tags": [
+   "glass",
+   "crash",
+   "car"
+  ],
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "licence_quote_page": "Creative Commons 0 — You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author.",
+  "licence_fsd50k_record": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "origin_statement": "WEAK. 'car crash one of my first soudn fx' - suggests own work, but no statement of how it was made or recorded",
+  "copy_source": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/420356.wav",
+  "copy_note": "FSD50K conversion (mono, 44.1 kHz, 16-bit), not the uploader's original file",
+  "checked": "2026-12-28",
+  "length_s": 2.612,
+  "sample_rate": 44100,
+  "sha256": "632d9decd9010e675531f705dc5b39c5865dd4d17fd7d6737a73c920ece4ac0d",
+  "measurements": {
+   "channels": 1,
+   "subtype": "PCM_16",
+   "peak_dbfs": -4.1,
+   "peak_at_s": 0.031,
+   "loudest_5ms_at_s": 0.085,
+   "rise_from_minus20dB_ms": 85,
+   "fall_to_minus20dB_ms": 395,
+   "clipped_samples": 0,
+   "noise_floor_10pct_dbfs": -84.0,
+   "energy_pct_low_mid_high_main_hit": [
+    22,
+    45,
+    32
+   ],
+   "energy_pct_low_mid_high_whole": [
+    34,
+    39,
+    27
+   ],
+   "other_strong_hits_s": [
+    0.01
+   ]
+  },
+  "remix_check": "Freesound shows a remix group. In its link data the only link for 420356 is to 456500 (frederic.font), which was made FROM it; no source is declared for 420356 itself."
+ }
+]

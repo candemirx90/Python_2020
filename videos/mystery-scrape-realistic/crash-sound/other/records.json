@@ -1,0 +1,68 @@
+[
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/dull_metal_collision_12_44k_32bit_stereo.wav",
+  "name": "dull_metal_collision_12_44k_32bit_stereo",
+  "maker": "Black Lodge Games, LLC",
+  "link": "https://opengameart.org/content/27-metal-audio-samples-sfx",
+  "downloaded_from": "https://raw.githubusercontent.com/zuujis-cc0/opengameart-sound-effect-9/HEAD/27-metal-audio-samples-sfx/27-Metal-Audio-Samples-blacklodgegames.com_/27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_12_44k_32bit_stereo.wav",
+  "licence_quote": "\"To the extent possible under law, BLACK LODGE GAMES, LLC has waived all copyright and related or neighboring rights to 27 Metal Audio Samples.\" (cc0_license.txt inside the pack, read directly)",
+  "origin": "\"I took various pieces of metal and recorded myself bending, wobbling and hitting them to make various noises.\" (maker on OpenGameArt; search extract, page not opened)",
+  "length_s": 0.984,
+  "sha256": "9cff30d27ea9eac6288a08bf799c27eb184be891a84c109a458051f2acc5d738"
+ },
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/dull_metal_collision_02_44k_32bit_stereo.wav",
+  "name": "dull_metal_collision_02_44k_32bit_stereo",
+  "maker": "Black Lodge Games, LLC",
+  "link": "https://opengameart.org/content/27-metal-audio-samples-sfx",
+  "downloaded_from": "https://raw.githubusercontent.com/zuujis-cc0/opengameart-sound-effect-9/HEAD/27-metal-audio-samples-sfx/27-Metal-Audio-Samples-blacklodgegames.com_/27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_02_44k_32bit_stereo.wav",
+  "licence_quote": "\"To the extent possible under law, BLACK LODGE GAMES, LLC has waived all copyright and related or neighboring rights to 27 Metal Audio Samples.\" (cc0_license.txt inside the pack, read directly)",
+  "origin": "\"I took various pieces of metal and recorded myself bending, wobbling and hitting them to make various noises.\" (maker on OpenGameArt; search extract, page not opened)",
+  "length_s": 0.664,
+  "sha256": "bf55ea0440a11978d68ecf47024ac6ad0446f9e055f7cb591d972e6ff47dff81"
+ },
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/metal_grit_01_44k_32bit_stereo.wav",
+  "name": "metal_grit_01_44k_32bit_stereo",
+  "maker": "Black Lodge Games, LLC",
+  "link": "https://opengameart.org/content/27-metal-audio-samples-sfx",
+  "downloaded_from": "https://raw.githubusercontent.com/zuujis-cc0/opengameart-sound-effect-9/HEAD/27-metal-audio-samples-sfx/27-Metal-Audio-Samples-blacklodgegames.com_/27-Metal-Audio-Samples-blacklodgegames.com/metal_grit_01_44k_32bit_stereo.wav",
+  "licence_quote": "\"To the extent possible under law, BLACK LODGE GAMES, LLC has waived all copyright and related or neighboring rights to 27 Metal Audio Samples.\" (cc0_license.txt inside the pack, read directly)",
+  "origin": "\"I took various pieces of metal and recorded myself bending, wobbling and hitting them to make various noises.\" (maker on OpenGameArt; search extract, page not opened)",
+  "length_s": 1.121,
+  "sha256": "6796f591a50587eb26473711b0f6fb562c5358e056f7ed70c9d15e8c42ef9cfc"
+ },
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/mixkit-factory-metal-hard-hit-2980.wav",
+  "name": "Factory metal hard hit",
+  "maker": "Not named (Mixkit / Envato)",
+  "link": "https://mixkit.co/free-sound-effects/crash/",
+  "downloaded_from": "https://assets.mixkit.co/active_storage/sfx/2980/2980.wav",
+  "licence_quote": "\"Items under the Mixkit Sound Effects Free License can be used in your commercial and non-commercial projects for free.\" Permitted uses listed include \"Social Media video posts\" and \"Online marketing ads\". (https://mixkit.co/license/modal/sfxFree/, read through the page tool)",
+  "origin": "Not stated on Mixkit pages read. Item number came from third-party file names on GitHub; title is on the current Mixkit crash page and its length agrees.",
+  "length_s": 1.988,
+  "sha256": "41c54734478079c4a6c4c94de6e52644dd64f304a5a326323cdbdb237d5c629c"
+ },
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/mixkit-truck-crash-with-explosion-1616.wav",
+  "name": "Truck crash with explosion",
+  "maker": "Not named (Mixkit / Envato)",
+  "link": "https://mixkit.co/free-sound-effects/crash/",
+  "downloaded_from": "https://assets.mixkit.co/active_storage/sfx/1616/1616.wav",
+  "licence_quote": "\"Items under the Mixkit Sound Effects Free License can be used in your commercial and non-commercial projects for free.\" Permitted uses listed include \"Social Media video posts\" and \"Online marketing ads\". (https://mixkit.co/license/modal/sfxFree/, read through the page tool)",
+  "origin": "Not stated on Mixkit pages read. Item number came from third-party file names on GitHub; title is on the current Mixkit crash page and its length agrees.",
+  "length_s": 3.279,
+  "sha256": "3ff2b54cc0901227fa3d748e1cf44d477a4b81a268088ba75c58ceb61586389d"
+ },
+ {
+  "file": "/tmp/claude-0/s/334097276221/scratchpad/crunchsnd/other/qubodup-crash.ogg",
+  "name": "Crash Collision",
+  "maker": "qubodup",
+  "link": "https://opengameart.org/content/crash-collision",
+  "downloaded_from": "https://raw.githubusercontent.com/zuujis-cc0/opengameart-sound-effect-11/HEAD/crash-collision/qubodup-crash.ogg",
+  "licence_quote": "CC0 (OpenGameArt listing, search extract; mirror README read directly says its assets are \"dedicated to the public domain under CC0\")",
+  "origin": "Made from the maker's own recordings, apparently stapler, lock and click (paraphrased search extract, page not opened)",
+  "length_s": 0.584,
+  "sha256": "e468ee00a6c94313cf4efcf347b5f4e51e98e629608be277a8f58feb5e2267ff"
+ }
+]
