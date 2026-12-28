@@ -57,3 +57,7 @@ Yes for the pack, through his own licence file (seen in copies). His support pag
 - kenney.nl is blocked by the network policy and was not opened. A command that also included kenney.nl, itch.io, OpenGameArt, the Godot library and an archived copy was refused by the permission system before running, and those pages were not tried again.
 - The KenneyNL repository list was refused (403), so only the five kits above were checked, not every Kenney repository. PyPI, crates.io and Hugging Face were not searched.
 - Optional last step for a person: open https://kenney.nl/assets/impact-sounds and save a picture of the licence line.
+
+## Maker page confirmed (28 December 2026)
+
+The project owner opened https://kenney.nl/assets/impact-sounds and supplied a PDF of it. It shows "Impact Sounds", "CC0 License", "130 assets", "Released December 19, 2019". This closes the last open point on the punch sound.
