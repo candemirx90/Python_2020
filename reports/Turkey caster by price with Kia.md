@@ -1,6 +1,6 @@
 # Caster does not follow Turkish price levels
 
-**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) beats the premium BMW 3 Series E46 (5.62°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII sedan reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's three cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the sedans and hatches now on sale new in Turkey.**
+**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) is level with the premium BMW 3 Series E90 (7.08°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII sedan reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's three cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the sedans and hatches now on sale new in Turkey.**
 
 ## How to read the tables
 
@@ -11,13 +11,13 @@
 - **Sold in Turkey:** a linked "not confirmed" means the car appears in a Turkish online catalogue, which does not prove official sale.
 - **† = price level placed by judgement only**, because no usable price comparison was found.
 
-## D segment: the C-Class leads and the Passat beats the E46
+## D segment: the C-Class leads and the Passat matches the E90
 
 | Model | Caster | Tolerance | Sold in Turkey | Evidence | Confidence | Source |
 |---|---|---|---|---|---|---|
 | **Premium** | | | | | | |
 | Mercedes C-Class W204, comfort suspension | **10.30° (10°18')** | ±30' | [not confirmed](https://www.arabalar.com.tr/mercedes/c-serisi/2010/c-180-blueefficiency-fascination) | Excerpt | Medium-high | [C 200 CDI](https://www.autoklad.ua/techinfo/7518/); [C 180](https://www.autoklad.ua/techinfo/22460/) |
-| BMW 3 Series E46, at 20° steering lock | **5.62° (5°37')** | ±30' | [not confirmed](https://www.arabalar.com.tr/bmw/3-serisi/2004/316i) | Page read | High | [BMW manual copy](https://workshop-manuals.com/bmw/3_series_e46/318i_n42_sal/3_technical_data/32__steering_and_wheel_alignment/0__electronic_chassis_alignment/6_td__wheel_alignment_e46___rear_end___standard_suspension/) |
+| BMW 3 Series E90; suspension version not stated | **7.08° (7°05')** (design value) | None given | [not confirmed](https://www.arabalar.com.tr/bmw/3-serisi/2004/316i) | Excerpt | Medium-high | [BMW training document](https://www.e90post.com/forums/attachment.php?attachmentid=1584129&d=1488745097) |
 | Audi A4 B5–B9 | No published spec in the tables checked | – | B9 [yes](https://www.arabalar.com.tr/audi/a4/2023/2-0-advanced) | Page read | High | [B9 table](https://workshop-manuals.com/audi/a4_mk4/running_gear_axles_steering/wheel_alignment/wheel_alignment_specifications/) |
 | **Mainstream** | | | | | | |
 | VW Passat B8 | **7.38° (7°23')** | ±30' | [not confirmed](https://www.arabalar.com.tr/volkswagen/passat/2016/1-6-tdi-comfortline) | Page read | High | [VW manual copy](https://workshop-manuals.com/volkswagen/passat-b8/running_gear_axles_steering/wheel_alignment/specified_values_for_wheel_alignment/) |
@@ -40,7 +40,7 @@
 
 Fiat has no row because the only source found says the Croma was [never sold new in Turkey](https://www.arabam.com/ikinci-el/otomobil/fiat-sahibinden-corum).
 
-**Do not read the W204 and E46 rows as a C-Class against 3 Series result.** The matched pair is the W204 at 10.30° against the [E90 at 7.08°](https://www.e90post.com/forums/attachment.php?attachmentid=1584129&d=1488745097), so the Mercedes has **about 3.2° more**. The E90 figure is a design value, so trust the direction more than the size.
+**The C-Class W204 has about 3.2° more caster than its period rival, the 3 Series E90.** The E90 figure is a design value, so trust the direction more than the size. The E90 is an exception to the one-row rule: the older E46 is better sourced, but it is not the W204's rival.
 
 ## C segment: the Golf matches the premium cars
 
@@ -97,18 +97,18 @@ Older generations take their model name's level, also a judgement. Discontinued 
 
 ## Do caster and price level line up?
 
-**Only loosely, and only in the C segment**, where the Golf and Civic join the three premium cars near the top. The Megane II is nominally above six of the nine mainstream cars, the Egea estate above four. In the D segment, the two premium figures are 4.7° apart, with the Passat between them. With the E90 the gap is 3.2°, but the 3 Series still does not clearly beat the Passat.
+**Only loosely, and only in the C segment**, where the Golf and Civic join the three premium cars near the top. The Megane II is nominally above six of the nine mainstream cars, the Egea estate above four. In the D segment, the two premium figures are 3.2° apart, and the 3 Series does not clearly beat the Passat.
 
 This small, mixed-age set cannot show that price causes any difference. Our rule of thumb is to ignore differences under about 0.5°, because most tolerances are ±0.5° or wider.
 
 ## What the one-row rule removed
 
-**The rule favours source quality over age**, so the Avensis T25, Mondeo Mk4 and Focus Mk2 rows are older cars than the removed T27, Mk5 and Mk3. The same applies to the 3 Series, C-Class, Sonata, Magentis, Civic, Astra, Elantra, Cerato and Megane. The Avensis changes most: 2.90° for the kept T25 against 5.93° for the T27.
+**The rule favours source quality over age**, so the Avensis T25, Mondeo Mk4 and Focus Mk2 rows are older cars than the removed T27, Mk5 and Mk3. The same applies to the C-Class, Sonata, Magentis, Civic, Astra, Elantra, Cerato and Megane. The Avensis changes most: 2.90° for the kept T25 against 5.93° for the T27.
 
 | Model | Kept | Removed: caster, tolerance; confidence |
 |---|---|---|
 | Mercedes C-Class | W204 | W203: [10.03°](http://www.jltechno.com/en/alignment_specs.php?brand=MERCEDES-BENZ%28NA%29&ModelName=C-Class%20%28203.*%29,Luxury%20Sedan&ModelID=304863), 9.53–10.53°, US data; medium<br>W205: [8.85°](https://www.autoklad.ua/techinfo/108453/), no usable tolerance, C 300 only; low-medium |
-| BMW 3 Series | E46 | E90: [7.08°](https://www.e90post.com/forums/attachment.php?attachmentid=1584129&d=1488745097), no tolerance, design value; medium-high |
+| BMW 3 Series | E90 | E46: [5.62°](https://workshop-manuals.com/bmw/3_series_e46/318i_n42_sal/3_technical_data/32__steering_and_wheel_alignment/0__electronic_chassis_alignment/6_td__wheel_alignment_e46___rear_end___standard_suspension/), ±30', at 20° steering lock; high |
 | VW Passat | B8 | B6: [7.53°](https://workshop-manuals.com/volkswagen/passat-b6/running_gear_axles_steering/wheel_alignment/wheel_alignment_specifications/), ±30'; high<br>B7: [7.53°](https://workshop-manuals.com/volkswagen/passat-b7/running_gear_axles_steering/wheel_alignment/specified_values_for_wheel_alignment/), ±30'; high |
 | Hyundai Sonata | NF | LF: [4.68°](https://www.hsonatalf.org/hyundai_sonata_lf_alignment_repair_procedures-1344.html), ±0.5°, market not stated; medium<br>YF: [4.44°](https://workshop-manuals.com/hyundai/elantra/l4-1.8l/maintenance/alignment/system_information/technical_service_bulletins/steering/suspension_2011_alignment_specifications/page_83/), ±0.5°, US data; high for US, medium for Turkey<br>EF: [3.25°](http://www.jltechno.com/en/alignment_specs.php?brand=HYUNDAI%28EUR%29&ModelName=Sonata%282001-2005%29&ModelID=101325), ±1°; high |
 | Renault Laguna | III | II: [3.78°](https://www.autoklad.ua/techinfo/18214/), ±30' at each height, varies 3.30–4.30° with ride height; medium |
