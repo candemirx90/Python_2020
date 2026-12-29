@@ -1,6 +1,6 @@
 # Why front wheels tilt at full lock (caster angle)
 
-`wheel-tilt-v1.mp4`: animation only, 1080 x 1920, 30 frames a second, 19.4 seconds, no sound.
+`wheel-tilt-v1.mp4` (own car) and `wheel-tilt-v2.mp4` (blue Murphy '92, no degree numbers in the front view): animation only, 1080 x 1920, 30 frames a second, 19.4 seconds, no sound.
 
 1. The wheel turns to full lock and its top leans out.
 2. The car turns see-through. The steering axis leans back: that lean is the caster angle.
@@ -32,5 +32,17 @@ The car (`car.py`), rims (`rims.py`, `RIM=4` is used, `rim-choice.jpg` shows all
 | File | What | Maker | Licence | Source |
 |---|---|---|---|---|
 | `assets/brick_red_*.jpg` | Red Brick | Rob Tuytel, Poly Haven | CC0, no credit needed | https://polyhaven.com/a/red_brick |
+
+## Version 2 needs a credit
+
+Body of the car: "Murphy '92 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), read on Sketchfab and in the file itself in December 2026. Commercial use is allowed, the maker must be credited. No "noai" tag.
+Changed: badges, number plates, wheels, tyres, brakes and suspension taken off and replaced by our own; new paint, darker door gaps, smooth wheel arch edges, slightly rescaled (`murphy.py`).
+The model file is not in this repository. Download it from Sketchfab as GLB and set `MURPHY=/path/to/file.glb`.
+
+Line for the caption:
+
+> Car model: "Murphy '92 - Low poly model" by Daniel Zhabotinsky (Sketchfab), CC BY 4.0, modified.
+
+To draw version 1 again, set `CAR=own`. Its overlay had degree numbers in the front view (see git history).
 
 An earlier test used a CC BY 4.0 model of a SAAB 9-5. It is not in the film or in this folder any more.

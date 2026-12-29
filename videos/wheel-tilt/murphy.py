@@ -53,7 +53,7 @@ def build(mat,ghosted,black,q=1):
             if o.type!='MESH': bpy.data.objects.remove(o)
         except ReferenceError: pass
     lip=mat('lipP',(0,0,0),.4); polish(keep,ghosted,black_gap(mat,ghosted),lip)
-    c,r,me=PAINT[os.environ.get('PAINT','black')]
+    c,r,me=PAINT[os.environ.get('PAINT','blue')]
     for m in {o.data.materials[0] for o in keep}:
         b=m.node_tree.nodes['Principled BSDF']; L=m.node_tree.links
         if 'Bodymat' in m.name:
