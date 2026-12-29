@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "creative-writing-skills": {
+      "source": {
+        "source": "github",
+        "repo": "haowjy/creative-writing-skills",
+        "ref": "v0.18.17"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "creative-writing-skills@creative-writing-skills": true
+  }
+}

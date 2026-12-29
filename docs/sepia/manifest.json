@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/Nanako0129/sepia",
+  "ref": "default branch",
+  "commit": "c2d7c3d47bd5e4ab6bde0bcf78edd8a02526ef37",
+  "skills": {
+    "sepia": "skills/sepia",
+    "sepia-hemingway": "skills/sepia-hemingway",
+    "sepia-recreate": "skills/sepia-recreate",
+    "sepia-refactor": "skills/sepia-refactor",
+    "sepia-review": "skills/sepia-review",
+    "sepia-write": "skills/sepia-write"
+  }
+}

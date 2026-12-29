@@ -91,6 +91,22 @@ SOURCES: dict[str, Source] = {
         skill_excludes=("agents", "evals"),
         renames=(("README.md", "UPSTREAM_README.md"),),
     ),
+    "sepia": Source(
+        url="https://github.com/Nanako0129/sepia",
+        skills_root="skills",
+        docs=("README.md", "LICENSE", "CHANGELOG.md"),
+        # agents/openai.yaml is Codex-only metadata.
+        skill_excludes=("agents",),
+        renames=(("README.md", "UPSTREAM_README.md"),),
+    ),
+    "content-skills": Source(
+        url="https://github.com/artemnovitckii/content-skills",
+        # Skill folders sit at the top level of the upstream repo.
+        skills_root=".",
+        # voice-dna is a do-it-yourself guide, not a skill, so it is kept with the docs.
+        docs=("README.md", "LICENSE", "voice-dna/README.md"),
+        renames=(("README.md", "UPSTREAM_README.md"), ("voice-dna/README.md", "VOICE_DNA_GUIDE.md")),
+    ),
 }
 
 BASE_IGNORES = ("__pycache__", "*.pyc", ".DS_Store")

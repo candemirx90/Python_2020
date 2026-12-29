@@ -2,7 +2,7 @@
 
 ## Engineering skills for Claude Code
 
-This repository bundles five third-party Agent Skills libraries so Claude Code can use them here:
+This repository bundles seven third-party Agent Skills libraries so Claude Code can use them here:
 
 | Library | License | What it adds |
 |---|---|---|
@@ -11,13 +11,18 @@ This repository bundles five third-party Agent Skills libraries so Claude Code c
 | [text-to-cad](https://github.com/earthtojake/text-to-cad) (earthtojake), v0.11.17 | MIT | 8 skills for build123d CAD as Python, manufacturing checks, FEA, drawings, renders, PCBs, 3D printing, SendCutSend and robot descriptions, driven by the `cad` CLI |
 | [last30days](https://github.com/mvanhorn/last30days-skill) (Matt Van Horn), v4.6.0 | MIT | 1 skill that researches what people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web |
 | [turkish-humanizer](https://github.com/DevVettel/turkish-humanizer) (Enes Ozturk), v1.2.0 | MIT | 1 skill that removes AI-writing patterns from Turkish text while keeping its meaning, numbers and names |
+| [sepia](https://github.com/Nanako0129/sepia) (Nanako0129), v0.14.0 | MIT | 6 skills that write, review or revise fiction and professional prose so it doesn't read as AI-written |
+| [content-skills](https://github.com/artemnovitckii/content-skills) (Artem Novitckii) | MIT | 4 skills for posts and video scripts: story structure, hooks, plain language and removing AI phrasing |
+
+It also enables one plugin, [creative-writing-skills](https://github.com/haowjy/creative-writing-skills) (Jimmy Yao), v0.18.17,
+Apache-2.0, in `.claude/settings.json`. See [Setup: creative-writing-skills](#setup-creative-writing-skills).
 
 ### Layout
 
 | Path | Contents |
 |---|---|
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
-| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
+| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/`, `docs/sepia/`, `docs/content-skills/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
 
@@ -118,6 +123,19 @@ if missing) and Node.js for its X search client; `yt-dlp` adds YouTube. The firs
 - **Cloud sessions** only reach allowed hosts; add e.g. `www.reddit.com`, `hn.algolia.com` and
   `gamma-api.polymarket.com` to the environment's network settings to research from there.
 
+### Setup: creative-writing-skills
+
+This one is a Claude Code plugin (59 skills and 14 agents for long fiction and nonfiction), so it is not copied into
+`.claude/skills/`. `.claude/settings.json` declares its marketplace and enables it for this project.
+
+- **First run:** `/creative-writing-skills:project-setup` in the folder that will hold the story. It creates files there.
+- **Start writing:** ask for the `muse` agent (fiction), `spark` (fiction, drafted in the same chat) or `press` (nonfiction),
+  or run `claude --agent creative-writing-skills:muse`.
+- **Cost:** Claude Code estimates about 6,800 tokens added to every session. To turn it off, set its `enabledPlugins`
+  entry to `false`.
+- **Optional scripts:** its web search and Google Drive sync skills need your own setup and keys. Nothing runs on its own.
+- **Updating:** the marketplace is pinned to the `v0.18.17` tag. Change `ref` in `.claude/settings.json` to move to a newer one.
+
 ### Updating from upstream
 
 ```bash
@@ -163,6 +181,21 @@ committing — skills are instructions Claude will follow.
 | Skill | Description |
 |---|---|
 | `turkish-humanizer` | Rewrite, write or audit Turkish text so it reads naturally (*"bu metni insanlaştır"*, *"nerelerinde iz var?"*). Its `scripts/tara.py` (standard library only) lists countable patterns and, with `--kaynak`, checks a rewrite against its source |
+
+### Skills: storytelling and writing
+
+| Skill | Description |
+|---|---|
+| `storytelling` | Structure a video script or post: tension, angle, rhythm and a strong last line |
+| `viral-hooks` | Write or audit the opening line for a given platform |
+| `dumbify` | Lower the reading level without losing the idea |
+| `anti-ai-writing` | Final pass that removes AI-sounding phrasing |
+| `sepia` | Write, review, refactor or recreate prose, fixing story structure before wording |
+| `sepia-write`, `sepia-review`, `sepia-refactor`, `sepia-recreate` | Run exactly one of sepia's four operations |
+| `sepia-hemingway` | Sepia for fiction with its built-in Hemingway voice |
+
+For Turkish text, use `turkish-humanizer` for the final pass: these skills' word lists are written for English
+(sepia also covers Chinese).
 
 ### Skills: engineering library
 
