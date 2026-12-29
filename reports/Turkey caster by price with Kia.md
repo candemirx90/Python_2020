@@ -1,6 +1,6 @@
 # Caster does not follow Turkish price levels
 
-**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) beats the premium BMW 3 Series E46 (5.62°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII saloon reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's three cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the saloons and hatches now on sale new in Turkey.**
+**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) beats the premium BMW 3 Series E46 (5.62°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII sedan reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's three cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the sedans and hatches now on sale new in Turkey.**
 
 ## How to read the tables
 
@@ -52,19 +52,19 @@ Fiat has no row because the only source found says the Croma was [never sold new
 | Mercedes A-Class W176, A 180, comfort suspension | **6.77° (6°46')** | ±30' | not confirmed | Excerpt | Medium | [Autoklad](https://www.autoklad.ua/techinfo/55332/) |
 | **Mainstream** | | | | | | |
 | VW Golf Mk7 | **7.38° (7°23')** | ±30' | not confirmed | Page read | High | [VW manual copy](https://workshop-manuals.com/volkswagen/golf-mk7/running_gear_axles_steering/wheel_alignment/specified_values_for_wheel_alignment_torsion_beam_axle_golf/) |
-| Honda Civic VIII saloon (FD) | **7.00° (7°00')** (midpoint) | 6.00–8.00° | [yes](https://tr.wikipedia.org/wiki/Honda_Civic) | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?brand=HONDA%28EUR%29&ModelName=Civic,4dr%282006-2010%29&ModelID=101231) |
-| Toyota Corolla E150 saloon 1.33 | **5.83° (5°50')** | ±45' | [yes](https://tr.wikipedia.org/wiki/Toyota_Corolla) | Excerpt | Medium | [Autoklad](https://www.autoklad.ua/techinfo/31148/) |
+| Honda Civic VIII sedan (FD) | **7.00° (7°00')** (midpoint) | 6.00–8.00° | [yes](https://tr.wikipedia.org/wiki/Honda_Civic) | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?brand=HONDA%28EUR%29&ModelName=Civic,4dr%282006-2010%29&ModelID=101231) |
+| Toyota Corolla E150 sedan 1.33 | **5.83° (5°50')** | ±45' | [yes](https://tr.wikipedia.org/wiki/Toyota_Corolla) | Excerpt | Medium | [Autoklad](https://www.autoklad.ua/techinfo/31148/) |
 | Hyundai i30 GD | **5.20° (5°12')** | ±30' | [i30 yes](https://tr.wikipedia.org/wiki/Hyundai_i30), generation not confirmed | Excerpt | Medium-high | [Autoklad](https://www.autoklad.ua/techinfo/56802/) |
 | Opel Astra J 5-door | **4.55° (4°33')** | ±45' | [yes](https://tr.wikipedia.org/wiki/Opel_Astra) | Page read | High | [Opel manual copy](https://workshop-manuals.com/opel/astra-j/suspension/wheel_alignment/specifications/wheel_alignment_specifications_5-door_hatchback_68/) |
 | Peugeot 308 II 1.2 | **4.20° (4°12')** | ±30' | [yes](https://tr.wikipedia.org/wiki/Peugeot_308) | Excerpt | Medium | [RTA repair manual](https://fr.scribd.com/document/786176562/RTA-Revue-Technique-Automobile-Peugeot-308-T9-Phase-1-2013-2017-1-2i-110cv-130cv-PDF-FR) |
-| Ford Focus Mk2 hatch/saloon | **3.18° (3°11')** | 2°09'–4°13' | not confirmed | Page read | High | [Ford manual copy](https://workshop-manuals.com/ford/focus_2004.75_07.2004/mechanical_repairs/2_chassis/204_suspension/204-00_suspension_system_general_information/specifications/) |
+| Ford Focus Mk2 hatch/sedan | **3.18° (3°11')** | 2°09'–4°13' | not confirmed | Page read | High | [Ford manual copy](https://workshop-manuals.com/ford/focus_2004.75_07.2004/mechanical_repairs/2_chassis/204_suspension/204-00_suspension_system_general_information/specifications/) |
 | Hyundai Elantra XD; US manual, European range agrees | **2.82° (2°49')** | ±30' | not confirmed | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?brand=HYUNDAI%28EUR%29&ModelName=Elantra&ModelID=101301); [manual copy](https://workshop-manuals.com/hyundai/elantra/l4-2.0l/maintenance/alignment/system_information/description_and_operation/front_wheel_alignment/page_1683/) |
 | Kia Cerato LD (2004–07) | **2.60° (2°36')** (midpoint) | ±30' | [Cerato yes](https://www.oopscars.com/2022-kia-cerato-temmuz-fiyat-listesi-ne-oldu/), generation not confirmed | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?R=0&ModelID=101445&brand=KIA%28EUR%29) |
 | **Budget** | | | | | | |
 | Renault Megane II (borderline level) | **5.33° (5°20')** | ±30' | [yes](https://tr.wikipedia.org/wiki/Renault_Megane) | Page read | Medium-high | [Aubito](https://aubito.ru/reno-megan-2/regulirovka-uglov-koles-reno-megan-2) |
 | Fiat Egea **estate** 1.4 T-Jet; dealer data relayed by an owner | **4.48° (4°29')** | ±30' | [yes](https://tr.wikipedia.org/wiki/Fiat_Egea) | Page read (forum) | Medium | [Fiat Klub Polska](https://fiatklubpolska.pl/zawieszenie-i-uklad-hamulcowy-tipo-537/geometria-zawieszenia-fabryczne-parametry-45004/) |
 
-The Civic figure is for the saloon only; the same-generation hatch is [4.23°](https://www.autoklad.ua/techinfo/19242/).
+The Civic figure is for the sedan only; the same-generation hatch is [4.23°](https://www.autoklad.ua/techinfo/19242/).
 
 ## Price levels: Egea is clearly lowest, Megane is borderline
 
@@ -118,7 +118,7 @@ This small, mixed-age set cannot show that price causes any difference. Our rule
 | Kia Magentis | GD | MG, sources conflict: [4.63°](http://www.jltechno.com/en/alignment_specs.php?R=0&ModelID=610187&brand=Kia), [4.73°](http://www.jltechno.com/en/alignment_specs.php?R=0&ModelID=101451&brand=KIA%28EUR%29) or [5.23°](https://www.autoklad.ua/techinfo/33369/), each ±0.5°; medium at best |
 | Audi A3 | 8V | 8L: [7.67°](https://workshop-manuals.com/audi/a3_mk1/running_gear_front-wheel_drive_and_four-wheel_drive/wheels_tyres._axle_align/wheel_alignment/wheel_alignment_specifications_audi_a3_with_front-wheel_drive/), 7.17–8.17°; high<br>8P: [7.57°](https://workshop-manuals.com/audi/a3_mk2/running_gear_front-wheel_drive_and_four-wheel_drive/wheels_tyres._axle_align/wheel_alignment/wheel_alignment_specifications_front-wheel_drive_and_four-wheel_drive/), ±30'; high |
 | VW Golf | Mk7 | Mk5/Mk6: [7.57°](http://www.jltechno.com/en/alignment_specs.php?brand=VOLKSWAGEN%28EUR%29&ModelName=Golf,%28PR%3D2UA%29,std&ModelID=103387), ±30'; high |
-| Honda Civic | VIII saloon | IX hatch: [5.40°](https://www.autoklad.ua/techinfo/58791/), ±30'; medium<br>IX saloon: [5.32°](http://www.jltechno.com/en/alignment_specs.php?brand=HONDA%28NA%29&ModelName=Civic,USA%20&%20Canada,except%20Si&ModelID=303806), 4.82–5.82°, US data; medium<br>X saloon: [5.28°](https://honcivic.automotive-manuals.com/techinfo/html/en/civic-fc-fk/R010888.html), ±36', probably US; medium<br>XI saloon: [5.28°](https://www.civicxi.com/forum/attachments/2022-civic-wheel-alignment-pdf.225297/), ±30', probably US; medium<br>VIII hatch: [4.23°](https://www.autoklad.ua/techinfo/19242/), ±30'; medium |
+| Honda Civic | VIII sedan | IX hatch: [5.40°](https://www.autoklad.ua/techinfo/58791/), ±30'; medium<br>IX sedan: [5.32°](http://www.jltechno.com/en/alignment_specs.php?brand=HONDA%28NA%29&ModelName=Civic,USA%20&%20Canada,except%20Si&ModelID=303806), 4.82–5.82°, US data; medium<br>X sedan: [5.28°](https://honcivic.automotive-manuals.com/techinfo/html/en/civic-fc-fk/R010888.html), ±36', probably US; medium<br>XI sedan: [5.28°](https://www.civicxi.com/forum/attachments/2022-civic-wheel-alignment-pdf.225297/), ±30', probably US; medium<br>VIII hatch: [4.23°](https://www.autoklad.ua/techinfo/19242/), ±30'; medium |
 | Toyota Corolla | E150 | E120: [3.28°](http://www.jltechno.com/en/alignment_specs.php?brand=TOYOTA%28EUR%29&ModelName=Corolla,1,8i%282004-2007%29&ModelID=103139), 2.53–4.03°; medium |
 | Hyundai i30 | GD | FD: [4.43°](https://www.autoklad.ua/techinfo/25450/), 3.93–4.93°; medium-high |
 | Opel Astra | J | K: [4.33°](https://www.motor-talk.de/forum/technische-daten-fuer-selbstschrauber-t7071781.html?page=1), ±36', forum quote; low-medium<br>H: [3.92°](https://workshop-manuals.com/vauxhall/astra-h/f__rear_axle_and_rear_wheel_suspension/rear_axle_front_wheel_drive/specifications/wheel_alignment_values_for_astra-h/), ±45'; high |
@@ -134,6 +134,6 @@ No usable caster figure was found for these newer cars:
 
 - **Premium:** C-Class W206, 3 Series G20, A5 B10, A-Class W177, 1 Series F70 and A3 8Y.
 - **Mainstream:** Passat B9, Golf Mk8, Corolla E210, Astra L, 308 III and Kia K4 (Turkish sale not confirmed). The i30 PD has only [one weak excerpt](https://www.hi30.net/hyundai_i_30_alignment-661.html).
-- **Budget:** the current Megane Sedan and the Egea saloon.
+- **Budget:** the current Megane Sedan and the Egea sedan.
 
 Use the tables to compare used cars; check workshop data before setting up a specific car.
