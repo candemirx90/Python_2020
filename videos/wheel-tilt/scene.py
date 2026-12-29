@@ -24,8 +24,6 @@ def ball(name,p,r,ma):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r,location=p,segments=32,ring_count=16); o=bpy.context.object; o.name=name
     o.data.materials.append(ma); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); return o
 # ---------- car
-bpy.ops.import_scene.gltf(filepath=H+'/assets/saab.glb')
-bpy.context.view_layer.update()
 G=bpy.data.node_groups
 gv=[]   # ghost value nodes
 def ghosted(ma,edge):
@@ -41,31 +39,10 @@ def ghosted(ma,edge):
         nt.links.new(tr.outputs[0],m2.inputs[1]); nt.links.new(e.outputs[0],m2.inputs[2]); nt.links.new(m2.outputs[0],mx.inputs[2])
     else: nt.links.new(tr.outputs[0],mx.inputs[2])
     nt.links.new(mx.outputs[0],out.inputs['Surface'])
-paint=mat('paint',(.50,.53,.56),.30,.75,Coat_Weight=1.,Coat_Roughness=.04)
-cap=mat('cap',(.25,.25,.26),.35,.9); rimM=mat('rimM',(.62,.63,.65),.26,1.)
-glass=mat('glass',(.02,.025,.03),.03,0,Coat_Weight=1.)
-lens=mat('lens',(.9,.95,1),.02,0,Transmission_Weight=1.,IOR=1.05,Coat_Weight=1.); refl=mat('refl',(.55,.57,.6),.22,1.)
 black=mat('blk',(.012,.012,.013),.55)
-parts={'R':[],'L':[]}; cal={'R':[],'L':[]}; rear=[]; body=set()
-for o in list(bpy.data.objects):
-    if o.type!='MESH' or o.name.startswith(('tyre',)): continue
-    n=o.name; W=o.matrix_world.copy(); o.parent=None; o.matrix_world=W
-    if n.startswith(('#Wheel_Rim','#Wheel_Brakes','#Wheel_Tire','#Wheel_Spring_F','Wheel_Axis')) or 'Logo' in n or 'Number' in n or n.startswith('Sprinkler'):
-        bpy.data.objects.remove(o); continue
-    if n.startswith('#Wheel_Spring'): bpy.data.objects.remove(o); continue
-    if n.startswith('#Wheel'): continue
-    for i,x in enumerate(o.data.materials):
-        if x.name=='M_Body': o.data.materials[i]=paint
-        elif x.name=='M_Glass': o.data.materials[i]=glass
-        elif x.name in('M_Bottom','M_Rubber','M_Black'): o.data.materials[i]=black
-        elif x.name=='M_Lights_Out' and n.startswith('Light_Fr') and 'Turn' not in n: o.data.materials[i]=lens
-        elif x.name=='M_Lights_Inside' and ('Wing_Front' in n or 'Bumper' in n): o.data.materials[i]=refl
-    body.update(x for x in o.data.materials)
-keep={paint,glass,lens}
-inner=[o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and set(o.data.materials)<=body and not set(o.data.materials)&keep and 'Lights_Out' not in o.data.materials[0].name]
-for x in body:
-    x.use_backface_culling=False
-    ghosted(x,.46 if x is paint else (.2 if x is glass or x is lens or 'Lights_Out' in x.name else 0))
+parts={'R':[],'L':[]}; cal={'R':[],'L':[]}
+import car
+inner=car.build(mat,ghosted,black,float(os.environ.get('Q',1)))
 # ---------- tyre with modelled tread
 rub=mat('rubber',(.018,.018,.019),.72); nt=rub.node_tree; b=nt.nodes['Principled BSDF']
 at=nt.nodes.new('ShaderNodeAttribute'); at.attribute_name='dust'; no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=38; no.inputs['Detail'].default_value=8
@@ -104,7 +81,7 @@ def tyre():
     return me
 TY=tyre()
 import rims
-RM,CAL=rims.build(int(os.environ.get('RIM',1)),mat)
+RM,CAL=rims.build(int(os.environ.get('RIM',4)),mat)
 for s in 'RL':
     side=Matrix.Rotation(math.pi,4,'Z') if s=='R' else Matrix.Identity(4)   # outside faces outwards
     for me in RM:
