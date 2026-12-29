@@ -1,6 +1,6 @@
 # Why front wheels tilt at full lock (caster angle)
 
-`wheel-tilt-v1.mp4` (own car) and `wheel-tilt-v2.mp4` (blue Murphy '92, no degree numbers in the front view): animation only, 1080 x 1920, 30 frames a second, 19.4 seconds, no sound.
+`wheel-tilt-v1.mp4` (own car) and `wheel-tilt-v2.mp4` (blue Murphy '92, no lines or numbers in the front view): animation only, 1080 x 1920, 30 frames a second, 19.4 seconds, no sound.
 
 1. The wheel turns to full lock and its top leans out.
 2. The car turns see-through. The steering axis leans back: that lean is the caster angle.
@@ -43,6 +43,6 @@ Line for the caption:
 
 > Car model: "Murphy '92 - Low poly model" by Daniel Zhabotinsky (Sketchfab), CC BY 4.0, modified.
 
-To draw version 1 again, set `CAR=own`. Its overlay had degree numbers in the front view (see git history).
+To draw version 1 again, set `CAR=own`. Its overlay had lines and degree numbers in the front view (see git history).
 
 An earlier test used a CC BY 4.0 model of a SAAB 9-5. It is not in the film or in this folder any more.

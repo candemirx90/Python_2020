@@ -56,9 +56,7 @@ def draw(t,im):
         p.line(o,hh,ORG,b,10)
     c=float(e(t,9.2,9.8)*(1-e(t,12.2,12.7)))
     if c>0: p.text((W/2,235),'Turning around that axis',58,c,f=FB); p.text((W/2,335),'tilts the wheel',58,c,WHITE,ORG)
-    d=float(e(t,14.1,14.6)*(1-e(t,17.8,18.2)))
-    if d>0:
-        for s in 'RL': wheel(p,t,s,d,False,ext=.46)   # no angle here: from the front it would read as the camber angle
+    # front view: no lines or angles on the wheels, they would read as the camber angle
     p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9,f=FM)
     return mix(im,p)
 def frame(D,f):
