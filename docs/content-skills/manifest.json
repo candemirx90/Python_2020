@@ -1,0 +1,11 @@
+{
+  "upstream": "https://github.com/artemnovitckii/content-skills",
+  "ref": "default branch",
+  "commit": "1c6e909c975b15d80f6ffcb0e2b60904b7da6656",
+  "skills": {
+    "anti-ai-writing": "anti-ai-writing",
+    "dumbify": "dumbify",
+    "storytelling": "storytelling",
+    "viral-hooks": "viral-hooks"
+  }
+}

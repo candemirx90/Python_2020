@@ -2,7 +2,7 @@
 
 ## Engineering skills for Claude Code
 
-This repository bundles five third-party Agent Skills libraries so Claude Code can use them here:
+This repository bundles six third-party Agent Skills libraries so Claude Code can use them here:
 
 | Library | License | What it adds |
 |---|---|---|
@@ -11,13 +11,14 @@ This repository bundles five third-party Agent Skills libraries so Claude Code c
 | [text-to-cad](https://github.com/earthtojake/text-to-cad) (earthtojake), v0.11.17 | MIT | 8 skills for build123d CAD as Python, manufacturing checks, FEA, drawings, renders, PCBs, 3D printing, SendCutSend and robot descriptions, driven by the `cad` CLI |
 | [last30days](https://github.com/mvanhorn/last30days-skill) (Matt Van Horn), v4.6.0 | MIT | 1 skill that researches what people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web |
 | [turkish-humanizer](https://github.com/DevVettel/turkish-humanizer) (Enes Ozturk), v1.2.0 | MIT | 1 skill that removes AI-writing patterns from Turkish text while keeping its meaning, numbers and names |
+| [content-skills](https://github.com/artemnovitckii/content-skills) (Artem Novitckii) | MIT | 4 skills for writing social content: `storytelling`, `viral-hooks`, `dumbify` and `anti-ai-writing` |
 
 ### Layout
 
 | Path | Contents |
 |---|---|
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
-| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
+| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/`, `docs/content-skills/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
 
@@ -163,6 +164,11 @@ committing — skills are instructions Claude will follow.
 | Skill | Description |
 |---|---|
 | `turkish-humanizer` | Rewrite, write or audit Turkish text so it reads naturally (*"bu metni insanlaştır"*, *"nerelerinde iz var?"*). Its `scripts/tara.py` (standard library only) lists countable patterns and, with `--kaynak`, checks a rewrite against its source |
+| `content-skill` | Written for this repo, not synced. Runs the four skills below in order to turn a draft into a reel script, caption or post |
+| `storytelling` | Structure a script so it holds attention after the hook |
+| `viral-hooks` | Write or audit opening lines |
+| `dumbify` | Lower the reading level without losing the idea |
+| `anti-ai-writing` | Remove AI-writing patterns, as the last filter |
 
 ### Skills: engineering library
 

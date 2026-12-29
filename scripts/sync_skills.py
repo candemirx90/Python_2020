@@ -91,6 +91,13 @@ SOURCES: dict[str, Source] = {
         skill_excludes=("agents", "evals"),
         renames=(("README.md", "UPSTREAM_README.md"),),
     ),
+    "content-skills": Source(
+        url="https://github.com/artemnovitckii/content-skills",
+        skills_root=".",
+        # voice-dna is a build guide without a SKILL.md, so it is kept as documentation.
+        docs=("README.md", "LICENSE", "voice-dna/README.md"),
+        renames=(("README.md", "UPSTREAM_README.md"), ("voice-dna/README.md", "VOICE_DNA.md")),
+    ),
 }
 
 BASE_IGNORES = ("__pycache__", "*.pyc", ".DS_Store")
