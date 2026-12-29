@@ -41,7 +41,9 @@ def ghosted(ma,edge):
     nt.links.new(mx.outputs[0],out.inputs['Surface'])
 black=mat('blk',(.012,.012,.013),.55)
 parts={'R':[],'L':[]}; cal={'R':[],'L':[]}
-import car
+CAR=os.environ.get('CAR','murphy')
+if CAR=='murphy': import murphy as car; RY=car.RY
+else: import car; RY=1.72
 inner=car.build(mat,ghosted,black,float(os.environ.get('Q',1)))
 # ---------- tyre with modelled tread
 rub=mat('rubber',(.018,.018,.019),.72); nt=rub.node_tree; b=nt.nodes['Principled BSDF']
@@ -86,13 +88,13 @@ for s in 'RL':
     side=Matrix.Rotation(math.pi,4,'Z') if s=='R' else Matrix.Identity(4)   # outside faces outwards
     for me in RM:
         o=bpy.data.objects.new('rim'+s,me); col.objects.link(o); parts[s].append((o,side))
-        o=bpy.data.objects.new('rimB'+s,me); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,1.72,.32-m.SINK))@side
+        o=bpy.data.objects.new('rimB'+s,me); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,RY,.32-m.SINK))@side
     back=side@Matrix.Rotation(0 if s=='R' else math.pi,4,'X')
     o=bpy.data.objects.new('cal'+s,CAL); col.objects.link(o); cal[s].append((o,back))
-    o=bpy.data.objects.new('calB'+s,CAL); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,1.72,.32-m.SINK))@back
+    o=bpy.data.objects.new('calB'+s,CAL); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,RY,.32-m.SINK))@back
 for s in 'RL':
     o=bpy.data.objects.new('tyre'+s,TY); col.objects.link(o); parts[s].append((o,Matrix.Identity(4)))
-    o=bpy.data.objects.new('tyreB'+s,TY); col.objects.link(o); o.location=((-.8 if s=='R' else .8),1.72,.32-m.SINK+.0)
+    o=bpy.data.objects.new('tyreB'+s,TY); col.objects.link(o); o.location=((-.8 if s=='R' else .8),RY,.32-m.SINK+.0)
 # ---------- simple double-wishbone front suspension (illustration)
 steel=mat('steel',(.42,.44,.47),.38,1.); arm=mat('arm',(.10,.105,.115),.42,.7); spr=mat('spring',(.55,.05,.03),.35,0,Coat_Weight=.6)
 axisM=mat('axis',(1,.30,.02),.35); axisM.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.25,.01,1)
