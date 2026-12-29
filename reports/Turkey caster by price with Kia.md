@@ -1,6 +1,6 @@
 # Caster does not follow Turkish price levels
 
-**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) beats the premium BMW 3 Series E46 (5.62°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII saloon reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's four cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the saloons and hatches now on sale new in Turkey.**
+**A higher price level does not reliably mean more front caster.** In the D segment, the Mercedes C-Class W204 leads at 10.30°, but the mainstream VW Passat B8 (7.38°) beats the premium BMW 3 Series E46 (5.62°). In the C segment, all three premium cars sit high, at 6.77–7.38°. The mainstream VW Golf Mk7 matches the best of them at 7.38°, and the Honda Civic VIII saloon reaches 7.00°. The two budget cars, the Renault Megane II (5.33°) and Fiat Egea estate (4.48°), sit in the middle of the mainstream cars, not at the bottom. Kia's three cars, all mainstream, run from 4.44° (Optima) down to 2.60° (Cerato), the lowest figure in the two caster tables. Each model has one row, using the generation with the most reliable source. **That often means an older car; no reliable figure was found for the saloons and hatches now on sale new in Turkey.**
 
 ## How to read the tables
 
@@ -56,7 +56,6 @@ Fiat has no row because the only source found says the Croma was [never sold new
 | Toyota Corolla E150 saloon 1.33 | **5.83° (5°50')** | ±45' | [yes](https://tr.wikipedia.org/wiki/Toyota_Corolla) | Excerpt | Medium | [Autoklad](https://www.autoklad.ua/techinfo/31148/) |
 | Hyundai i30 GD | **5.20° (5°12')** | ±30' | [i30 yes](https://tr.wikipedia.org/wiki/Hyundai_i30), generation not confirmed | Excerpt | Medium-high | [Autoklad](https://www.autoklad.ua/techinfo/56802/) |
 | Opel Astra J 5-door | **4.55° (4°33')** | ±45' | [yes](https://tr.wikipedia.org/wiki/Opel_Astra) | Page read | High | [Opel manual copy](https://workshop-manuals.com/opel/astra-j/suspension/wheel_alignment/specifications/wheel_alignment_specifications_5-door_hatchback_68/) |
-| Kia Ceed ED (2007–13) | **4.43° (4°26')** (midpoint) | ±30' | [Ceed yes](https://www.kia.com/tr/modeller/ceed/fiyat-listesi.html), generation not confirmed | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?R=0&ModelID=103615&brand=KIA%28EUR%29) |
 | Peugeot 308 II 1.2 | **4.20° (4°12')** | ±30' | [yes](https://tr.wikipedia.org/wiki/Peugeot_308) | Excerpt | Medium | [RTA repair manual](https://fr.scribd.com/document/786176562/RTA-Revue-Technique-Automobile-Peugeot-308-T9-Phase-1-2013-2017-1-2i-110cv-130cv-PDF-FR) |
 | Ford Focus Mk2 hatch/saloon | **3.18° (3°11')** | 2°09'–4°13' | not confirmed | Page read | High | [Ford manual copy](https://workshop-manuals.com/ford/focus_2004.75_07.2004/mechanical_repairs/2_chassis/204_suspension/204-00_suspension_system_general_information/specifications/) |
 | Hyundai Elantra XD; US manual, European range agrees | **2.82° (2°49')** | ±30' | not confirmed | Page read | High | [J&L Europe](http://www.jltechno.com/en/alignment_specs.php?brand=HYUNDAI%28EUR%29&ModelName=Elantra&ModelID=101301); [manual copy](https://workshop-manuals.com/hyundai/elantra/l4-2.0l/maintenance/alignment/system_information/description_and_operation/front_wheel_alignment/page_1683/) |
@@ -86,7 +85,7 @@ These are December 2026 prices in TL for the cheapest version seen. **All come f
 
 **Putting the Megane in budget is our judgement.** It lists 23% above the Egea. On campaign prices the gap is only 10%, and the next one found, the Corolla, is 23% above the Megane. In December 2025 the [Megane](https://www.webtekno.com/aralik-2025-renault-fiyat-listesi-h208209.html) was 54% above the [Egea](https://www.webtekno.com/aralik-2025-fiat-fiyat-listesi-h208171.html), which would make it mainstream.
 
-**Kia is mainstream.** In July 2026 the cheapest [Ceed](https://www.kia.com/tr/modeller/ceed/fiyat-listesi.html) listed at 2,070,000 TL, 92% of the [Golf's 2,258,000](https://dogankabak.com.tr/2026/07/volkswagen-fiyat-listesi-temmuz-2026/). It is not in the December table. It is the CD, a newer generation than the ED with the caster figure. In July–August 2022 the Cerato ([635,900](https://www.oopscars.com/2022-kia-cerato-temmuz-fiyat-listesi-ne-oldu/), then [640,900](https://www.oopscars.com/2022-kia-cerato-agustos-fiyat-listesi/)) was about level with the Golf ([624,600](https://www.otomobilir.com/volkswagen-temmuz-2022-fiyat-listesi/), then [599,900](https://www.arabahabercisi.com/volkswagen-golf-fiyat-listesi-agustos/)), 2–7% above it, but that compares an automatic Cerato with a manual Golf. These prices also come from search excerpts. Neither Kia appears in the [November 2026 Kia Turkey list](https://www.webtekno.com/kia-kasim-2026-fiyat-listesi-h228464.html) seen.
+**Kia is mainstream.** In July–August 2022 the Cerato ([635,900](https://www.oopscars.com/2022-kia-cerato-temmuz-fiyat-listesi-ne-oldu/), then [640,900](https://www.oopscars.com/2022-kia-cerato-agustos-fiyat-listesi/)) was about level with the Golf ([624,600](https://www.otomobilir.com/volkswagen-temmuz-2022-fiyat-listesi/), then [599,900](https://www.arabahabercisi.com/volkswagen-golf-fiyat-listesi-agustos/)), 2–7% above it, but that compares an automatic Cerato with a manual Golf. These prices also come from search excerpts. The Cerato does not appear in the [November 2026 Kia Turkey list](https://www.webtekno.com/kia-kasim-2026-fiyat-listesi-h228464.html) seen.
 
 **The Egea is the cheapest car compared here, not the cheapest in Turkey.** That was the [Dacia Logan, at 1,328,000 TL](https://www.tamindir.com/haber/aralik-2026-en-ucuz-sifir-arabalar_113312/).
 
@@ -98,13 +97,13 @@ Older generations take their model name's level, also a judgement. Discontinued 
 
 ## Do caster and price level line up?
 
-**Only loosely, and only in the C segment**, where the Golf and Civic join the three premium cars near the top. The Megane II is nominally above seven of the ten mainstream cars, the Egea estate above five. In the D segment, the two premium figures are 4.7° apart, with the Passat between them. With the E90 the gap is 3.2°, but the 3 Series still does not clearly beat the Passat.
+**Only loosely, and only in the C segment**, where the Golf and Civic join the three premium cars near the top. The Megane II is nominally above six of the nine mainstream cars, the Egea estate above four. In the D segment, the two premium figures are 4.7° apart, with the Passat between them. With the E90 the gap is 3.2°, but the 3 Series still does not clearly beat the Passat.
 
 This small, mixed-age set cannot show that price causes any difference. Our rule of thumb is to ignore differences under about 0.5°, because most tolerances are ±0.5° or wider.
 
 ## What the one-row rule removed
 
-**The rule favours source quality over age**, so the Avensis T25, Mondeo Mk4 and Focus Mk2 rows are older cars than the removed T27, Mk5 and Mk3. The same applies to the 3 Series, C-Class, Sonata, Magentis, Civic, Astra, Ceed, Elantra, Cerato and Megane. The Avensis changes most: 2.90° for the kept T25 against 5.93° for the T27.
+**The rule favours source quality over age**, so the Avensis T25, Mondeo Mk4 and Focus Mk2 rows are older cars than the removed T27, Mk5 and Mk3. The same applies to the 3 Series, C-Class, Sonata, Magentis, Civic, Astra, Elantra, Cerato and Megane. The Avensis changes most: 2.90° for the kept T25 against 5.93° for the T27.
 
 | Model | Kept | Removed: caster, tolerance; confidence |
 |---|---|---|
@@ -122,7 +121,6 @@ This small, mixed-age set cannot show that price causes any difference. Our rule
 | Honda Civic | VIII saloon | IX hatch: [5.40°](https://www.autoklad.ua/techinfo/58791/), ±30'; medium<br>IX saloon: [5.32°](http://www.jltechno.com/en/alignment_specs.php?brand=HONDA%28NA%29&ModelName=Civic,USA%20&%20Canada,except%20Si&ModelID=303806), 4.82–5.82°, US data; medium<br>X saloon: [5.28°](https://honcivic.automotive-manuals.com/techinfo/html/en/civic-fc-fk/R010888.html), ±36', probably US; medium<br>XI saloon: [5.28°](https://www.civicxi.com/forum/attachments/2022-civic-wheel-alignment-pdf.225297/), ±30', probably US; medium<br>VIII hatch: [4.23°](https://www.autoklad.ua/techinfo/19242/), ±30'; medium |
 | Toyota Corolla | E150 | E120: [3.28°](http://www.jltechno.com/en/alignment_specs.php?brand=TOYOTA%28EUR%29&ModelName=Corolla,1,8i%282004-2007%29&ModelID=103139), 2.53–4.03°; medium |
 | Hyundai i30 | GD | FD: [4.43°](https://www.autoklad.ua/techinfo/25450/), 3.93–4.93°; medium-high |
-| Kia Ceed | ED | JD: [5.20°](https://www.autoklad.ua/techinfo/24030/), ±30'; medium-high |
 | Opel Astra | J | K: [4.33°](https://www.motor-talk.de/forum/technische-daten-fuer-selbstschrauber-t7071781.html?page=1), ±36', forum quote; low-medium<br>H: [3.92°](https://workshop-manuals.com/vauxhall/astra-h/f__rear_axle_and_rear_wheel_suspension/rear_axle_front_wheel_drive/specifications/wheel_alignment_values_for_astra-h/), ±45'; high |
 | Peugeot 308 | II | I estate: [5.00°](https://www.autoklad.ua/techinfo/26614/), ±30'; medium |
 | Ford Focus | Mk2 | Mk3: [4.28°](https://www.autoklad.ua/techinfo/55514/), ±1°; medium |
@@ -135,7 +133,7 @@ This small, mixed-age set cannot show that price causes any difference. Our rule
 No usable caster figure was found for these newer cars:
 
 - **Premium:** C-Class W206, 3 Series G20, A5 B10, A-Class W177, 1 Series F70 and A3 8Y.
-- **Mainstream:** Passat B9, Golf Mk8, Corolla E210, Astra L, 308 III, Ceed CD and Kia K4 (Turkish sale not confirmed). The i30 PD has only [one weak excerpt](https://www.hi30.net/hyundai_i_30_alignment-661.html).
+- **Mainstream:** Passat B9, Golf Mk8, Corolla E210, Astra L, 308 III and Kia K4 (Turkish sale not confirmed). The i30 PD has only [one weak excerpt](https://www.hi30.net/hyundai_i_30_alignment-661.html).
 - **Budget:** the current Megane Sedan and the Egea saloon.
 
 Use the tables to compare used cars; check workshop data before setting up a specific car.
