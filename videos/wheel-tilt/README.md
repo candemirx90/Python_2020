@@ -32,10 +32,10 @@ If a run is stopped, delete the `*.lock` files before starting again. Font: Inte
 | `assets/saab.glb` | SAAB 9-5 blue sedan of 1997-2001 | blendffnike | CC BY 4.0, credit required | https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f |
 | `assets/brick_red_*.jpg` | Red Brick | Rob Tuytel, Poly Haven | CC0 | https://polyhaven.com/a/red_brick |
 
-The records were made for the earlier film `mystery-scrape-realistic` and are carried over; they were not read again at the source.
+The records were made for the earlier film `mystery-scrape-realistic` and are carried over; the car's licence was read again on Sketchfab on 29 December 2026, the brick's was not.
 Changes to the car: badges and number plates removed, repainted silver, new rims, tyres and front suspension.
 Rims (`rims.py`, choose with `RIM=1` to `6`, pictures in `rim-choice.jpg`), tyres, suspension, paving, light and labels were made in code.
 
 Credit for the caption:
 
-> 3D car (modified): "SAAB 9-5 blue sedan of 1997-2001" by blendffnike, Sketchfab, CC BY 4.0 (creativecommons.org/licenses/by/4.0)
+> 3D car: "SAAB 9-5 blue sedan of 1997-2001" by blendffnike, https://sketchfab.com/3d-models/4db0bcbc183a452eb3ef692cce2fe36f, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: badges and plates removed, repainted, new rims, tyres and suspension.
