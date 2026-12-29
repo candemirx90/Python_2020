@@ -33,8 +33,8 @@ If a run is stopped, delete the `*.lock` files before starting again. Font: Inte
 | `assets/brick_red_*.jpg` | Red Brick | Rob Tuytel, Poly Haven | CC0 | https://polyhaven.com/a/red_brick |
 
 The records were made for the earlier film `mystery-scrape-realistic` and are carried over; they were not read again at the source.
-Changes to the car: badges and number plates removed, repainted silver, new tyres and front suspension.
-Tyres, suspension, paving, light and labels were made in code.
+Changes to the car: badges and number plates removed, repainted silver, new rims, tyres and front suspension.
+Rims (`rims.py`, choose with `RIM=1` to `6`, pictures in `rim-choice.jpg`), tyres, suspension, paving, light and labels were made in code.
 
 Credit for the caption:
 

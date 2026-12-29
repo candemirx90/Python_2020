@@ -50,14 +50,7 @@ parts={'R':[],'L':[]}; cal={'R':[],'L':[]}; rear=[]; body=set()
 for o in list(bpy.data.objects):
     if o.type!='MESH' or o.name.startswith(('tyre',)): continue
     n=o.name; W=o.matrix_world.copy(); o.parent=None; o.matrix_world=W
-    if n.startswith('#Wheel_Rim_B'):
-        s=n[12]; 
-        for i in range(len(o.data.materials)): o.data.materials[i]=cap if 'Logo' in n else rimM
-        c=bpy.data.objects.new('rim'+s,o.data); col.objects.link(c)
-        parts[s].append((c,Matrix.Translation((-(-.8 if s=='R' else .8),-1.72,-.32))@W)); continue
-    if n.startswith('#Wheel_Brakes_F'):
-        s=n[15]; cal[s].append((o,Matrix.Translation(-Vector(m.HUB[s]))@W)); o.data.materials[0]=black; continue
-    if n.startswith(('#Wheel_Rim_F','#Wheel_Tire','#Wheel_Spring_F','Wheel_Axis')) or 'Logo' in n or 'Number' in n or n.startswith('Sprinkler'):
+    if n.startswith(('#Wheel_Rim','#Wheel_Brakes','#Wheel_Tire','#Wheel_Spring_F','Wheel_Axis')) or 'Logo' in n or 'Number' in n or n.startswith('Sprinkler'):
         bpy.data.objects.remove(o); continue
     if n.startswith('#Wheel_Spring'): bpy.data.objects.remove(o); continue
     if n.startswith('#Wheel'): continue
@@ -98,6 +91,7 @@ def tyre():
     mid=slit(XX*9,.0014)*(ax>.0245)*(ax<.041)*.7
     ctr=slit(XX*-12+.5,.0013)*(ax<.0085)*0
     D=np.maximum(np.maximum(groove[None,:],sh),np.maximum(mid,ctr))
+    D=D*(RR>.31)[None,:]      # tread only, never the inner edge at the rim
     r=RR[None,:]-.0068*D
     V=np.stack([XX,r*np.cos(A),r*np.sin(A)],-1).reshape(-1,3)
     i=np.arange(NC)[:,None]; j=np.arange(n-1)[None,:]; i2=(i+1)%NC
@@ -109,6 +103,16 @@ def tyre():
     d=np.clip(D*.9+np.exp(-((ax-.09)/.012)**2)*.25+.10,0,1); q=me.attributes.new('dust','FLOAT','POINT'); q.data.foreach_set('value',d.ravel().astype('f4'))
     return me
 TY=tyre()
+import rims
+RM,CAL=rims.build(int(os.environ.get('RIM',1)),mat)
+for s in 'RL':
+    side=Matrix.Rotation(math.pi,4,'Z') if s=='R' else Matrix.Identity(4)   # outside faces outwards
+    for me in RM:
+        o=bpy.data.objects.new('rim'+s,me); col.objects.link(o); parts[s].append((o,side))
+        o=bpy.data.objects.new('rimB'+s,me); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,1.72,.32-m.SINK))@side
+    back=side@Matrix.Rotation(0 if s=='R' else math.pi,4,'X')
+    o=bpy.data.objects.new('cal'+s,CAL); col.objects.link(o); cal[s].append((o,back))
+    o=bpy.data.objects.new('calB'+s,CAL); col.objects.link(o); o.matrix_world=Matrix.Translation((-.8 if s=='R' else .8,1.72,.32-m.SINK))@back
 for s in 'RL':
     o=bpy.data.objects.new('tyre'+s,TY); col.objects.link(o); parts[s].append((o,Matrix.Identity(4)))
     o=bpy.data.objects.new('tyreB'+s,TY); col.objects.link(o); o.location=((-.8 if s=='R' else .8),1.72,.32-m.SINK+.0)
@@ -223,6 +227,8 @@ cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indi
 sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.resolution_percentage=int(os.environ.get('PCT',100))
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=float(os.environ.get('EV',0))
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.compression=30
+if os.environ.get('CROP'):
+    b=[float(v) for v in os.environ['CROP'].split(',')]; rr=sc.render; rr.use_border=rr.use_crop_to_border=True; rr.border_min_x,rr.border_max_x,rr.border_min_y,rr.border_max_y=b
 import time
 out=sys.argv[1]; fr=[]
 for a in sys.argv[2:]:
