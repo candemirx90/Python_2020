@@ -6,7 +6,8 @@ from mathutils import Matrix
 H=os.path.dirname(os.path.abspath(__file__))
 KX,K,TY=1.0535,1.0273,.4997          # width, length and height scale; moves the front axle to y=-.99
 RY=1.338*K+TY                        # rear axle
-PAINT={'black':((.012,.013,.015),.32,.25),'silver':((.50,.52,.545),.30,.75),'red':((.30,.012,.014),.30,.25),'blue':((.018,.065,.17),.30,.45)}
+PAINT={'black':((.012,.013,.015),.32,.25),'silver':((.50,.52,.545),.30,.75),'red':((.42,.012,.014),.30,.15),'blue':((.012,.085,.36),.30,.3),
+    'white':((.78,.78,.76),.30,0),'yellow':((.80,.42,.012),.30,0),'green':((.012,.11,.055),.30,.3),'orange':((.72,.13,.008),.30,.1),'beige':((.50,.40,.27),.30,.45)}   # colour, roughness, metal
 OFF_=('Badges','Numberplate','WheelStock','Calipers','Suspension')
 def black_gap(mat,ghosted): g=mat('gap',(.004,.004,.004),.8); ghosted(g,.3); return g
 def polish(keep,ghosted,gap,lip):
@@ -16,10 +17,20 @@ def polish(keep,ghosted,gap,lip):
         if 'Bodymat' not in o.name: continue
         me=o.data; W=np.array(o.matrix_world); V=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',V); V=np.c_[V.reshape(-1,3),np.ones(len(me.vertices))]@W.T[:,:3]
         me.materials.append(gap); E={}; key=[tuple(np.round(p,4)) for p in V]
+        F=[]
         for p in me.polygons:
-            q=list(p.vertices); P=V[q]; L=[np.linalg.norm(P[i]-P[i-1]) for i in range(len(q))]; A=np.linalg.norm(sum(np.cross(P[i]-P[0],P[i+1]-P[0]) for i in range(1,len(q)-1)))
-            if 'Body_' in o.name and A/max(L)<.0075 and max(L)>.05: p.material_index=1
-            for a,b in zip(q,q[1:]+q[:1]): k=tuple(sorted((key[a],key[b]))); E[k]=E.get(k,0)+1
+            q=list(p.vertices); P=V[q]; n=sum(np.cross(P[i]-P[0],P[i+1]-P[0]) for i in range(1,len(q)-1)); A=np.linalg.norm(n); L=[np.linalg.norm(P[i]-P[i-1]) for i in range(len(q))]
+            ks=[tuple(sorted((key[x],key[y]))) for x,y in zip(q,q[1:]+q[:1])]; F.append((n/max(A,1e-12),A/max(max(L),1e-9),ks))
+            for k in ks: E.setdefault(k,[]).append(p.index)
+        if 'Body_' in o.name:      # a gap is a V-shaped groove: two narrow faces leaning towards each other
+            C=[V[list(p.vertices)].mean(0) for p in me.polygons]; g=set()
+            for i,(n,w,ks) in enumerate(F):
+                for k in ks:
+                    for j in E[k]:
+                        if j!=i and max(w,F[j][1])<.0105 and np.linalg.norm(np.subtract(*k))>.008 and n@F[j][0]<.75 and (C[j]-C[i])@n>0: g|={i,j}
+            for _ in range(2): g|={j for i in g for k in F[i][2] for j in E[k] if F[j][1]<.0105 and F[i][0]@F[j][0]>.97}
+            for i in g: me.polygons[i].material_index=1
+        E={k:len(v) for k,v in E.items()}
         if 'Body_' in o.name or 'Bumper' in o.name: pts+=[p for e,n in E.items() if n==1 for p in e]
     Q=np.array(sorted(set(pts))); Q=Q[Q[:,0]>.8]
     for y0 in(-.99,RY):

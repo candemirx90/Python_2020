@@ -37,7 +37,7 @@ def wheel(p,t,side,al,ang_text=True,ext=.44,size=60):
     lo=c-v*m.R; hi=c+v*ext; o,h=proj(t,lo),proj(t,hi); g=proj(t,lo+np.array([0,0,m.R+ext]))
     p.line(o,g,WHITE,al,6,(20,15))
     A=lambda q:degrees(atan2(q[1]-o[1],q[0]-o[0]))
-    p.wedge(o,np.linalg.norm(g-o)*.93,A(g),A(h),ORG,al)
+    if ang_text: p.wedge(o,np.linalg.norm(g-o)*.93,A(g),A(h),ORG,al)
     p.line(o,h,ORG,al,9)
     if ang_text: p.text(((g[0]+h[0])/2,min(g[1],h[1])-size*1.05),f'{abs(cb):.0f}°',size,al,WHITE,ORG)
 def draw(t,im):
@@ -58,7 +58,7 @@ def draw(t,im):
     if c>0: p.text((W/2,235),'Turning around that axis',58,c,f=FB); p.text((W/2,335),'tilts the wheel',58,c,WHITE,ORG)
     d=float(e(t,14.1,14.6)*(1-e(t,17.8,18.2)))
     if d>0:
-        for s in 'RL': wheel(p,t,s,d,size=54,ext=.46)
+        for s in 'RL': wheel(p,t,s,d,False,ext=.46)   # no angle here: from the front it would read as the camber angle
     p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9,f=FM)
     return mix(im,p)
 def frame(D,f):
