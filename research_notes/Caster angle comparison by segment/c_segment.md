@@ -187,3 +187,12 @@ Makers specify caster at different load and height conditions, so cross-brand di
 - **Mercedes A45 AMG W176 (P84):** front caster "+7.09'", camber "-1.48'". SNIPPET ONLY; the site uses an anti-bot check, so the page was not opened. Notation ambiguous: 7.09° or 7°09' (7.15°). No caster tolerance shown. Members say the A45 has unique settings. [A-Class Club](https://www.aclassclub.co.uk/threads/wheel-alignment.4256/page-3)
 - **Not found:** ordinary W176, any W177, Tipo/Egea saloon or hatchback. The 1.83-2.83° J&L "Tipo" entries are the 1990s car.
 - **Verified by opening the page:** Astra H (5-door 3°55'/4°05'/3°50' ±45'; estate 3°20'/3°30' ±1°) and Focus Mk2 (3°11', sport 3°14', wagon 3°15', ST 3°19').
+
+## Follow-up: Renault Megane and Toyota Corolla
+
+- **Toyota, European manual RM3021RU, dated 10/2012 (PAGE READ):** caster unladen, ±0°45', max L/R 0°45'. 1ZR-FAE 5°45' (195/65R15, 205/55R16), 5°47' (225/45R17); 1AD-FTV 5°45'/5°47'; 1ND-TV 5°47'-5°48'; 1NR-FE 5°50'-5°53'; rough-road 5°27'-5°34'. Page does not name the model; Auris E180 is an inference from engines, date and wagon body, hosted on a Corolla club site. [Manual copy](https://corolla-club.ru/doc1/3d0954b9500f8677910bc14322b9844c.html)
+- **Corolla E150 saloon 1.33:** 5°50' ±0°45' standard, 5°32' rough-road. SNIPPET ONLY, site returns 503. [Autoklad](https://www.autoklad.ua/techinfo/31148/)
+- **Megane II (PAGES READ):** 5°20' ±30', max L/R 30', not adjustable; full tank and 70 kg on each front seat. Height table: 4°30' at W2-W1 94 mm, 5°06' at 75, 5°42' at 62, 6°18' at 46. [Aubito](https://aubito.ru/reno-megan-2/regulirovka-uglov-koles-reno-megan-2); [Carmanuals](https://carmanuals.ru/renault/renault-megane-2/proverka-i-regulirovka-uglov-ustanovki-koles) (same nominal, probably shared origin)
+- **Megane III 1.5 dCi:** 5°36' +0/-2°00'. SNIPPET ONLY; same on Grandtour and 1.6 Bifuel pages. [Autoklad](https://www.autoklad.ua/techinfo/371/)
+- **Rejected:** automn.ru "Megane 2" 2°40' ±1° (conflicts with two manuals, probably an older Megane); forum car at 3°31'-3°49' (measured, generation unclear); GR Corolla forum 6.6°.
+- **Not found:** Corolla E210 (Europe), ordinary Megane IV.
