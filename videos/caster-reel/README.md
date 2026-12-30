@@ -1,9 +1,10 @@
 # Caster angle reel ("This wheel isn't broken")
 
-Work in progress. 1080 x 1920, 30 frames a second, about 53 seconds, English voice.
+Finished film: `caster-reel-v1.mp4`. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, about 53 seconds, English voice.
 
 - `narr.py` holds the script and makes the voice and scene times (`ev.json`). `plan.py` holds the geometry, `shots.py` draws the new 3D shots, `film.py` adds the clip, table, labels and captions, `mix.py` makes the sound.
-- `build.sh WORKDIR` rebuilds everything; `join.sh` only joins. `build.sh` has not been run from start to finish yet.
+- `check.py FILM` looks for jumps, frozen frames, flicker and stutter.
+- `build.sh WORKDIR` rebuilds everything; `join.sh` only joins. `join.sh` made v1. `build.sh` as a whole has not been run from start to finish.
 - The car scenes come from `wheel-tilt-v5.mp4` on branch `claude/tender-thompson-6flt1j` (`videos/wheel-tilt`). The wheel tilt in it is exaggerated, except in the side view with the 10 degree label. Say so in the post.
 
 ## Sources
@@ -22,3 +23,5 @@ Work in progress. 1080 x 1920, 30 frames a second, about 53 seconds, English voi
 | Voice | Kokoro, am_fenrir | model from kokoro-onnx |
 
 Cart, swivel wheels, steering wheel, dashboard and road were made in code.
+
+Checked for v1: 1585 frames, 52.8 s, -12.2 LUFS, peak -1.0 dBFS, voice 9 dB above the music. Not checked: nobody has listened to the sound yet.

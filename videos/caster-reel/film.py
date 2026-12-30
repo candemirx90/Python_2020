@@ -17,8 +17,8 @@ def clipf(i): return cv2.imread(f'{HR}/clip/{min(608,max(0,i)):04d}.jpg')[:,:,::
 def newf(i): 
     fn=f'{HR}/N/{i:04d}.png'
     if not os.path.exists(fn) and os.environ.get('STAND'): r=[n for n in P.S if i in P.frames(n)][0]; fn=f'{HR}/stand/'+dict(cart='0605',side='0700',swing='0770',unwind='0930',speed='1015',price='1165')[r]+'.png'
-    a=cv2.imread(fn)[:,:,::-1]; return cv2.resize(a,(W,round(a.shape[0]*W/a.shape[1])),interpolation=cv2.INTER_LANCZOS4)
-clip=lambda v:clipf(round(v*30))
+    a=cv2.imread(fn)[:,:,::-1]; return cv2.resize(a,(W,H if a.shape[0]>a.shape[1] else H//2),interpolation=cv2.INTER_LANCZOS4)
+clip=lambda v:clipf(floor(v*30+.25))     # floor, not round: a half-frame offset would repeat and skip frames
 def zoom(a,z,cx=.5,cy=.5):
     if abs(z-1)<1e-4: return a
     M=np.float32([[z,0,W*cx*(1-z)],[0,z,H*cy*(1-z)]]); return cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
