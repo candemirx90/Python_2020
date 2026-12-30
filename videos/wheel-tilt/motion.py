@@ -3,18 +3,24 @@ import os
 import numpy as np
 from math import sin,cos,radians as rad,degrees as deg,asin,atan,tan
 FPS=30; T_END=19.4; N=int(T_END*FPS)
-CASTER=float(os.environ.get('CASTER',10))   # degrees. Film versions 1 and 2 used 25 (exaggerated)
+CASTER=float(os.environ.get('CASTER',10))   # degrees, true value: shown in the side view. Film versions 1 and 2 used 25 all the way
+EXAG=float(os.environ.get('EXAG',25))       # every other scene leans the axis this far, so the wheel tilts more. EXAG=10 is version 3
 INNER=40.0            # lock of the wheel on the inside of the turn
 WB,TRACK=2.71,1.40    # wheelbase / distance between the two steering axes
 OUTER=deg(atan(1/(1/tan(rad(INNER))+TRACK/WB)))   # Ackermann
 HUB={'R':np.array([-.8,-.99,.32]),'L':np.array([.8,-.99,.32])}
 OFF=.10               # steering axis sits this far inboard of the wheel centre
 R=.32; HW=.105; SINK=.006
-AX=np.array([0,sin(rad(CASTER)),cos(rad(CASTER))])   # car faces -y, so +y is backwards
+def axis(c): return np.array([0,sin(rad(c)),cos(rad(c))])
+AX=axis(CASTER)       # car faces -y, so +y is backwards
 def ease(t,a,b):
     x=np.clip((t-a)/(b-a),0,1); return x*x*x*(x*(6*x-15)+10)
 def steer(t):         # +1 = full right lock, -1 = full left lock
     return ease(t,.7,2.9)-ease(t,4.6,6.2)+ease(t,8.6,10.9)-2*ease(t,14.9,17.3)
+def caster(t):        # leans to the true angle for the side view, then further again while the camera moves on
+    return CASTER+(EXAG-CASTER)*float(1-ease(t,4.6,6.2)+ease(t,8.6,10.9))
+def at(t):            # call before corner() and piv()
+    global AX; AX=axis(caster(t))
 def ghost(t): return ease(t,4.9,6.2)*(1-ease(t,18.0,18.9))
 def angles(s):
     a=INNER if s>=0 else OUTER; b=OUTER if s>=0 else INNER
@@ -37,7 +43,7 @@ def piv(side,s):
 _A=((-.74,-1.0,.44),45,.62,4.0,1.34); _B=((-.8,-.99,.42),90,.50,4.2,1.22); _C=((-.76,-1.0,.40),42,.60,4.0,1.16); _D=((0,-1.0,.52),0,.62,6.2,2.14)
 K=[(0,*_A),(4.6,*_A),(6.4,*_B),(8.6,*_B),(10.9,*_C),(12.1,*_C),(14.2,*_D),(19.4,*_D)]
 def state(t):   # frames with the same state are the same picture
-    p,tg,w,d=cam(t); return tuple(np.round([float(steer(t)),float(ghost(t)),*p,*tg,w],6))
+    p,tg,w,d=cam(t); return tuple(np.round([float(steer(t)),float(ghost(t)),caster(t),*p,*tg,w],6))
 def source(f):  # first frame with this state inside the same hold
     while f>0 and state(f/FPS)==state((f-1)/FPS): f-=1
     return f

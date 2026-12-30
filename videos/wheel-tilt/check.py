@@ -1,7 +1,7 @@
 """Geometry check: the wheel touches the ground, tilts the right way, and the axis never moves."""
 import numpy as np, motion as m
 for f in range(0,m.N,3):
-    s=float(m.steer(f/m.FPS))
+    s=float(m.steer(f/m.FPS)); m.at(f/m.FPS)
     for k in 'RL':
         M,c,dz,cb=m.corner(k,s); assert np.allclose(M@m.AX,m.AX)
         inner=(s>0)==(k=='R')

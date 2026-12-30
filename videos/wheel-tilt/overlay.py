@@ -41,7 +41,7 @@ def wheel(p,t,side,al,ang_text=True,ext=.44,size=60):
     p.line(o,h,ORG,al,9)
     if ang_text: p.text(((g[0]+h[0])/2,min(g[1],h[1])-size*1.05),f'{abs(cb):.0f}°',size,al,WHITE,ORG)
 def draw(t,im):
-    e=m.ease; p=Pen()
+    e=m.ease; p=Pen(); m.at(t)
     # opening and front view: no lines or angles on the wheels, they would read as the camber angle
     b=float(e(t,6.3,6.8)*(1-e(t,12.2,12.7)))
     if b>0:   # steering axis: fixed line that the wheel turns around
@@ -57,7 +57,8 @@ def draw(t,im):
         p.line(vb+(lo-vb)*k,v+(h-v)*k,ORG,b,10)
     c=float(e(t,9.2,9.8)*(1-e(t,12.2,12.7)))
     if c>0: p.text((W/2,235),'Turning around that axis',58,c,f=FB); p.text((W/2,335),'tilts the wheel',58,c,WHITE,ORG)
-    if m.CASTER>12: p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9,f=FM)
+    x=min(1,(m.caster(t)-m.CASTER)/2)     # not in the side view: the angle there is true
+    if x>.02: p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9*x,f=FM)
     return mix(im,p)
 def frame(D,f):
     im=Image.open(f'{D}/{m.source(f):04d}.png').convert('RGB')

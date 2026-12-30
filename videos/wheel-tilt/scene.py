@@ -103,17 +103,16 @@ UP,LO=.165,-.155     # ball joints along the steering axis, measured from hub he
 for s in 'RL':
     o=-1. if s=='R' else 1.; a=m.AX/m.AX[2]
     pu,pl=a*UP,a*LO; w=np.array([o*(m.OFF-.035),0,0])     # relative to pivot point
-    kn[s]+=[tube('kn'+s,[pl,pl*.55+w*.45,w*.6,pu*.55+w*.45,pu],.017,arm),tube('st'+s,[w*.3,w*1.2],.036,arm),
-            tube('sa'+s,[pl*.5+w*.3,np.array([-o*.01,.13,-.06])],.011,arm)]
+    kn[s]+=[tube('kn'+s,[pl,pl*.55+w*.45,w*.6,pu*.55+w*.45,pu],.017,arm),tube('st'+s,[w*.3,w*1.2],.036,arm)]
     kn[s]+=[ball('bu'+s,pu,.023,steel),ball('bl'+s,pl,.025,steel)]
     # spring and damper, body side
     c=np.array([o*.545,-.99,0]); bot=c+[0,.0,.215]; top=c+[o*-.02,.05,.70]
     d=(top-bot)/np.linalg.norm(top-bot); u=np.cross(d,[0,1,0]); u/=np.linalg.norm(u); v=np.cross(d,u)
     tube('damp'+s,[bot,bot+(top-bot)*.55],.021,steel); tube('rod'+s,[bot,top],.010,steel); tube('mount'+s,[top-d*.012,top+d*.012],.055,arm)
     q=np.linspace(0,1,260); tube('coil'+s,[bot+(top-bot)*(.24+.70*t)+.045*(u*math.cos(2*math.pi*6.5*t)+v*math.sin(2*math.pi*6.5*t)) for t in q],.0075,spr)
-    A={}
+    A={'sa':tube('sa'+s,[(0,0,0),(1,1,1)],.011,arm)}; sa0=pl*.5+w*.3
     for nme in('u1','u2','l1','l2','tr'): A[nme]=tube(nme+s,[(0,0,0),(1,1,1)],{'u':.012,'l':.016,'t':.009}[nme[0]],arm if nme!='tr' else steel)
-    dyn.append((s,o,pu,pl,np.array([-o*.01,.13,-.06]),A))
+    dyn.append((s,o,pu,pl,np.array([-o*.01,.13,-.06]),A,sa0))
 tube('rack',[(-.36,-.85,.262),(.36,-.85,.262)],.024,arm); tube('sub',[(-.34,-1.13,.17),(.34,-1.13,.17)],.026,arm)
 tube('sub2',[(-.34,-.86,.17),(.34,-.86,.17)],.026,arm)
 for o in(-1,1): tube('sub3',[(o*.34,-1.13,.17),(o*.34,-.86,.17)],.024,arm); 
@@ -177,19 +176,19 @@ def setpts(o,pts):
 def M4(Rm,t): x=Matrix(Rm.tolist()).to_4x4(); x.translation=Vector(t); return x
 ghost_only=[o for o in col.objects if o.name.startswith(('axis',))]
 def pose(t):
-    s=float(m.steer(t)); gh=float(m.ghost(t))
+    m.at(t); s=float(m.steer(t)); gh=float(m.ghost(t))
     for v in gv: v.outputs[0].default_value=gh
     for o in inner: o.hide_render=gh>.995
     for sd in 'RL':
         Rm,c,dz,cb=m.corner(sd,s); X=M4(Rm,c)
         for o,L in parts[sd]+cal[sd]: o.matrix_world=X@L
-        K=M4(Rm,m.piv(sd,s))
+        k=m.AX[1]/m.AX[2]-math.tan(math.radians(m.CASTER)); K=M4(Rm,m.piv(sd,s))@Matrix(((1,0,0,0),(0,1,k,0),(0,0,1,0),(0,0,0,1)))   # knuckle follows the axis
         for o in kn[sd]: o.matrix_world=K@(Matrix.Translation(o.get('l0',None) or (0,0,0)))
-    for sd,o,pu,pl,pt,A in dyn:
-        Rm=m.corner(sd,s)[0]; pv=m.piv(sd,s); U,Lw,Tt=pv+Rm@pu,pv+Rm@pl,pv+Rm@pt
+    for sd,o,pu,pl,pt,A,sa0 in dyn:
+        sh=lambda p:p+[0,k*p[2],0]; pu,pl,sa0=sh(pu),sh(pl),sh(sa0); Rm=m.corner(sd,s)[0]; pv=m.piv(sd,s); U,Lw,Tt=pv+Rm@pu,pv+Rm@pl,pv+Rm@pt
         setpts(A['u1'],[U,(o*.43,-1.12,.50)]); setpts(A['u2'],[U,(o*.43,-.83,.50)]); setpts(A['l1'],[Lw,(o*.34,-1.13,.17)]); setpts(A['l2'],[Lw,(o*.34,-.86,.17)])
         T0=m.piv(sd,0)+pt; E0=np.array([o*.42,-.85,.262]); Ln=np.linalg.norm(T0-E0); y=E0[1:]-Tt[1:]
-        ex=Tt[0]-o*math.sqrt(Ln**2-y@y); setpts(A['tr'],[Tt,(ex,-.85,.262)])
+        ex=Tt[0]-o*math.sqrt(Ln**2-y@y); setpts(A['sa'],[pv+Rm@sa0,Tt]); setpts(A['tr'],[Tt,(ex,-.85,.262)])
         if sd=='R': rack.location.x=ex+.42
     for sd,o in AXO.items():
         o.location=m.piv(sd,s); k=float(m.ease(t,5.8,6.6)*(1-m.ease(t,12.2,12.8))); o.hide_render=k<.01; o.scale=(k,k,max(k,.01))

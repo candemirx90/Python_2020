@@ -9,6 +9,8 @@
 
 Version 3 (`wheel-tilt-v3.mp4`): caster 10 degrees, shown from 0 to 10 in the side view only; no lines or numbers in the opening and front views. The wheels tilt 6.4 degrees (inner) and 5.0 (outer) at full lock. No "exaggerated" note, because caster over 7 degrees is common (Wikipedia, link below).
 
+Version 4 (`wheel-tilt-v4.mp4`, what the code draws now): the side view still shows a true 10 degrees. In all other scenes the steering axis leans 25 degrees (`EXAG` in `motion.py`; `EXAG=10` gives version 3), so the wheels tilt 15.8 and 12.3 degrees; those scenes carry the "Tilt exaggerated" note. The axis changes its lean while the camera moves between scenes.
+
 ## What is real and what is not
 
 - **In versions 1 and 2 the tilt is exaggerated on purpose** (`CASTER=25`) and the film says so. With 10 degrees of caster the same model gives 6.4 degrees on the inner wheel and 5.0 on the outer one, instead of 15.8 and 12.3.
@@ -45,6 +47,6 @@ Line for the caption:
 
 > Car model: "Murphy '92 - Low poly model" by Daniel Zhabotinsky (Sketchfab), CC BY 4.0, modified.
 
-To draw version 1 again, set `CAR=own CASTER=25`; version 2 is `CASTER=25`. Its overlay had lines and degree numbers in the front view (see git history).
+To draw version 1 again, set `CAR=own CASTER=25`; version 2 is `CASTER=25` (both `EXAG=25`). Its overlay had lines and degree numbers in the front view (see git history).
 
 An earlier test used a CC BY 4.0 model of a SAAB 9-5. It is not in the film or in this folder any more.
