@@ -123,7 +123,7 @@ def deco(k,t,a):
         f0=e['follow']-.2
         if t<f0:
             g=ease(t,e['drag']+.15,e['drag']+.5)
-            if g>.05: E=pr(wx-(.13-.03*ease(t,e['moment']-.1,e['moment']+.2))*g,wy,0); p.arrow(C,E,WHITE,24); p.pill(max(255,E[0]-20),E[1]-85,'Road drags it back',48,INK,WHITE,pop(t-e['drag']-.3) if t<e['moment']-.05 else 0)
+            if g>.05: E=pr(wx-(.13-.03*ease(t,e['moment']-.1,e['moment']+.2))*g,wy,0); p.arrow(C,E,WHITE,24); p.pill(max(255,E[0]+90),max(C[1],E[1])+95,'Road drags it back',48,INK,WHITE,pop(t-e['drag']-.3) if t<e['moment']-.05 else 0)
             g=ease(t,e['moment'],e['moment']+.35)
             if g>.08: curve(p,[pr(X-.165*cos(q),y-.165*sin(q),0) for q in np.linspace(th+1.2,th+1.2-1.4*g,60)],GREEN,24)
             p.pill(560,250,'Turning moment',66,WHITE,GREEN,pop(t-e['moment']-.1))

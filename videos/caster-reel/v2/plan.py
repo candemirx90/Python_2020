@@ -12,10 +12,10 @@ DF=round((e['pull']-29.169)*30)     # frames the later shots moved since version
 def frames(n): a,b=S[n]; return range(round(a*FPS),round(b*FPS))
 # ---- swivel wheel: L = distance from pivot line to wheel centre, RW = wheel radius
 L,RW,WW=.052,.0625,.030; WB,TW=.66,.42      # cart: distance between front and rear / left and right pivots
-TH0=radians(112)                              # the wheel starts sideways, then trails
+TH0=radians(38)                               # the wheel starts pointing backward at an angle, then straightens
 def speed(n,t):
     if n=='cart': return 0.
-    a=e['drag']; return .036*ease(t,a+.05,a+.45)+.07*ease(t,e['moment']-.1,e['moment']+.6)+.17*ease(t,e['follow']-.3,e['follow']+.5)
+    a=e['drag']; return .014*ease(t,a+.05,a+.45)+.066*ease(t,e['moment']+.1,e['moment']+.9)+.20*ease(t,e['follow']-.2,e['follow']+.6)
 _T={}
 def track(n):
     """integrates the cart: position x, wheel angle th (0 = wheel exactly behind the pivot), rolling angle"""
