@@ -118,8 +118,8 @@ def bsod(p,k):
     """the 'blue-screened brain': an invented error card with a thinking brain"""
     x,y=540,420; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-y)*k)
     # the error is the thought: a blue bubble rising from a small brain that sits on the hood
-    cloud(p,*at(620,322),790*k,274*k,BLUE); dot(p,*at(380,489),15*k,BLUE,7); dot(p,*at(342,516),9*k,BLUE,6); put_brain(p,*at(248,532),144*k)
-    X,Y=at(620,328); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,88*k*Q),fill=WHITE+(255,),anchor='ms'); X,Y=at(620,386); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,40*k*Q),fill=PALE+(255,),anchor='ms')
+    cloud(p,*at(446,316),770*k,274*k,BLUE); dot(p,*at(866,374),16*k,BLUE,7); dot(p,*at(897,411),9*k,BLUE,6); put_brain(p,*at(900,520),226*k)
+    X,Y=at(446,322); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,88*k*Q),fill=WHITE+(255,),anchor='ms'); X,Y=at(446,380); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,40*k*Q),fill=PALE+(255,),anchor='ms')
 @functools.lru_cache(16)
 def brain_img(n):
     b=Image.open(HR+'/img/brain.png').convert('RGBA'); b=b.crop(b.getchannel('A').getbbox()); r=n/max(b.size); return b.resize((max(1,round(b.width*r)),max(1,round(b.height*r))),Image.LANCZOS)
