@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Pop;src:url(Poppins-Bold.ttf)}*{box-sizing:border-box}html,body{margin:0;background:#081226;overflow:hidden}
+#p{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Pop;color:#fff;background:#081226}
+#gl{position:absolute;width:2000px;height:2000px;left:-460px;top:-40px;background:radial-gradient(closest-side,#1f529b 0,#143063 45%,rgba(8,18,38,0) 100%)}
+#gr{position:absolute;inset:-120px;background-image:linear-gradient(rgba(130,185,255,.085) 2px,transparent 2px),linear-gradient(90deg,rgba(130,185,255,.085) 2px,transparent 2px);background-size:120px 120px}
+#v{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(20,48,99,.55) 15%,rgba(8,18,38,0) 60%)}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;margin:-5px;background:#9fd2ff;box-shadow:0 0 16px 5px rgba(110,185,255,.55)}
+.r{position:absolute;left:0;width:100%;text-align:center}.g{width:230px;height:230px;margin:10px auto;border-radius:62px;position:relative;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -30px 50px rgba(0,0,0,.14),0 24px 44px rgba(0,0,0,.45);overflow:hidden}
+.g svg{width:142px;height:142px;color:#fff;filter:drop-shadow(0 5px 8px rgba(0,0,0,.28));overflow:visible}.sh{position:absolute;top:-60px;width:80px;height:360px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:rotate(22deg)}
+.t{font-size:100px;line-height:1.1;margin-top:12px;text-shadow:0 6px 18px rgba(0,0,0,.5)}#q{position:absolute;left:350px;top:750px;width:380px;height:380px;border-radius:104px;margin:0;background:linear-gradient(150deg,#5a8bff,#5b35e0)}#q svg{width:260px;height:260px}#plus{transform-box:fill-box;transform-origin:center}.st{position:absolute;left:0;top:0;width:210px;height:210px;margin:-105px;display:flex;align-items:center;justify-content:center;visibility:hidden}
+.st.a{border-radius:56px;border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -26px 44px rgba(0,0,0,.14),0 20px 38px rgba(0,0,0,.45);overflow:hidden}
+.st svg{width:134px;height:134px;color:#fff;filter:drop-shadow(0 5px 8px rgba(0,0,0,.28))}.st.c svg{width:200px;height:200px;filter:drop-shadow(0 0 22px rgba(110,185,255,.75))}
+.st.b img{width:262px;height:262px;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}</style>
+<div id=p><div id=gl></div><div id=gr></div><div id=ds></div><div id=v></div><div id=ss></div><div class=g id=q></div></div><script>
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},out=u=>1-Math.pow(1-cl(u),3),back=u=>{u=cl(u);const k=1.6;return 1+(k+1)*Math.pow(u-1,3)+k*Math.pow(u-1,2)};
+const R=[[1.85,330,'#4cc3ff,#1b62ff','f','Follow for more'],[4.97,745,'#ffd54a,#ff8f1f','s','Save it'],[5.42,1160,'#ff7b8b,#e6266f','h','Share with friends']];let E=[],D=[],Z=[];
+(async()=>{const I=await(await fetch('i3.json')).json();$('#q').innerHTML=I.g+'<div class=sh></div>';
+ for(const[t,y,c,k,x]of R){const d=document.createElement('div');d.className='r';d.style.top=y+'px';d.innerHTML=`<div class=g style="background:linear-gradient(150deg,${c})">${I[k]}<div class=sh></div></div><div class=t>${x}</div>`;$('#p').append(d);E.push({t,k,d,g:d.querySelector('.g'),s:d.querySelector('svg'),h:d.querySelector('.sh'),x:d.querySelector('.t')})}
+ let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9;i++){const e=document.createElement('div');e.className='dot';$('#ds').append(e);D.push({e,v:i%2,l:Math.floor(r()*(i%2?9:16))*120,o:r()*2200,w:(150+r()*140)*(r()<.5?-1:1)})}
+ const K=new URLSearchParams(location.search).get('st')||window.ST_||'2';
+ const FL=[['atom','#37d0b5,#0f8a86'],['dna','#ff8a9a,#d8347a'],['rocket-launch','#ffb545,#f0652a'],['cpu','#4cc3ff,#1b62ff'],['robot','#9a86ff,#5a35d8'],['compass-tool','#ffd54a,#ff8f1f'],['pi-b','#7be07a,#1f9d55'],['flask','#4fd6ff,#1487c9']],N3=['microscope','dna','satellite','robot','tools','nut','triangle','abacus'];
+ const w_=K=='2'?-28:0,P=[[270+w_,500],[540,415],[810-w_,500],[915,940],[810-w_,1385],[540,1470],[270+w_,1385],[165,940]],O=K=='2'?[0,2,1,3,4,6,5,7].map(i=>N3[i]):FL;
+ for(let i=0;i<8;i++){const d=document.createElement('div');d.className='st '+' abc'[K];if(K=='2'){d.innerHTML=`<img src="n3/${O[i]}.png">`;await d.firstChild.decode()}else{const[n,c]=O[i];d.innerHTML=await(await fetch(`ph/${n}.svg`)).text();if(K=='1')d.style.background=`linear-gradient(150deg,${c})`}$('#ss').append(d);Z.push({d,p:P[i],i})}
+ await document.fonts.load('100px Pop');window.ready=1})();
+window.set=t=>{$('#gl').style.transform=`scale(${1+.05*Math.sin(t*1.3)})`;
+ for(const d of D){const m=(((d.o+d.w*t)%2200)+2200)%2200-120;d.e.style.left=(d.v?d.l+1:m)+'px';d.e.style.top=(d.v?m:d.l+1)+'px'}
+ const q=$('#q'),o=ez((t-1.55)/.28),i=back((t-.02)/.42);q.style.transform=`scale(${Math.max(.001,i*(1-o))})`;q.style.opacity=(1-o)*cl(t/.08+.3);q.children[0].style.transform=`rotate(${t*75}deg)`;q.children[1].style.left=-160+700*ez((t-.55)/.6)+'px';
+ for(const z of Z){const k=t-.16-z.i*.045,a=back(k/.36),x=ez((t-1.5)/.28);z.d.style.visibility=k<0||x>=1?'hidden':'visible';if(k<0)continue;const f=a*(1-x),X=540+(z.p[0]-540)*f,Y=940+(z.p[1]-940)*f+7*Math.sin(t*3+z.i*1.7);z.d.style.transform=`translate(${X}px,${Y}px) rotate(${(1-Math.min(1,a))*-50+4*Math.sin(t*2.4+z.i*2.1)}deg) scale(${Math.max(.001,(.25+.75*a)*(1-x))})`;z.d.style.opacity=cl(k/.08+.2)}
+ for(const e of E){const k=t-e.t;e.d.style.visibility=k<0?'hidden':'visible';if(k<0)continue;e.g.style.transform=`scale(${.4+.6*back(k/.34)})`;e.g.style.opacity=cl(k/.1+.2);e.h.style.left=-140+460*ez((k-.3)/.5)+'px';const u=out((k-.04)/.28);e.x.style.opacity=u;e.x.style.transform=`translateY(${30*(1-u)}px)`;
+  const w=(a,d)=>{const z=cl((k-a)/d);return Math.sin(z*Math.PI)};
+  if(e.k=='f')$('#plus').style.transform=`scale(${1+.45*w(.45,.35)})`;
+  if(e.k=='s'){const z=cl((k-.1)/.4);e.s.style.transform=`translateY(${-170*(1-back(z))}px)`}
+  if(e.k=='h'){const z=(k-.45)/.7;let x=0,y=0;if(z>0&&z<1){if(z<.45){const m=ez(z/.45);x=230*m;y=-230*m}else{const m=out((z-.45)/.55);x=-230*(1-m);y=230*(1-m)}}e.s.style.transform=`translate(${x}px,${y}px)`}}}
+</script>
