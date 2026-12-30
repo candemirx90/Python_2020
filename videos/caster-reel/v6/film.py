@@ -103,12 +103,28 @@ def table(a,t):
     yb=y0+190+5*156; d.line(q(x0+46,yb,x1-46,yb),fill=(226,229,233,255),width=3*Q)
     for j,s in enumerate(('Tolerance ±0.5° to ±1.0°, none given for the BMW. Standard suspension','not confirmed for the Mercedes, BMW and Opel. Different car sizes.','Sources: J&L alignment data, BMW training document, Autoklad.')): T(x0+46,yb+48+j*38,s,IM,26,(92,99,112))
     return p.on(a)
+def cloud(p,cx,cy,w,h,fill,line=9):
+    """thought bubble drawn from circles: first all outlines, then all fills"""
+    n=9; r=h*.27; C=[(cx+(w/2-r)*cos(a),cy+(h/2-r)*sin(a),r*(1.0+.13*sin(3*a+.6))) for a in np.linspace(0,2*pi,n,endpoint=False)]; p.used=True
+    for g,c in((line,INK+(255,)),(0,fill+(255,))):
+        for x,y,q in C: p.d.ellipse([(x-q-g)*Q,(y-q-g)*Q,(x+q+g)*Q,(y+q+g)*Q],fill=c)
+    p.d.ellipse([(cx-w/2+r*.7)*Q,(cy-h/2+r*.6)*Q,(cx+w/2-r*.7)*Q,(cy+h/2-r*.6)*Q],fill=fill+(255,))
+def dot(p,x,y,r,fill,line=8):
+    p.d.ellipse([(x-r-line)*Q,(y-r-line)*Q,(x+r+line)*Q,(y+r+line)*Q],fill=INK+(255,)); p.d.ellipse([(x-r)*Q,(y-r)*Q,(x+r)*Q,(y+r)*Q],fill=fill+(255,))
+def put_brain(p,x,y,n):
+    b=brain_img(max(2,int(n*Q))); p.im.alpha_composite(b,(int(x*Q-b.width/2),int(y*Q-b.height/2)))     # Noto Emoji 3D brain
+BLUE=(24,92,214); PALE=(205,224,255)
 def bsod(p,k):
-    """the 'blue-screened brain': an invented error card"""
-    x,y,w,h=540,420,820*k,440*k; d=p.d; p.used=True; q=lambda *v:[c*Q for c in v]
-    d.rounded_rectangle(q(x-w/2-8,y-h/2-8,x+w/2+8,y+h/2+8),radius=int(40*k*Q),fill=INK+(255,)); d.rounded_rectangle(q(x-w/2,y-h/2,x+w/2,y+h/2),radius=int(34*k*Q),fill=(24,92,214,255))
-    X=x-w/2+52*k; d.text((X*Q,(y-h/2+130*k)*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); d.text((X*Q,(y-h/2+202*k)*Q),'Your brain has stopped.',font=F(IM,44*k*Q),fill=(205,224,255,255),anchor='ls')
-    b=brain_img(max(2,int(236*k*Q))); p.im.alpha_composite(b,(int((x+w/2-148*k)*Q-b.width/2),int((y+h/2-132*k)*Q-b.height/2)))     # Noto Emoji 3D brain
+    """the 'blue-screened brain': an invented error card with a thinking brain"""
+    x,y=540,420; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-y)*k)
+    if os.environ.get('CARD')=='B':      # the error is the thought: a blue bubble rising from the brain
+        cloud(p,*at(575,365),880*k,440*k,BLUE); dot(p,*at(262,628),30*k,BLUE); dot(p,*at(212,694),18*k,BLUE); put_brain(p,*at(150,800),215*k)
+        X,Y=at(292,372); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); X,Y=at(294,440); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,46*k*Q),fill=PALE+(255,),anchor='ls'); return
+    w,h=820*k,440*k; q=lambda *v:[c*Q for c in v]
+    d.rounded_rectangle(q(x-w/2-8,y-h/2-8,x+w/2+8,y+h/2+8),radius=int(40*k*Q),fill=INK+(255,)); d.rounded_rectangle(q(x-w/2,y-h/2,x+w/2,y+h/2),radius=int(34*k*Q),fill=BLUE+(255,))
+    X=x-w/2+52*k; d.text((X*Q,(y-h/2+130*k)*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); d.text((X*Q,(y-h/2+202*k)*Q),'Your brain has stopped.',font=F(IM,44*k*Q),fill=PALE+(255,),anchor='ls')
+    put_brain(p,*at(400,548),190*k); dot(p,*at(524,520),10*k,WHITE,6); dot(p,*at(562,496),16*k,WHITE,6); cloud(p,*at(738,506),290*k,176*k,WHITE,7)
+    X,Y=at(738,508); d.text((X*Q,Y*Q),'?!',font=F(POP,104*k*Q),fill=RED+(255,),anchor='mm')
 @functools.lru_cache(16)
 def brain_img(n):
     b=Image.open(HR+'/img/brain.png').convert('RGBA'); b=b.crop(b.getchannel('A').getbbox()); r=n/max(b.size); return b.resize((max(1,round(b.width*r)),max(1,round(b.height*r))),Image.LANCZOS)
