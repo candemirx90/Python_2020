@@ -116,7 +116,7 @@ def put_brain(p,x,y,n):
 BLUE=(0,12,172); PALE=(205,224,255)
 def bsod(p,k):
     """the 'blue-screened brain': an invented error card with a thinking brain"""
-    x,y=540,420; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-y)*k)
+    x,y=540,340; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-420)*k)     # positions inside the card are written for a centre at y 420
     if os.environ.get('CARD')=='B':      # the error is the thought: a blue bubble rising from the brain
         cloud(p,*at(575,365),880*k,440*k,BLUE); dot(p,*at(262,628),30*k,BLUE); dot(p,*at(212,694),18*k,BLUE); put_brain(p,*at(150,800),215*k)
         X,Y=at(292,372); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); X,Y=at(294,440); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,46*k*Q),fill=PALE+(255,),anchor='ls'); return
