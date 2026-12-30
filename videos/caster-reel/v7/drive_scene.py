@@ -226,31 +226,41 @@ for o in list(col.objects):
     if o.name.split('.')[0] in('pavers','sand','wall','cop'): o.parent=road
 from math import pi
 import time
-def drivepose(t,moving):
-    pose(drive.vtoo(t)); st=drive.state(t); road.matrix_world=Matrix(drive.world(t).tolist()) if moving else Matrix.Identity(4)
-    if moving:
-        s=float(m.steer(drive.vtoo(t)))
-        for sd,a in(('R',st[3]),('L',st[4])):
-            Rm,c,dz,cb=m.corner(sd,s); X=M4(Rm,c)
-            for o,L in parts[sd]: o.matrix_world=X@Matrix.Rotation(a%(2*pi),4,'X')@L
-wh=set(o for o,_ in parts['R']+cal['R'])
-def shot(fn): sc.render.filepath=fn; bpy.ops.render.render(write_still=True)
+def drivepose(t):
+    pose(drive.idx(t)/30); st=drive.state(t); road.matrix_world=Matrix(drive.world(t).tolist()); s=drive.steer(t,drive.name(t))
+    for sd,a in(('R',st[3]),('L',st[4])):
+        Rm,c,dz,cb=m.corner(sd,s); X=M4(Rm,c)
+        for o,L in parts[sd]: o.matrix_world=X@Matrix.Rotation(a%(2*pi),4,'X')@L
+wh=set(o for o,_ in parts['R']+cal['R']); rr=sc.render
+def shot(fn,pct,spp,box=None,alpha=False):
+    rr.resolution_percentage=pct; cy.samples=spp; rr.use_border=box is not None; rr.use_crop_to_border=False
+    if box: rr.border_min_x,rr.border_max_x,rr.border_min_y,rr.border_max_y=box
+    rr.film_transparent=alpha; rr.image_settings.color_mode='RGBA' if alpha else 'RGB'; rr.filepath=fn; bpy.ops.render.render(write_still=True)
+# job names: m + film frame = driving (x, y = 'too' or 'unwind' running on past its end); with a clip frame number: S standing, W wheel mask, N/O new/old spring alone, A/B/E whole scene with old/new/no spring (spring area only), a/b/e the strip with the far spring
 out=sys.argv[1]
 for a in sys.argv[2:]:
-    k,f=a[0],int(a[1:]); fn=f'{out}/{a}.png'          # m = moving, s = standing (to compare with the clip), w = only the wheel, as a mask
+    k,f=a[0],int(a[1:]); drive.FORCE={'x':'too','y':'unwind'}.get(k); fn=f'{out}/{a}.png'; tmp=f'{out}/tmp_{a}.png'
     if os.path.exists(fn): continue
     t0=time.time()
-    if k in'AB': road.matrix_world=Matrix.Identity(4); pose(f/30); lean(k=='B')          # side view, clip frame number: old and new spring
-    else: drivepose(f/30,k=='m'); lean(k in'mn')
-    if k in'no':          # only the spring and damper of the right wheel, old or new place
+    if k in'mxy': drivepose(f/30)
+    else: road.matrix_world=Matrix.Identity(4); pose(f/30)
+    lean(k in'mxyNBb')
+    if k in'mxy': shot(tmp,67,10,(0,1,1-1540/1920,1-540/1920) if drive.name(f/30)=='unwind' else None)
+    elif k=='S': shot(tmp,50,8,(.15,1,.28,.68) if f!=90 else None)
+    elif k in'ABab': shot(tmp,67,10,(drive.springbox if k in'AB' else drive.farbox)(f/30))
+    elif k in'Ee':
+        so=[o for v in springs.values() for o in v]
+        for o in so: o.hide_render=True
+        shot(tmp,67,10,(drive.springbox if k=='E' else drive.farbox)(f/30))
+        for o in so: o.hide_render=False
+    elif k in'NO':
         keep={o:o.visible_camera for o in col.objects}
         for o in col.objects: o.visible_camera=o in springs['R']
-        sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; shot(fn+'.tmp.png'); sc.render.film_transparent=False; sc.render.image_settings.color_mode='RGB'
+        shot(tmp,67,24,None,True)
         for o,v in keep.items(): o.visible_camera=v
-    elif k=='w':
+    else:
         keep={o:o.hide_render for o in col.objects}
         for o in col.objects: o.hide_render=o not in wh and o.type not in('LIGHT','CAMERA')
-        sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; n=cy.samples; cy.samples=6; shot(fn+'.tmp.png'); cy.samples=n; sc.render.film_transparent=False; sc.render.image_settings.color_mode='RGB'
+        shot(tmp,67,5,(.15,.75,.28,.68),True)
         for o,v in keep.items(): o.hide_render=v
-    else: shot(fn+'.tmp.png')
-    os.rename(fn+'.tmp.png',fn); print('FRAME',a,round(time.time()-t0,1),flush=True)
+    os.rename(tmp,fn); print('FRAME',a,round(time.time()-t0,1),flush=True)
