@@ -105,11 +105,9 @@ def table(a,t):
     return p.on(a)
 def bsod(p,k):
     """the 'blue-screened brain': an invented error card"""
-    x,y,w,h=540,410,800*k,430*k; d=p.d; p.used=True; q=lambda *v:[c*Q for c in v]
+    x,y,w,h=540,420,840*k,300*k; d=p.d; p.used=True; q=lambda *v:[c*Q for c in v]
     d.rounded_rectangle(q(x-w/2-8,y-h/2-8,x+w/2+8,y+h/2+8),radius=int(40*k*Q),fill=INK+(255,)); d.rounded_rectangle(q(x-w/2,y-h/2,x+w/2,y+h/2),radius=int(34*k*Q),fill=(24,92,214,255))
-    X=x-w/2+56*k; d.text((X*Q,(y-h/2+40*k)*Q),':(',font=F(IS,118*k*Q),fill=WHITE+(255,))
-    if os.environ.get('CARD')=='B': d.text((X*Q,(y+0*k)*Q),'ERROR 404',font=F(IB,100*k*Q),fill=WHITE+(255,)); d.text((X*Q,(y+128*k)*Q),'Your brain has stopped.',font=F(IM,42*k*Q),fill=(205,224,255,255))
-    else: d.text((X*Q,(y+20*k)*Q),'ERROR 404',font=F(IB,126*k*Q),fill=WHITE+(255,))
+    d.text((x*Q,y*Q),'ERROR 404',font=F(IB,132*k*Q),fill=WHITE+(255,),anchor='mm')
 def deco(k,t,a):
     p=Pen()
     if k=='open':
