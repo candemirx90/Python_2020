@@ -117,14 +117,9 @@ BLUE=(24,92,214); PALE=(205,224,255)
 def bsod(p,k):
     """the 'blue-screened brain': an invented error card with a thinking brain"""
     x,y=540,420; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-y)*k)
-    if os.environ.get('CARD')=='B':      # the error is the thought: a blue bubble rising from the brain
-        cloud(p,*at(575,365),880*k,440*k,BLUE); dot(p,*at(262,628),30*k,BLUE); dot(p,*at(212,694),18*k,BLUE); put_brain(p,*at(150,800),215*k)
-        X,Y=at(292,372); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); X,Y=at(294,440); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,46*k*Q),fill=PALE+(255,),anchor='ls'); return
-    w,h=820*k,440*k; q=lambda *v:[c*Q for c in v]
-    d.rounded_rectangle(q(x-w/2-8,y-h/2-8,x+w/2+8,y+h/2+8),radius=int(40*k*Q),fill=INK+(255,)); d.rounded_rectangle(q(x-w/2,y-h/2,x+w/2,y+h/2),radius=int(34*k*Q),fill=BLUE+(255,))
-    X=x-w/2+52*k; d.text((X*Q,(y-h/2+130*k)*Q),'ERROR 404',font=F(IB,104*k*Q),fill=WHITE+(255,),anchor='ls'); d.text((X*Q,(y-h/2+202*k)*Q),'Your brain has stopped.',font=F(IM,44*k*Q),fill=PALE+(255,),anchor='ls')
-    put_brain(p,*at(400,548),190*k); dot(p,*at(524,520),10*k,WHITE,6); dot(p,*at(562,496),16*k,WHITE,6); cloud(p,*at(738,506),290*k,176*k,WHITE,7)
-    X,Y=at(738,508); d.text((X*Q,Y*Q),'?!',font=F(POP,104*k*Q),fill=RED+(255,),anchor='mm')
+    # the error is the thought: a blue bubble rising from a small brain that sits on the hood
+    cloud(p,*at(620,322),790*k,274*k,BLUE); dot(p,*at(380,489),15*k,BLUE,7); dot(p,*at(342,516),9*k,BLUE,6); put_brain(p,*at(248,532),144*k)
+    X,Y=at(620,328); d.text((X*Q,Y*Q),'ERROR 404',font=F(IB,88*k*Q),fill=WHITE+(255,),anchor='ms'); X,Y=at(620,386); d.text((X*Q,Y*Q),'Your brain has stopped.',font=F(IM,40*k*Q),fill=PALE+(255,),anchor='ms')
 @functools.lru_cache(16)
 def brain_img(n):
     b=Image.open(HR+'/img/brain.png').convert('RGBA'); b=b.crop(b.getchannel('A').getbbox()); r=n/max(b.size); return b.resize((max(1,round(b.width*r)),max(1,round(b.height*r))),Image.LANCZOS)
