@@ -8,7 +8,7 @@ State on 28 December 2026. Read "Where things stand" and "How the owner wants to
 
 | Reel | State |
 |---|---|
-| 1. The Mystery Scrape | **Finished: version 20.** `videos/mystery-scrape-realistic/mystery-scrape-realistic-v20.mp4`. It was delivered with its caption and pinned comment. Nobody has said yet whether it is posted. |
+| 1. The Mystery Scrape | **Finished: version 21** (new cars). `videos/mystery-scrape-realistic/mystery-scrape-realistic-v21.mp4`. It was delivered with its caption and pinned comment. Nobody has said yet whether it is posted. |
 | 2. Wheel angle comparison (Mercedes, BMW, VW, Opel and others) | **Not started.** Waiting for two answers from the owner, see "Next reel". |
 
 All work is on the branch `claude/exciting-goldberg-q6akrv`. The project is **public**: never save private details, passwords or files that may not be passed on.
@@ -47,7 +47,7 @@ Be honest about limits: Claude can measure sound but can't hear it. Say so, and 
 | Weather | Sunny and dry. **No puddles, no rain, no haze at the end of the street.** |
 | Street | Two separate streets, gaps between the buildings, a road running to the horizon under a blue sky. The man walks only on the right pavement. |
 | Obstacle | Two stone gateposts joined to a wall. No bollards, no van. |
-| Cars | The first car is beige (not yellow). |
+| Cars | Murphy '92 is the beige main car that hits the gatepost (not yellow) and the red parked car. The project's own unbranded car is the blue and the beige parked car. Keep these colours. |
 | Man and dog | The man has a face with feelings, visible arms and long trousers. The dog is a beagle, lying down while it is dragged. |
 | Cover | A wide view with the whole car, "ACKERMANN STEERING EXPLAINED" at the top, sparks and a metal star behind "CRUNCH!". The line "back wheels can't steer" was removed. |
 | Captions | Low, away from the man's face and the dog. |
@@ -65,16 +65,16 @@ Be honest about limits: Claude can measure sound but can't hear it. Say so, and 
 cd videos/mystery-scrape-realistic
 bash build/setup.sh /path/to/work                 # about 10 seconds
 cd /path/to/work/film10
-../venv/bin/python pieces.py <full path to v20.mp4>   # cuts v20 into 60 story pieces and 3 closing pieces
+../venv/bin/python pieces.py <full path to v21.mp4>   # cuts v21 into 60 story pieces and 3 closing pieces
 ```
 
 **To change a story scene**
-1. Edit `mk10.py` (or `extra.js`, `post.js`), then run `../venv/bin/python mk10.py`. **Never edit `scene.js` by hand**: `mk10.py` writes it from `../film9/scene.js`. Text, labels and captions on top of the picture are in `render.py`.
+1. Edit `mk10.py` (or `extra.js`, `post.js`), then run `../venv/bin/python mk10.py && ../venv/bin/python mk11.py` (always both, in this order; `mk11.py` puts in the cars). **Never edit `scene.js` by hand**: `mk10.py` writes it from `../film9/scene.js`. Text, labels and captions on top of the picture are in `render.py`.
 2. Draw one test frame and look at it:
    `python3 -m http.server 8123 --bind 127.0.0.1 &` then `../venv/bin/python render.py 1130 1131 test 1`. This writes `q1130.jpg`. Stop the server afterwards.
 3. Find the pieces that hold the scene. Piece i starts at frame `2457*i/60`, rounded down. **Move** those `b_<start>.mp4` files to `old/`; don't delete them.
 4. Run `bash redraw.sh` in the background. It draws only the missing pieces, four at a time.
-5. `../venv/bin/python join.py final/mystery-scrape-realistic-v21.mp4`
+5. `../venv/bin/python join.py final/mystery-scrape-realistic-v22.mp4`
 6. `../venv/bin/python check.py final/<new>.mp4 <old>.mp4`, then look at stills from the changed scene.
 
 **To change the closing scene**, edit `../stem/outro4.html`. In `../stem`, run `r4.py PORT o4_N.mp4 START END` for frames 0-81, 81-162 and 162-243, each on its own port, and wait for all three. For a quick look, `r4.py PORT test 0.5 1.0` writes `t4.jpg` (give an even number of times, in seconds). Then join. The story pieces stay as they are.
@@ -95,9 +95,10 @@ cd /path/to/work/film10
 
 This is a plain reading of the licences, not legal advice. The full reports are in `reports/`, their notes in `research_notes/`.
 
-| Used in version 20 | Licence | Credit |
+| Used in version 21 | Licence | Credit |
 |---|---|---|
-| Two cars, stone pillar, street lamp (Sketchfab) | CC BY 4.0 | **Required**: caption and pinned comment |
+| Murphy '92 car, stone pillar, street lamp (Sketchfab) | CC BY 4.0 | **Required**: caption and pinned comment |
+| Unbranded car (made in code for this project) | Own work | None |
 | Eight 3D STEM objects (Google Noto Emoji 3D) | SIL OFL 1.1 or Apache 2.0. Google hasn't said which one covers these pictures; both allow commercial use. | In the caption, as a precaution |
 | Man and beagle (Microsoft Rocketbox) | MIT | Not in the film; keep the licence files |
 | Phosphor icons | MIT | Not in the film; keep the licence file |
@@ -107,7 +108,7 @@ This is a plain reading of the licences, not legal advice. The full reports are 
 
 Before using anything new: read its licence at the source, save the link, maker, licence and date, and write down what you couldn't open. Files marked NC (non-commercial) or "editorial only" are out.
 
-### Caption for version 20
+### Caption for version 21
 
 ```
 Why do so many cars have a scrape right by the back wheel? 🚗💥
@@ -128,7 +129,7 @@ Send this to the friend who does. 😅
 
 #CarTips #DrivingTips #LearnToDrive #AckermannSteering #CarsOfInstagram
 
-3D models (modified), from Sketchfab, CC BY 4.0: cars by blendffnike and Barbo, stone pillar by jayanam, street lamp by pgonarg.
+3D models (modified), from Sketchfab, CC BY 4.0: Murphy '92 car by DanielZhabotinsky, stone pillar by jayanam, street lamp by pgonarg.
 Licence: creativecommons.org/licenses/by/4.0
 Full titles, links and changes: pinned comment
 3D icons: Noto Emoji, © Google, github.com/googlefonts/noto-emoji (SIL OFL 1.1 / Apache 2.0)
@@ -139,11 +140,8 @@ Full titles, links and changes: pinned comment
 ```
 3D model credits. All from Sketchfab, CC BY 4.0 (creativecommons.org/licenses/by/4.0). Links start with sketchfab.com/3d-models/
 
-blendffnike
-SAAB 9-5 blue sedan of 1997-2001: 4db0bcbc183a452eb3ef692cce2fe36f
-
-Barbo
-Oldsmobile Cutlass Supreme Sedan '71: 78f76d386a4341b0b71745bdc50fd5ab
+DanielZhabotinsky
+Murphy '92 - Low poly model: bae7fbb58bc04de1ab2d62cd056a4652
 
 jayanam
 Stone Pillar: d82c30f897914892a645c8bdd6e68b8e
@@ -151,7 +149,7 @@ Stone Pillar: d82c30f897914892a645c8bdd6e68b8e
 pgonarg
 Victorian street lamp: 4a53d586dadb499bb785daf868566667
 
-Changes: badges, number plates and tyre lettering removed; some cars repainted and scraped; sizes, colours and poses adjusted. The makers do not endorse this film.
+Changes: car badges, number plates and tyre lettering removed, car repainted and scraped; sizes, colours and poses adjusted. The makers do not endorse this film.
 ```
 
 When posting: use the first frame as the cover, pin the comment straight away and leave it up, and turn on Instagram's AI label because the voice is computer-made.

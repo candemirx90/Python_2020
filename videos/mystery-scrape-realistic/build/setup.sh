@@ -9,6 +9,7 @@ cp "$R/build/scene-v15.js" "$W/film9/scene.js"
 for f in "$R"/*; do case "$f" in *.mp4|*/build|*/techniques|*/outro|*/m|*/anim) ;; *) cp -r "$f" "$F/";; esac; done
 cp -r "$R/../mystery-scrape-sedan/m" "$R/../mystery-scrape-sedan/anim" "$F/"
 cp "$R"/techniques/*.{py,js} "$R"/build/*.{py,sh} "$F/"
+cp "$R"/techniques/new-cars/{mk11,tyre}.py "$F/"; cp "$R"/techniques/new-cars/{murphy,own}.glb "$F/a/"   # the cars since version 21
 cp -r "$R/outro/." "$W/stem/"
 curl -sfL https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf -o "$W/tts/Poppins-Bold.ttf"
 cp "$W/tts/Poppins-Bold.ttf" "$W/stem/"
@@ -18,4 +19,4 @@ ffmpeg -v error -y -i "$R/outro/sound-v16.flac" -c:a pcm_s16le "$W/crunchsnd/mix
 (python3 -m venv "$W/venv" && "$W/venv/bin/pip" -q install playwright==1.63.0 numpy opencv-python-headless pillow soundfile) &
 wait
 echo "Ready: $F"
-echo "Next: ../venv/bin/python pieces.py $R/mystery-scrape-realistic-v20.mp4   (cuts the finished film into pieces, about 2 minutes)"
+echo "Next: ../venv/bin/python pieces.py $R/mystery-scrape-realistic-v21.mp4   (cuts the finished film into pieces, about 2 minutes)"
