@@ -2,7 +2,7 @@
 import os
 import numpy as np
 from math import sin,cos,radians as rad,degrees as deg,asin,atan,tan
-FPS=30; T_END=19.4; N=int(T_END*FPS)
+FPS=30; SHIFT=.9; T_END=19.4+SHIFT; N=round(T_END*FPS)   # from version 5 on, everything after the opening comes SHIFT seconds later
 CASTER=float(os.environ.get('CASTER',10))   # degrees, true value: shown in the side view. Film versions 1 and 2 used 25 all the way
 EXAG=float(os.environ.get('EXAG',25))       # every other scene leans the axis this far, so the wheel tilts more. EXAG=10 is version 3
 INNER=40.0            # lock of the wheel on the inside of the turn
@@ -16,12 +16,12 @@ AX=axis(CASTER)       # car faces -y, so +y is backwards
 def ease(t,a,b):
     x=np.clip((t-a)/(b-a),0,1); return x*x*x*(x*(6*x-15)+10)
 def steer(t):         # +1 = full right lock, -1 = full left lock
-    return ease(t,.7,2.9)-ease(t,4.6,6.2)+ease(t,8.6,10.9)-2*ease(t,14.9,17.3)
+    u=t-SHIFT; return ease(t,.7,2.9)-ease(t,3.2,5.4)+ease(u,8.6,10.9)-2*ease(u,14.9,17.3)   # straight again before the camera leaves (5.5 s)
 def caster(t):        # leans to the true angle for the side view, then further again while the camera moves on
-    return CASTER+(EXAG-CASTER)*float(1-ease(t,4.6,6.2)+ease(t,8.6,10.9))
+    return CASTER+(EXAG-CASTER)*float(1-ease(t,5.4,5.8)+ease(t-SHIFT,8.6,10.9))
 def at(t):            # call before corner() and piv()
     global AX; AX=axis(caster(t))
-def ghost(t): return ease(t,4.9,6.2)*(1-ease(t,18.0,18.9))
+def ghost(t): u=t-SHIFT; return ease(u,4.9,6.2)*(1-ease(u,18.0,18.9))
 def angles(s):
     a=INNER if s>=0 else OUTER; b=OUTER if s>=0 else INNER
     return {'R':a*s,'L':b*s}         # degrees to the right
@@ -48,6 +48,7 @@ def source(f):  # first frame with this state inside the same hold
     while f>0 and state(f/FPS)==state((f-1)/FPS): f-=1
     return f
 def cam(t):
+    t=max(0,t-SHIFT)
     for a,b in zip(K,K[1:]):
         if t<=b[0]: break
     e=ease(t,a[0],b[0]); m=lambda i:np.array(a[i],float)*(1-e)+np.array(b[i],float)*e

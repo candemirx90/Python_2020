@@ -41,7 +41,7 @@ def wheel(p,t,side,al,ang_text=True,ext=.44,size=60):
     p.line(o,h,ORG,al,9)
     if ang_text: p.text(((g[0]+h[0])/2,min(g[1],h[1])-size*1.05),f'{abs(cb):.0f}°',size,al,WHITE,ORG)
 def draw(t,im):
-    e=m.ease; p=Pen(); m.at(t)
+    e=lambda t,a,b: m.ease(t-m.SHIFT,a,b); p=Pen(); m.at(t)
     # opening and front view: no lines or angles on the wheels, they would read as the camber angle
     b=float(e(t,6.3,6.8)*(1-e(t,12.2,12.7)))
     if b>0:   # steering axis: fixed line that the wheel turns around

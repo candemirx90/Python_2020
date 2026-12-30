@@ -191,9 +191,9 @@ def pose(t):
         ex=Tt[0]-o*math.sqrt(Ln**2-y@y); setpts(A['sa'],[pv+Rm@sa0,Tt]); setpts(A['tr'],[Tt,(ex,-.85,.262)])
         if sd=='R': rack.location.x=ex+.42
     for sd,o in AXO.items():
-        o.location=m.piv(sd,s); k=float(m.ease(t,5.8,6.6)*(1-m.ease(t,12.2,12.8))); o.hide_render=k<.01; o.scale=(k,k,max(k,.01))
+        o.location=m.piv(sd,s); k=float(m.ease(t-m.SHIFT,5.8,6.6)*(1-m.ease(t-m.SHIFT,12.2,12.8))); o.hide_render=k<.01; o.scale=(k,k,max(k,.01))
     p,tg,w,d=m.cam(t); C_.location=p; C_.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler()
-    cd.lens=36*np.linalg.norm(tg-p)/w; e=float(m.ease(t,12.1,14.2)); cd.dof.focus_distance=float(d-.25)
+    cd.lens=36*np.linalg.norm(tg-p)/w; e=float(m.ease(t-m.SHIFT,12.1,14.2)); cd.dof.focus_distance=float(d-.25)
     cd.dof.aperture_fstop=3.2 if e<.01 else 3.2+2*e
 for sd in 'RL':
     for o in kn[sd]: 

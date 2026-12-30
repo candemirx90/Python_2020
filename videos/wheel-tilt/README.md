@@ -9,7 +9,9 @@
 
 Version 3 (`wheel-tilt-v3.mp4`): caster 10 degrees, shown from 0 to 10 in the side view only; no lines or numbers in the opening and front views. The wheels tilt 6.4 degrees (inner) and 5.0 (outer) at full lock. No "exaggerated" note, because caster over 7 degrees is common (Wikipedia, link below).
 
-Version 4 (`wheel-tilt-v4.mp4`, what the code draws now): the side view still shows a true 10 degrees. In all other scenes the steering axis leans 25 degrees (`EXAG` in `motion.py`; `EXAG=10` gives version 3), so the wheels tilt 15.8 and 12.3 degrees; those scenes carry the "Tilt exaggerated" note. The axis changes its lean while the camera moves between scenes.
+Version 4 (`wheel-tilt-v4.mp4`): the side view still shows a true 10 degrees. In all other scenes the steering axis leans 25 degrees (`EXAG` in `motion.py`; `EXAG=10` gives version 3), so the wheels tilt 15.8 and 12.3 degrees; those scenes carry the "Tilt exaggerated" note. The axis changes its lean while the camera moves between scenes.
+
+Version 5 (`wheel-tilt-v5.mp4`, 20.3 seconds, what the code draws now): as version 4, but the wheel steers back to straight in the opening view before the camera moves to the side.
 
 ## What is real and what is not
 
