@@ -25,3 +25,9 @@ Finished film: `caster-reel-v1.mp4`. Caption and credits: `POST.md`. 1080 x 1920
 Cart, swivel wheels, steering wheel, dashboard and road were made in code.
 
 Checked for v1: 1585 frames, 52.8 s, -12.2 LUFS, peak -1.0 dBFS, voice 9 dB above the music. Not checked: nobody has listened to the sound yet.
+
+## Licence check, 30 December 2026
+- Back wall: Poly Haven "Red Brick" by Rob Tuytel, https://polyhaven.com/a/red_brick. CC0; https://polyhaven.com/license allows any purpose, "including commercial work". File checksums compared with https://api.polyhaven.com/files/red_brick.
+- Block paving: made in code in `scene.py` (own shape, colours and grain), no outside file.
+- Shopping cart: made in code in `shots.py`, no outside model or picture, no logo.
+- Motorway surface: ambientCG "Asphalt010"; https://ambientcg.com says all assets are CC0, "even in commercial circumstances".
