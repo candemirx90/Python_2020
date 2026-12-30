@@ -1,0 +1,1 @@
+# Version 5, film not made yet: "The trade-off? Heavier steering.", waiting for approval. The steering pictures go to `N5` (`PCT=67 SPP=8 shots.py N5 price`). All other scripts are the same as in ../v3

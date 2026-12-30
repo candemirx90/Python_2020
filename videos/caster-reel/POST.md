@@ -4,7 +4,7 @@ Is this wheel broken? 🤨
 
 It leans on purpose, and it helps bring your steering back.
 
-The steering axis tilts backward. That tilt is called caster angle. When you pull away with the wheel turned, it helps the steering unwind in your hands. It also keeps the car steady at speed. The price is heavier steering.
+The steering axis tilts backward. That tilt is called caster angle. When you pull away with the wheel turned, it helps the steering unwind in your hands. It also keeps the car steady at speed. The trade-off is heavier steering.
 
 How to spot it:
 ✅ Park on level ground
