@@ -1,9 +1,9 @@
-# Version 6, film not made yet: brain picture on the ERROR 404 card, waiting for approval.
+# Version 6
 
-Brain: Noto Emoji 3D, Google, https://github.com/googlefonts/noto-emoji `3D/png/512/emoji_u1f9e0.png`, same licence and credit as the closing scene objects (texts in `../outro/n3`), downloaded 30 December 2026, only resized. All other scripts are the same as in ../v5
+`../caster-reel-v6.mp4`: 1754 frames, 58.5 s, -12.2 LUFS, peak -1.0 dBFS. Nobody has confirmed the sound by ear yet.
 
-Thought bubble options in `bubble_options.png` (A: white bubble on the card, B: the error is the bubble, `CARD=B`), waiting for a choice. The bubbles are drawn in `film.py`; no stock picture is used.
+Changed from version 5: only the ERROR 404 card at 4.8 to 6.9 s. It is higher, in the classic blue (RGB 0, 12, 172), and has a brain with a white "?!" thought bubble. The sound is the same.
 
-Chosen: B, made smaller so that it sits above the hood (`bubble_frame.png`). `film.py` now draws only this version. Waiting for approval of the frame.
+Brain: Noto Emoji 3D, Google, https://github.com/googlefonts/noto-emoji `3D/png/512/emoji_u1f9e0.png`, downloaded 30 December 2026, only resized. The repository's README puts "most image resources" under Apache 2.0 and its main LICENSE file is SIL OFL 1.1; both allow commercial use (OFL: not sold by itself). Licence texts in `../outro/n3`. The bubble is drawn in `film.py`; no stock picture is used.
 
-Final choice: A, the blue card with the brain and the white "?!" bubble (`bubble_frame.png`, `film.py`). Waiting for approval of the frame.
+Rebuild: `film.py` and `img/` from here with all other scripts from `../v5`. `bubble_options.png` and `brain_frame.png` are earlier previews, `bubble_frame.png` is the approved frame.
