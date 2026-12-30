@@ -104,11 +104,13 @@ def table(a,t):
     for j,s in enumerate(('Tolerance ±0.5° to ±1.0°, none given for the BMW. Standard suspension','not confirmed for the Mercedes, BMW and Opel. Different car sizes.','Sources: J&L alignment data, BMW training document, Autoklad.')): T(x0+46,yb+48+j*38,s,IM,26,(92,99,112))
     return p.on(a)
 def cloud(p,cx,cy,w,h,fill,line=9):
-    """thought bubble drawn from circles: first all outlines, then all fills"""
-    n=9; r=h*.27; C=[(cx+(w/2-r)*cos(a),cy+(h/2-r)*sin(a),r*(1.0+.13*sin(3*a+.6))) for a in np.linspace(0,2*pi,n,endpoint=False)]; p.used=True
+    """thought bubble: a full body with even bumps around it; first all outlines, then all fills"""
+    r=h*.235; A=np.linspace(0,2*pi,721); sq=lambda v:np.sign(v)*np.abs(v)**.62
+    X=cx+(w/2-r)*sq(np.cos(A)); Y=cy+(h/2-r)*sq(np.sin(A)); L=np.r_[0,np.cumsum(np.hypot(np.diff(X),np.diff(Y)))]
+    S=(np.arange(12)+.5)/12*L[-1]; C=[(x,y,r*(1+.10*sin(2.3*k+1))) for k,(x,y) in enumerate(zip(np.interp(S,L,X),np.interp(S,L,Y)))]; p.used=True; e=r*.42
     for g,c in((line,INK+(255,)),(0,fill+(255,))):
+        p.d.rounded_rectangle([(cx-w/2+e-g)*Q,(cy-h/2+e-g)*Q,(cx+w/2-e+g)*Q,(cy+h/2-e+g)*Q],radius=int((r+g)*Q),fill=c)
         for x,y,q in C: p.d.ellipse([(x-q-g)*Q,(y-q-g)*Q,(x+q+g)*Q,(y+q+g)*Q],fill=c)
-    p.d.ellipse([(cx-w/2+r*.7)*Q,(cy-h/2+r*.6)*Q,(cx+w/2-r*.7)*Q,(cy+h/2-r*.6)*Q],fill=fill+(255,))
 def dot(p,x,y,r,fill,line=8):
     p.d.ellipse([(x-r-line)*Q,(y-r-line)*Q,(x+r+line)*Q,(y+r+line)*Q],fill=INK+(255,)); p.d.ellipse([(x-r)*Q,(y-r)*Q,(x+r)*Q,(y+r)*Q],fill=fill+(255,))
 def put_brain(p,x,y,n):
