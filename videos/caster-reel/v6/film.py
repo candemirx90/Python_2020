@@ -113,7 +113,7 @@ def dot(p,x,y,r,fill,line=8):
     p.d.ellipse([(x-r-line)*Q,(y-r-line)*Q,(x+r+line)*Q,(y+r+line)*Q],fill=INK+(255,)); p.d.ellipse([(x-r)*Q,(y-r)*Q,(x+r)*Q,(y+r)*Q],fill=fill+(255,))
 def put_brain(p,x,y,n):
     b=brain_img(max(2,int(n*Q))); p.im.alpha_composite(b,(int(x*Q-b.width/2),int(y*Q-b.height/2)))     # Noto Emoji 3D brain
-BLUE=(24,92,214); PALE=(205,224,255)
+BLUE=(0,12,172); PALE=(205,224,255)
 def bsod(p,k):
     """the 'blue-screened brain': an invented error card with a thinking brain"""
     x,y=540,420; d=p.d; p.used=True; at=lambda a,b:(x+(a-x)*k,y+(b-y)*k)
