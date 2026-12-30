@@ -23,7 +23,7 @@ L=[('hook',"This wheel isn't broken.",1.04,.35),
 ('steady',"It also keeps the car steady at speed,",1.06,.12),
 ('corner',"and leans the tires in your favor through corners.",1.06,.5),
 ('price',"The trade-off? Heavier steering.",1.02,.55),
-('nosoft',"No software. No actuator.",1.0,.3),
+('nosoft',"No software. No actuator. Pure mechanics.",1.0,.3),
 ('last',"The angle that looked broken is what brings your steering back.",1.03,.7),
 ('OUT',None,0,.25),
 ('oC',"Curious about how things work?",1.06,.22),
@@ -40,6 +40,7 @@ t=.12;ev={};lines=[];caps=[]
 for key,s,sp,gap in L:
     if key=='pull': t=PULL1+np.ceil((t-PULL1)*30)/30
     if key=='nosoft': t=44.279+np.ceil((t-44.279)*30)/30     # whole-frame shift, so the later pictures and the closing scene stay in step
+    if key=='last': t=46.166+np.ceil((t-46.166)*30)/30
     ev[key]=round(t,3)
     if s:
         x,sr=say(s,sp);d=len(x)/sr;lines.append((t,x));ws=s.split();print(f'{t:6.2f} {d:5.2f} {key:9}',ph(s))
@@ -47,7 +48,7 @@ for key,s,sp,gap in L:
             w=[len(re.sub(r'[ˈˌ ]','',ph(u)))+1.2+(2.6 if u[-1] in ',.?' else 0) for u in ws];c=np.concatenate([[0],np.cumsum(w)])/sum(w)*(d-.05);j=0
             while j<len(ws):
                 n=1
-                while n<3 and j+n<len(ws) and ws[j+n-1][-1] not in ',.?' and (len(' '.join(ws[j:j+n+1]))<=13 or ws[j+n]=='trade-off?'):n+=1
+                while n<3 and j+n<len(ws) and ws[j+n-1][-1] not in ',.?' and (len(' '.join(ws[j:j+n+1]))<=13 or ws[j+n] in('trade-off?','mechanics.')):n+=1
                 caps.append([round(t+c[j],3),round(t+c[j+n],3),re.sub(r'[,.]','',' '.join(SHOW.get(q,q) for q in ws[j:j+n]))]);j+=n
         t+=d
     t+=gap

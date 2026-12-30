@@ -49,7 +49,7 @@ def base(k,t):
         r=P.frames(k); low=newf(min(r[-1],max(r[0],round(t*30)))); v=3.2+t-P.UN0; v=max(3.0,min(5.45,v)); top=clip(v)[560:1520]
         o=np.vstack([top,low[:960]]).copy(); o[954:966]=255; return o
     if k=='corner': return clip(15.65+(t-CUT['corner'])).copy()
-    if k=='nosoft': return clip(18.55+(t-CUT['nosoft'])).copy()
+    if k=='nosoft': return clip(20.27-(CUT['last']+.14)+t).copy()
     v=3.0 if t<LASTGO else min(5.45,3.2+t-LASTGO); return zoom(clip(v),1.02+.05*ease(t,CUT['last'],e['OUT']),.45,.55)
 # ---------- drawing helpers (drawn at double size, averaged down)
 Q=2
@@ -153,10 +153,11 @@ def deco(k,t,a):
         p.d.rounded_rectangle(q(x0-10,y-hh-10,x1+10,y+hh+10),radius=(hh+10)*Q,fill=INK+(235,)); X=x0+(x1-x0)*g; c=tuple(int(GREEN[i]+(RED[i]-GREEN[i])*min(1,max(0,(g-.2)/.6))) for i in range(3)); p.d.rounded_rectangle(q(x0,y-hh,X,y+hh),radius=hh*Q,fill=c+(255,))
         p.pill(195,430,'light',44); p.pill(870,430,'heavy',44)
     if k=='nosoft':
-        for tx,t0,y in(('Software',e['nosoft']+.05,250),('Actuator',e['nosoft']+.82,400)):
-            b=p.pill(540,y,tx,92,INK,WHITE,pop(t-t0))
-            z=ease(t,t0+.18,t0+.38)
-            if b and z>0: p.line((b[0]-34,y+4),(b[0]-34+(b[2]-b[0]+68)*z,y+6),RED,9)
+        T3={c[2]:c[0] for c in caps if c[0]>=e['nosoft']-.01 and c[0]<e['last']}
+        for tx,t0,y in(('Software',T3['No software'],205),('Actuator',T3['No actuator'],342)):
+            b=p.pill(540,y,tx,88,INK,WHITE,pop(t-t0-.05)); z=ease(t,t0+.23,t0+.43)
+            if b and z>0: p.line((b[0]-34,y+6),(b[0]-34+(b[2]-b[0]+68)*z,y+6),RED,9)
+        p.pill(540,484,'Pure mechanics',92,WHITE,GREEN,pop(t-T3['Pure mechanics']-.03))
     if k=='last':
         t1=[c[0] for c in caps if c[2].startswith('what brings')][0]; p.big(540,255,'CASTER ANGLE',116,YEL,pop(t-t1)); p.big(540,385,'pulls it straight',76,WHITE,pop(t-t1-.3),11)
     a=p.on(a)
