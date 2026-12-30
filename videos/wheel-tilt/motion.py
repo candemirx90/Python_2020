@@ -1,8 +1,9 @@
 """Timing, steering and wheel geometry. Pure numpy: used by the renderer, the overlay and the check."""
+import os
 import numpy as np
 from math import sin,cos,radians as rad,degrees as deg,asin,atan,tan
 FPS=30; T_END=19.4; N=int(T_END*FPS)
-CASTER=25.0           # degrees. EXAGGERATED on purpose so the tilt is easy to see (Wikipedia "Caster angle": over 7 degrees is common on real cars)
+CASTER=float(os.environ.get('CASTER',10))   # degrees. Film versions 1 and 2 used 25 (exaggerated)
 INNER=40.0            # lock of the wheel on the inside of the turn
 WB,TRACK=2.71,1.40    # wheelbase / distance between the two steering axes
 OUTER=deg(atan(1/(1/tan(rad(INNER))+TRACK/WB)))   # Ackermann

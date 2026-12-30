@@ -7,9 +7,11 @@
 3. The wheel turns around the leaning axis, so it tilts.
 4. From the front, lock to lock: the wheel on the inside of the turn leans out, the other one leans in.
 
+Version 3 (`wheel-tilt-v3.mp4`): caster 10 degrees, shown from 0 to 10 in the side view only; no lines or numbers in the opening and front views. The wheels tilt 6.4 degrees (inner) and 5.0 (outer) at full lock. No "exaggerated" note, because caster over 7 degrees is common (Wikipedia, link below).
+
 ## What is real and what is not
 
-- **The tilt is exaggerated on purpose** (`CASTER=25` in `motion.py`) and the film says so. With 10 degrees of caster the same model gives 6.4 degrees on the inner wheel and 5.0 on the outer one, instead of 15.8 and 12.3.
+- **In versions 1 and 2 the tilt is exaggerated on purpose** (`CASTER=25`) and the film says so. With 10 degrees of caster the same model gives 6.4 degrees on the inner wheel and 5.0 on the outer one, instead of 15.8 and 12.3.
 - Nothing is tilted by hand: the wheel is only turned around the steering axis, and the angle on screen is worked out from that.
 - Only caster is modelled. On a real car the sideways lean of the steering axis also changes the tilt.
 - The suspension is a simple double wishbone made for this film, not a copy of a real car's.
@@ -43,6 +45,6 @@ Line for the caption:
 
 > Car model: "Murphy '92 - Low poly model" by Daniel Zhabotinsky (Sketchfab), CC BY 4.0, modified.
 
-To draw version 1 again, set `CAR=own`. Its overlay had lines and degree numbers in the front view (see git history).
+To draw version 1 again, set `CAR=own CASTER=25`; version 2 is `CASTER=25`. Its overlay had lines and degree numbers in the front view (see git history).
 
 An earlier test used a CC BY 4.0 model of a SAAB 9-5. It is not in the film or in this folder any more.

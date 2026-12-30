@@ -42,22 +42,21 @@ def wheel(p,t,side,al,ang_text=True,ext=.44,size=60):
     if ang_text: p.text(((g[0]+h[0])/2,min(g[1],h[1])-size*1.05),f'{abs(cb):.0f}°',size,al,WHITE,ORG)
 def draw(t,im):
     e=m.ease; p=Pen()
-    a=float(e(t,.15,.6)*(1-e(t,4.5,4.9)))
-    if a>0: wheel(p,t,'R',a)
+    # opening and front view: no lines or angles on the wheels, they would read as the camber angle
     b=float(e(t,6.3,6.8)*(1-e(t,12.2,12.7)))
     if b>0:   # steering axis: fixed line that the wheel turns around
         pv=m.piv('R',float(m.steer(t))); g=float(e(t,6.6,7.5)); lo=pv-m.AX*(pv[2]/m.AX[2]); top=lo+m.AX/m.AX[2]*.92; vt=lo+[0,0,.92]
         side=float(1-e(t,8.6,9.2)); o,h,v=proj(t,lo),proj(t,top),proj(t,vt)
         if side>0:
             p.line(o,v,WHITE,b*side,6,(20,15)); A=lambda q:degrees(atan2(q[1]-o[1],q[0]-o[0])); p.wedge(o,np.linalg.norm(v-o)*.86,A(v),A(v)+(A(h)-A(v))*g,ORG,b*side*g)
+            q=(v+(h-v)*g+v)/2; p.text((q[0],min(v[1],h[1])-62),f'{m.CASTER*g:.0f}°',64,b*side,WHITE,ORG)
             p.text((W/2,235),'Caster angle',76,b*side*g,WHITE,ORG)
             p.text((W/2,347),'the steering axis leans back',46,b*side*g,f=FM)
         hh=v+(h-v)*g if side>0 else h
         p.line(o,hh,ORG,b,10)
     c=float(e(t,9.2,9.8)*(1-e(t,12.2,12.7)))
     if c>0: p.text((W/2,235),'Turning around that axis',58,c,f=FB); p.text((W/2,335),'tilts the wheel',58,c,WHITE,ORG)
-    # front view: no lines or angles on the wheels, they would read as the camber angle
-    p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9,f=FM)
+    if m.CASTER>12: p.text((W/2,1640),'Tilt exaggerated to make it easy to see',34,.9,f=FM)
     return mix(im,p)
 def frame(D,f):
     im=Image.open(f'{D}/{m.source(f):04d}.png').convert('RGB')
