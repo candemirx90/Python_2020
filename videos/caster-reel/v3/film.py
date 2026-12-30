@@ -131,7 +131,7 @@ def deco(k,t,a):
             # true pivot axis, upright through the wheel, and the caster trail between them on the ground
             g=ease(t,f0+.05,f0+.4); B=pr(X,y,.225*g+.001); p.line(A,B,ORG,9); yy=max(A[1],C[1])+45
             if t>f0+.35: p.line(C,pr(wx,wy,.20*ease(t,f0+.35,f0+.6)+.001),WHITE,6,(16,14))
-            if g>.6: p.pill(B[0]+10,B[1]-55,'True pivot axis',48,WHITE,ORG,pop(t-f0-.25))
+            if g>.6: p.pill(B[0]+10,B[1]-55,'Pivot Axis',48,WHITE,ORG,pop(t-f0-.25))
             if t>f0+.6: p.line((C[0],yy),(A[0],yy),ORG,12); p.pill((C[0]+A[0])/2,yy+66,'Caster trail',58,WHITE,ORG,pop(t-f0-.6))
     if k=='car' and 7.35+t-CUT['car']>8.55:
         m=P_motion; m.at(8.6); pv=m.piv('R',0.); u=m.AX; A,C=mproj(8.6,pv-u*(pv[2]/u[2])),mproj(8.6,[*pv[:2],0]); yy=max(A[1],C[1])+40; p.line(mproj(8.6,pv-u*.25),A,ORG,9); p.line((C[0],yy),(A[0],yy),ORG,12); p.pill((A[0]+C[0])/2,yy+66,'Trail',58,WHITE,ORG,pop(t-CUT['car']-1.2))
