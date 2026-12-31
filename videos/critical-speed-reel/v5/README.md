@@ -17,7 +17,7 @@ What is different from v4:
 | Studio light `studio_small_09` | Poly Haven, https://polyhaven.com/a/studio_small_09 | CC0 |
 | engine.wav (rotor) | wmquincy101, https://freesound.org/s/333104/ | CC0 |
 | WashingMachineSpinning | hansfbaier, https://freesound.org/s/351506/ | CC0 |
-| G08-25 Jet Constant Noise | craigsmith, https://freesound.org/s/437888/ | CC0 |
+| Jet sound 437888 | craigsmith | deleted, origin unclear; replaced in `../v6` |
 | Renault 19 underhood acceleration | lovretta, https://freesound.org/s/141240/ | CC0 |
 
 Music, other effects, icons and letters: as in `../README.md`.

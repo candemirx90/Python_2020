@@ -1,6 +1,6 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v6.mp4` (55.2 seconds; how it was made: `v5/README.md`, new jet sound: `v6/README.md`). `v1` to `v5` are earlier versions, kept as they were. `drafts/` holds earlier tries of the engine scenes.
+Newest film: `critical-speed-reel-v6.mp4` (55.2 seconds; how it was made: `v5/README.md`, new jet sound: `v6/README.md`). `v1` to `v4` are earlier versions, kept as they were. The v5 video was deleted because of its jet sound (see `v6/README.md`); its sources in `v5/` are still needed for v6. `drafts/` holds earlier tries of the engine scenes.
 
 Changed in v4: a jet engine and a car engine scene before the last line, with "Today, many industries deal with it. From jet engines, to the engine in your car."
 
