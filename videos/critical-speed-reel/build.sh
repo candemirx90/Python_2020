@@ -16,5 +16,5 @@ uv venv -q -p 3.12 v; uv pip install -q -p v/bin/python playwright pillow numpy
 uv venv -q -p 3.13 a; uv pip install -q -p a/bin/python kokoro-onnx soundfile scipy librosa pyworld "setuptools<80"
 a/bin/python narr.py; a/bin/python mix.py
 ffmpeg -v error -y -i raw.wav -af "volume=3.2dB,alimiter=limit=0.84:attack=3:release=60:level=false" -ar 48000 mix.wav
-for k in 0 1 2 3; do v/bin/python film.py $k 1225 4 N & done; wait
+for k in 0 1 2 3; do v/bin/python film.py $k 1389 4 N & done; wait
 bash join.sh

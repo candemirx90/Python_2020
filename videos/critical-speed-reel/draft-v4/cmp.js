@@ -1,1 +1,0 @@
-const L=lab(),Y='#ffd34a',K='#100e1a',tag=(s,x,y,P,c)=>{const q=L.proj(...P);L.arrow(x,y,q[0],q[1],c);const g=document.getElementById('o').getContext('2d');g.font='46px Pop';const w=g.measureText(s).width+56;g.fillStyle=c;g.beginPath();g.roundRect(x-w/2,y-40,w,80,22);g.fill();L.txt(s,x,y+3,46,'#fff')};

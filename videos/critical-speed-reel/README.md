@@ -1,6 +1,8 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v3.mp4` (48.3 seconds). `v1` and `v2` are earlier versions, kept as they were.
+Newest film: `critical-speed-reel-v4.mp4` (53.8 seconds). `v1` to `v3` are earlier versions, kept as they were. `drafts/` holds earlier tries of the engine scenes.
+
+Changed in v4: a jet engine and a car engine scene before the last line, with "Today, many industries deal with it. From jet engines, to the engine in your car."
 
 Changed in v3: only the sound of "Gustaf de Laval made his thinner." It now contradicts the question before it, with a strong falling stress on "thinner" (`contrast.py`). Pictures are the same as v2. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, English voice.
 
@@ -11,6 +13,7 @@ Changed in v2: "right?" now rises like a question; the name is Gustaf de Laval i
 
 ## Facts
 See `reports/De Laval critical speed story.md`. Most history sources were read only as search extracts, not as full pages. The 1889 date is the best supported one; one source says 1895. The washing machine dial rests on Nguyen, Nguyen and Choi (2014), https://link.springer.com/article/10.1186/2196-1166-1-3, page read directly: first resonance "around 100 to 200 rpm" during spin, and low transmissibility at higher frequencies. It also says that above 1,000 rpm the panels may resonate, so the dial ends at 1000. The exact rpm path (peak drawn at 150, "steady" from 400) is an example, not a measured machine.
+Jet engines: Zeidan, San Andres and Vance (1996), Texas A&M, https://rotorlab.tamu.edu/TRIBGROUP/TPS%20papers/1996%20TPS%20v25%20SFD%20vance%20zeidan%20LSA.pdf, read directly: dampers against this shaking "have been used in most turbojet and turboshaft aircraft engines designed since that time". Car engines: Wikipedia "Harmonic damper", read directly: the crankshaft can hit resonance at certain speeds (there it is a twisting vibration, not a bending one). Both engine models are simplified and made in code.
 The curve is the textbook response of a simple rotor with unbalance. Shaking and bending are exaggerated.
 
 ## Licences
@@ -28,3 +31,5 @@ The curve is the textbook response of a simple rotor with unbalance. Shaking and
 Checked for v1: 1375 frames, 45.8 s, h264, -12.1 LUFS, peak -1.3 dBFS, voice 9 dB above the music, no flicker or frozen pictures. Not checked: nobody has listened to the sound yet.
 
 Checked for v2: 1450 frames, 48.3 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice 9 dB above the music, no flicker or frozen pictures, captions match the voice. Speech recognition hears "right?" as a question. Not checked: nobody has listened to the sound yet.
+
+Checked for v4: 1614 frames, 53.8 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice 9 dB above the music, plays to the end, no flicker or frozen pictures, scenes outside the new part unchanged from v3, speech recognition understands every line. Not checked: nobody has listened to the sound yet.

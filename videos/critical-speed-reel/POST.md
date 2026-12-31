@@ -4,7 +4,7 @@ Why does it shake, and then stop? 🌀
 
 A thinner shaft can run smoother than a thick one.
 
-Every spinning shaft has a critical speed, where it shakes the most. Around 1889, Gustaf de Laval used a thin, flexible shaft in his steam turbine. The critical speed came early, so the turbine passed it on the way up and ran smoothly beyond it. It took until about 1919 for theory to settle why.
+Every spinning shaft has a critical speed, where it shakes the most. Around 1889, Gustaf de Laval used a thin, flexible shaft in his steam turbine. The critical speed came early, so the turbine passed it on the way up and ran smoothly beyond it. It took until about 1919 for theory to settle why. Today, engineers deal with it in jet engines and car engines too.
 
 What to remember:
 ✅ Critical speed is resonance: small imbalances hit the shaft's natural frequency
@@ -21,6 +21,7 @@ Shaking and bending are exaggerated. AI voice. Credits in the pinned comment.
 ## Pinned comment
 
 Washing machine rpm: Nguyen, Nguyen and Choi (2014), Asia Pacific Journal on Computational Engineering. First resonance around 100 to 200 rpm. The dial is an example, not a measured machine.
+Engines: Zeidan, San Andrés and Vance (1996), Texas A&M; Wikipedia "Harmonic damper". In a car engine it is mostly a twisting vibration. Both engines are simplified.
 Dates: most sources that date the turbine run say 1889, one says 1895.
 Background: Wikipedia "Rotordynamics"; F. C. Nelson, Sound and Vibration (2003); US patent 431,750 (flexible shaft, 1890).
 Objects in the closing scene: Noto Emoji by Google. Icons: Phosphor Icons (MIT).
