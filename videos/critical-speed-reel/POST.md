@@ -1,0 +1,26 @@
+## Caption
+
+Why does it shake, and then stop? 🌀
+
+A thinner shaft can run smoother than a thick one.
+
+Every spinning shaft has a critical speed, where it shakes the most. Around 1889, Gustaf de Laval used a thin, flexible shaft in his steam turbine. The critical speed came early, so the turbine passed it on the way up and ran smoothly beyond it. It took until about 1919 for theory to settle why.
+
+What to remember:
+✅ Critical speed is resonance: small imbalances hit the shaft's natural frequency
+✅ Passing it quickly limits the shaking
+✅ Beyond it, the wheel spins around its own center of mass
+
+Would you have made the shaft thicker or thinner? 👇
+Send this to someone whose washing machine walks across the floor.
+
+Shaking and bending are exaggerated. AI voice. Credits in the pinned comment.
+
+#criticalspeed #engineering #howthingswork #vibration #steamturbine
+
+## Pinned comment
+
+Dates: most sources that date the turbine run say 1889, one says 1895.
+Background: Wikipedia "Rotordynamics"; F. C. Nelson, Sound and Vibration (2003); US patent 431,750 (flexible shaft, 1890).
+Objects in the closing scene: Noto Emoji by Google. Icons: Phosphor Icons (MIT).
+Music: "Tech House vibes" by Alejandro Magaña (Mixkit).
