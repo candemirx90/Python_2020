@@ -17,9 +17,19 @@ uv run <skill>/scripts/transcribe.py FILE --language tr --model small --out DIR
 | `NAME.srt` | subtitles |
 | `NAME.words.json` | start and end second of each word, for captions in step with the voice |
 
-- **Model:** `tiny`, `base`, `small` (default), `medium`, `large-v3`. Larger is slower and usually more accurate. Prefer `small` or larger for Turkish.
-- **Language:** leave `--language` out to detect it. `--translate` translates to English only.
-- **Network:** the model downloads from `huggingface.co` on the first run. In a cloud session the environment must allow that host and `us.aws.cdn.hf.co`; set `HF_HUB_DISABLE_XET=1` if the download stalls.
-- **Check the result:** Whisper can mishear names, numbers and technical terms, and can invent text in silence or music. Read the text, point out doubtful words, and don't present it as verified.
+- **Model:** `tiny`, `base`, `small` (this script's default), `medium`, `large-v3`, `turbo`. `turbo` is an optimized `large-v3`: faster, with minimal loss of accuracy. [1]
+- **Language:** leave `--language` out to detect it. Accuracy varies widely by language [1], so compare two models on a short part when the result matters.
+- **Translation:** `--translate` gives English. Not with `turbo`, which isn't trained for it; OpenAI advises `medium` or `large` for the best translation. [1]
+- **Check the result:** Whisper can write words that were never said, repeat itself, and do worse in some languages and accents. [2] Read the text, point out doubtful words, and don't present it as verified.
+- **Consent:** OpenAI cautions against transcribing recordings of people made without their consent. [2]
+- **Network:** the model downloads from Hugging Face on the first run. [3] In a cloud session the environment must allow `huggingface.co` and the download host it redirects to (`us.aws.cdn.hf.co` in this project's environment).
 
-Runs through [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) with models converted from [openai/whisper](https://github.com/openai/whisper) (MIT).
+## Sources
+
+This skill was written for this project; it is not an official OpenAI skill. The script uses faster-whisper, a reimplementation of Whisper (MIT) [3]; Whisper's code is MIT too [1].
+
+1. OpenAI Whisper README: https://github.com/openai/whisper
+2. OpenAI model card: https://github.com/openai/whisper/blob/main/model-card.md
+3. faster-whisper README: https://github.com/SYSTRAN/faster-whisper
+
+From this project, not from those sources: `small` as the default, and the `av<19` limit in the script (faster-whisper 1.2.1 failed with av 19).

@@ -28,6 +28,9 @@ a = a.parse_args()
 if not a.file.is_file():
     raise SystemExit(f"error: {a.file} not found")
 
+if a.translate and "turbo" in a.model:
+    raise SystemExit("error: turbo cannot translate; use --model medium or large-v3")
+
 model = WhisperModel(a.model, device="cpu", compute_type="int8")
 segments, info = model.transcribe(str(a.file), language=a.language, word_timestamps=True,
                                   task="translate" if a.translate else "transcribe")
