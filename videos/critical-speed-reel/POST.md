@@ -28,6 +28,7 @@ Background: Wikipedia "Rotordynamics"; F. C. Nelson, Sound and Vibration (2003);
 
 ## Pinned comment 2: credits
 
+Photo of Gustaf de Laval: public domain, via Wikipedia.
 Objects in the closing scene: Noto Emoji by Google. Icons: Phosphor Icons (MIT).
 Music: "Tech House vibes" by Alejandro Magaña (Mixkit).
 Sounds (Freesound, CC0): wmquincy101, hansfbaier, Sandermotions, lovretta. Whoosh: qubodup. Studio light: Poly Haven (CC0).
