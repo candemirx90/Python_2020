@@ -26,4 +26,4 @@ Dates: most sources that date the turbine run say 1889, one says 1895.
 Background: Wikipedia "Rotordynamics"; F. C. Nelson, Sound and Vibration (2003); US patent 431,750 (flexible shaft, 1890).
 Objects in the closing scene: Noto Emoji by Google. Icons: Phosphor Icons (MIT).
 Music: "Tech House vibes" by Alejandro Magaña (Mixkit).
-Machine sounds (Freesound, CC0): wmquincy101, hansfbaier, craigsmith, lovretta. Studio light: Poly Haven (CC0).
+Sounds (Freesound, CC0): wmquincy101, hansfbaier, elliottmusic7, lovretta. Whoosh: qubodup. Studio light: Poly Haven (CC0).
