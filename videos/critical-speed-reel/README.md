@@ -1,6 +1,6 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v10.mp4` (55.2 seconds; how it was made: `v5/README.md`, jet sound: `v7/README.md`, first scene: `v8/README.md`, lower captions: `v9/README.md`, photo: `v10/README.md`). `v9` has no photo. `v8` has the captions higher. `v7` has the faster first line. `v6` has another jet sound (`v6/README.md`). `v1` to `v4` are earlier versions, kept as they were. The v5 video was deleted because of its jet sound (see `v6/README.md`); its sources in `v5/` are still needed for v6 to v10. `drafts/` holds earlier tries of the engine scenes.
+Newest film: `critical-speed-reel-v11.mp4` (55.2 seconds; how it was made: `v5/README.md`, jet sound: `v7/README.md`, first scene: `v8/README.md`, lower captions: `v9/README.md`, photo: `v10/README.md`, graph axis: `v11/README.md`). `v9` has no photo. `v8` has the captions higher. `v7` has the faster first line. `v6` has another jet sound (`v6/README.md`). `v1` to `v4` are earlier versions, kept as they were. The v5 video was deleted because of its jet sound (see `v6/README.md`); its sources in `v5/` are still needed for v6 to v11. `drafts/` holds earlier tries of the engine scenes.
 
 Changed in v4: a jet engine and a car engine scene before the last line, with "Today, many industries deal with it. From jet engines, to the engine in your car."
 
@@ -45,3 +45,5 @@ Checked for v8: picture and sound unchanged from v7 after the first scene, 1656 
 Checked for v9: sound identical to v8, 1656 frames, 55.2 s, plays to the end, no flicker, captions looked at in every scene.
 
 Checked for v10: sound identical to v9, picture differs only at 21.3 to 24.2 s, 1656 frames, 55.2 s, plays to the end, no flicker.
+
+Checked for v11: sound identical to v10, 1656 frames, 55.2 s, plays to the end, no flicker, axis name looked at in every graph scene.
