@@ -1,6 +1,6 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v8.mp4` (55.2 seconds; how it was made: `v5/README.md`, jet sound: `v7/README.md`, first scene: `v8/README.md`). `v7` has the faster first line. `v6` has another jet sound (`v6/README.md`). `v1` to `v4` are earlier versions, kept as they were. The v5 video was deleted because of its jet sound (see `v6/README.md`); its sources in `v5/` are still needed for v6 to v8. `drafts/` holds earlier tries of the engine scenes.
+Newest film: `critical-speed-reel-v9.mp4` (55.2 seconds; how it was made: `v5/README.md`, jet sound: `v7/README.md`, first scene: `v8/README.md`, lower captions: `v9/README.md`). `v8` has the captions higher. `v7` has the faster first line. `v6` has another jet sound (`v6/README.md`). `v1` to `v4` are earlier versions, kept as they were. The v5 video was deleted because of its jet sound (see `v6/README.md`); its sources in `v5/` are still needed for v6 to v9. `drafts/` holds earlier tries of the engine scenes.
 
 Changed in v4: a jet engine and a car engine scene before the last line, with "Today, many industries deal with it. From jet engines, to the engine in your car."
 
@@ -41,3 +41,5 @@ Checked for v6: picture identical to v5, sound differs only in the jet scene, 16
 Checked for v7: picture identical to v6, sound differs only from 38.9 to 42.3 s, 1656 frames, 55.2 s, -12.1 LUFS, peak -1.2 dBFS, plays to the end, speech recognition finds every line. Not checked: nobody has listened to the sound yet.
 
 Checked for v8: picture and sound unchanged from v7 after the first scene, 1656 frames, 55.2 s, -12.1 LUFS, peak -1.1 dBFS, plays to the end, no flicker, speech recognition finds every line (it writes "wide" for "why" in "settle why"), first line also passes `sound-audit`.
+
+Checked for v9: sound identical to v8, 1656 frames, 55.2 s, plays to the end, no flicker, captions looked at in every scene.
