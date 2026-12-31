@@ -13,8 +13,7 @@ L=[('hook',"If a spinning shaft shakes,",1.05,.08),('thick',"you make it thicker
 ('early',"A thin shaft hits its critical speed early.",1.05,.28),('pass',"So you pass it quickly, before the shaking builds.",1.05,.45),
 ('past',"Past it, the wheel spins around its own center of mass,",1.05,.12),('smooth',"and runs smoothly.",1.0,.5),
 ('years',"Theory took thirty more years to settle why.",1.05,.45),
-('ind',"Today, many industries deal with it.",1.04,.35),('jet',"Most jet engines use a thin film of oil to calm the shaking.",1.04,.45),
-('ice',"In a car engine, the crankshaft twists instead of bending.",1.04,.25),('rub',"So a rubber damper soaks it up.",1.03,.5),
+('ind',"Today, many industries deal with it.",1.04,.25),('jet',"From jet engines,",1.0,.55),('ice',"to the engine in your car.",1.0,.75),
 ('last',"Sometimes, the shaft that bends is the one that survives.",1.02,.7),
 ('OUT',None,0,.25),('oC',"Curious about how things work?",1.06,.22),('oF',"Follow for more technology explained.",1.05,.3),('oS',"If you liked this one, hit like,",1.05,.04),('oH',"and send it to your friends.",1.05,.9)]
 FIX={'Gustaf':'ɡˈʊstɑːv','Laval':'ləvˈɑːl'}
