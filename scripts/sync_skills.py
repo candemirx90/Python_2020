@@ -46,6 +46,8 @@ class Source:
     skill_excludes: tuple[str, ...] = field(default=())
     # Upstream file -> name in docs/<source>/ (to avoid clashing with ours).
     renames: tuple[tuple[str, str], ...] = field(default=())
+    # Skill names to take; empty means every skill under skills_root.
+    only: tuple[str, ...] = field(default=())
 
 
 SOURCES: dict[str, Source] = {
@@ -91,6 +93,15 @@ SOURCES: dict[str, Source] = {
         skill_excludes=("agents", "evals"),
         renames=(("README.md", "UPSTREAM_README.md"),),
     ),
+    "hyperframes": Source(
+        url="https://github.com/heygen-com/hyperframes",
+        skills_root="skills",
+        docs=("README.md", "LICENSE", "SECURITY.md", "CREDITS.md"),
+        renames=(("README.md", "UPSTREAM_README.md"),),
+        # Upstream's "core set", the same skills `npx hyperframes skills update` installs.
+        only=("hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use",
+              "reverse-any-video", "style-sampling"),
+    ),
 }
 
 BASE_IGNORES = ("__pycache__", "*.pyc", ".DS_Store")
@@ -132,10 +143,14 @@ def sync(source_id: str, checkout: Path, ref: str | None) -> None:
     mapping: dict[str, str] = {}
     for skill_md in sorted(skills_root.rglob("SKILL.md")):
         name = skill_name(skill_md)
+        if src.only and name not in src.only:
+            continue
         rel = skill_md.parent.relative_to(checkout).as_posix()
         if name in mapping:
             raise SystemExit(f"error: duplicate skill {name!r} ({mapping[name]} and {rel})")
         mapping[name] = rel
+    if missing := set(src.only) - mapping.keys():
+        raise SystemExit(f"error: {source_id}: upstream no longer has {', '.join(sorted(missing))}")
 
     mine = owned_skills(source_id)
     others = {n: sid for sid in SOURCES if sid != source_id for n in owned_skills(sid)}

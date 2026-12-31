@@ -2,7 +2,7 @@
 
 ## Engineering skills for Claude Code
 
-This repository bundles five third-party Agent Skills libraries so Claude Code can use them here:
+This repository bundles six third-party Agent Skills libraries so Claude Code can use them here:
 
 | Library | License | What it adds |
 |---|---|---|
@@ -11,15 +11,17 @@ This repository bundles five third-party Agent Skills libraries so Claude Code c
 | [text-to-cad](https://github.com/earthtojake/text-to-cad) (earthtojake), v0.11.17 | MIT | 8 skills for build123d CAD as Python, manufacturing checks, FEA, drawings, renders, PCBs, 3D printing, SendCutSend and robot descriptions, driven by the `cad` CLI |
 | [last30days](https://github.com/mvanhorn/last30days-skill) (Matt Van Horn), v4.6.0 | MIT | 1 skill that researches what people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web |
 | [turkish-humanizer](https://github.com/DevVettel/turkish-humanizer) (Enes Ozturk), v1.2.0 | MIT | 1 skill that removes AI-writing patterns from Turkish text while keeping its meaning, numbers and names |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen), v0.10.84 | Apache-2.0 | 6 skills (upstream's core set) for making videos from HTML |
 
 ### Layout
 
 | Path | Contents |
 |---|---|
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
-| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
+| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/`, `docs/hyperframes/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
+| `requirements-video.txt` | Speech-to-text (Whisper models through `faster-whisper`). |
 
 Claude Code only discovers `.claude/skills/<name>/SKILL.md`, so the sync script copies each upstream skill there
 under its frontmatter `name`. Some names differ from the upstream folder (e.g. `thinking/fluid-dynamics` →
@@ -118,6 +120,17 @@ if missing) and Node.js for its X search client; `yt-dlp` adds YouTube. The firs
 - **Cloud sessions** only reach allowed hosts; add e.g. `www.reddit.com`, `hn.algolia.com` and
   `gamma-api.polymarket.com` to the environment's network settings to research from there.
 
+### Setup: video (HyperFrames, Whisper, Blender MCP)
+
+- **HyperFrames** needs Node.js 22.19+, FFmpeg and Chrome. The skills run the CLI with `npx hyperframes`; check a machine
+  with `npx hyperframes doctor`. Then ask, e.g. *"Using /hyperframes, make a 10-second intro with a fade-in title."*
+- **Whisper:** `pip install -r requirements-video.txt` installs `faster-whisper`, which gets its models from Hugging Face.
+  The original [openai/whisper](https://github.com/openai/whisper) CLI is `uv tool install openai-whisper`; it downloads
+  models from `openaipublic.azureedge.net`.
+- **Blender MCP** ([mcp-for-blender](https://github.com/ahujasid/mcp-for-blender), formerly `blender-mcp`) is registered in
+  `.mcp.json` with telemetry off. It needs Blender 3.0+ open with the repo's `addon.py` installed and its server started
+  (3D Viewport sidebar → MCP for Blender → Connect to MCP server). It does not work with `blender -b`.
+
 ### Updating from upstream
 
 ```bash
@@ -157,6 +170,17 @@ committing — skills are instructions Claude will follow.
 | Skill | Description |
 |---|---|
 | `last30days` | What people actually said about a topic in the last 30 days, ranked by engagement, with citations; also trending discovery, competitor comparisons and a source health check (`doctor`) |
+
+### Skills: video
+
+| Skill | Description |
+|---|---|
+| `hyperframes` | Read first: make, edit, animate or render a video |
+| `hyperframes-cli` | Scaffold, check, preview and render with the CLI |
+| `hyperframes-registry` | Ready-made transitions, titles, captions, charts and other blocks |
+| `media-use` | Music, sound effects, images, voiceover, transcripts, colour grades |
+| `reverse-any-video` | Rebuild a video file as an editable HyperFrames project |
+| `style-sampling` | A new episode in one of five ready-made styles |
 
 ### Skills: Turkish writing
 
