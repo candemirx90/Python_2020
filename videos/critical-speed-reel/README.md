@@ -1,6 +1,6 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v4.mp4` (53.8 seconds). `v1` to `v3` are earlier versions, kept as they were. `drafts/` holds earlier tries of the engine scenes.
+Newest film: `critical-speed-reel-v5.mp4` (55.2 seconds; how it was made: `v5/README.md`). `v1` to `v4` are earlier versions, kept as they were. `drafts/` holds earlier tries of the engine scenes.
 
 Changed in v4: a jet engine and a car engine scene before the last line, with "Today, many industries deal with it. From jet engines, to the engine in your car."
 
@@ -33,3 +33,5 @@ Checked for v1: 1375 frames, 45.8 s, h264, -12.1 LUFS, peak -1.3 dBFS, voice 9 d
 Checked for v2: 1450 frames, 48.3 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice 9 dB above the music, no flicker or frozen pictures, captions match the voice. Speech recognition hears "right?" as a question. Not checked: nobody has listened to the sound yet.
 
 Checked for v4: 1614 frames, 53.8 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice 9 dB above the music, plays to the end, no flicker or frozen pictures, scenes outside the new part unchanged from v3, speech recognition understands every line. Not checked: nobody has listened to the sound yet.
+
+Checked for v5: 1656 frames, 55.2 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice about 9.6 dB above the music, plays to the end, no flicker or frozen pictures, speech recognition finds every line in the finished film. Not checked: nobody has listened to the sound yet.
