@@ -3,7 +3,7 @@
 # Needs uv, npm, ffmpeg, Chromium for Playwright, and access to pypi, npm, github and mixkit.
 set -euo pipefail
 R=$(cd "$(dirname "$0")" && pwd); G=$(git -C "$R" rev-parse --show-toplevel); mkdir -p "$1"; cd "$1"; mkdir -p b m snd N
-cp "$R"/{narr.py,rise.py,mix.py,film.py,join.sh} .; cp "$R"/web/* b/
+cp "$R"/{narr.py,rise.py,contrast.py,mix.py,film.py,join.sh} .; cp "$R"/web/* b/
 (cd b; npm init -y >/dev/null; npm i three@0.170)
 git -C "$G" fetch origin claude/exciting-goldberg-q6akrv claude/nifty-keller-blf2lv
 git -C "$G" archive origin/claude/exciting-goldberg-q6akrv .claude/skills/sound-effects | tar x -C snd

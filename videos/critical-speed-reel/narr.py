@@ -2,6 +2,7 @@
 import numpy as np,json,pickle,re
 from kokoro_onnx import Kokoro
 from rise import rise
+from contrast import contrast
 k=Kokoro('m/kokoro-v1.0.onnx','m/voices-v1.0.bin')
 L=[('hook',"If a spinning shaft shakes,",1.05,.08),('thick',"you make it thicker, right?",1.05,.35),
 ('thin',"Gustaf de Laval made his thinner.",.95,.4),
@@ -34,7 +35,9 @@ for key,s,sp,gap in L:
     if s:
         x,sr=say(s,sp)
         if key=='thick':x=rise(x,sr)             # question intonation on "right?"
-        d=len(x)/sr;lines.append((t,x));print(f'{t:6.2f} {d:5.2f} {key:7}',ph(s))
+        d=len(x)/sr
+        if key=='thin':x=contrast(x,sr)          # contradiction tone; captions keep the timing above
+        lines.append((t,x));print(f'{t:6.2f} {d:5.2f} {key:7}',ph(s))
         if key[0]!='o':
             q=s
             for a,b in SH:q=q.replace(a,b)

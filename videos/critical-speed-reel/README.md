@@ -1,6 +1,8 @@
 # Critical speed reel ("Why is it shaking?")
 
-Newest film: `critical-speed-reel-v2.mp4` (48.3 seconds). `v1` is the first version, kept as it was. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, English voice.
+Newest film: `critical-speed-reel-v3.mp4` (48.3 seconds). `v1` and `v2` are earlier versions, kept as they were.
+
+Changed in v3: only the sound of "Gustaf de Laval made his thinner." It now contradicts the question before it, with a strong falling stress on "thinner" (`contrast.py`). Pictures are the same as v2. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, English voice.
 
 Changed in v2: "right?" now rises like a question; the name is Gustaf de Laval in full on the labels and in the voice; the washing machine has a car style rpm dial and settles after its shaking range, with a new line, "Get past it, and it settles down."
 
