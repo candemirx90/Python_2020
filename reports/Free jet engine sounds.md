@@ -1,6 +1,6 @@
 # Free jet sounds for the reel
 
-*Update: 276295 (F-16 taxi) turned out too quiet to use; see "Measured afterwards".*
+*Update: 276295 (F-16 taxi) was chosen for version 7 of the reel.*
 
 **Try [Freesound 704945](https://freesound.org/people/C-V/sounds/704945/) first: a J79 jet engine starting up and shutting down, free for commercial use, with no credit needed.** Its page calls it a "field recording", unlike the current sound (Freesound 364776), which was recorded inside a Boeing 737 cabin. If it does not fit, try [276295](https://freesound.org/people/Sandermotions/sounds/276295/), an F-16 taxiing, which has the clearest record of where and how it was made. Then try [322178](https://freesound.org/people/ikbenraar/sounds/322178/), an F-16 starting and idling. That one looks closest to the scene, but its page does not say who recorded it. If you are happy to add a credit, the best airliner choices are a [CRJ-200 engine start](https://freesound.org/people/alex36917/sounds/582250/) and a steady [Airbus A320 clip](https://freesound.org/people/THPSounds/sounds/386006/). **Nobody listened to any of these sounds.** The ranking rests only on what the pages say, so play the top few and choose a clean 3.4 seconds before making a new version. Checked on 31 December 2026; this is general information, not legal advice.
 
@@ -77,10 +77,10 @@ Seven recordings were then downloaded as preview files and measured, not heard.
 - **582250 (CRJ-200):** steady near the end, from about 73 seconds.
 - **386006 (A320):** steady, with a deeper sound.
 - **Mixkit 1577 (take-off):** steady for most of its 10 seconds, deep sound. Mixkit 1574 is steady in the middle.
-- **276295 (F-16 taxi), ranked second above:** very quiet, about 25 dB below the others, with sudden loud spots. **Not recommended after all.**
+- **276295 (F-16 taxi), ranked second above:** recorded very quietly, about 15 to 25 dB below the others, with loud spots at the very start and near the end. From 5.6 to about 9 seconds it is steady and usable once turned up. **Chosen for version 7.**
 
 Speech recognition found no speech in the parts chosen from 704945, 322178, 582250, 386006 and Mixkit 1577.
 
 ## Next step
 
-Listen to the five clips made from these recordings and pick one. Download the original file of the one you choose, and save a dated screenshot of its licence page.
+Listen to the jet scene in version 7 (0:39 to 0:42), and save a dated screenshot of the licence page of 276295.
