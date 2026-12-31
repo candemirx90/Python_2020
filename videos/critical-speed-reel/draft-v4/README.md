@@ -1,6 +1,6 @@
 # Draft for v4: jet engine and car engine scenes (waiting for approval)
 
-`stills.png` shows the scenes. `film.html` is the reel page plus both 3D models (`eng('jet'|'ice', ...)`); `eng.py` draws stills. The film itself is not changed yet.
+`engine-scenes-only.mp4` is the new part alone (11.4 s, film time 37.4 to 48.8 s, with voice and sound). `narr4.py`, `mix4.py`, `film4.py`, `ev.json` and `film.html` are the changed sources for v4. `stills.png` shows the scenes. `film.html` is the reel page plus both 3D models (`eng('jet'|'ice', ...)`); `eng.py` draws stills. The film itself is not changed yet.
 
 Proposed voice, after "Theory took thirty more years to settle why.":
 - "Today, many industries deal with it."
