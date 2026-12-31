@@ -181,6 +181,7 @@ committing — skills are instructions Claude will follow.
 | `media-use` | Music, sound effects, images, voiceover, transcripts, colour grades |
 | `reverse-any-video` | Rebuild a video file as an editable HyperFrames project |
 | `style-sampling` | A new episode in one of five ready-made styles |
+| `reel-creation` | The channel's own style guide (v3, not from an upstream library): workflow, fixed cover, STEM page and last page. Its scripts need Pillow, Playwright and FFmpeg |
 
 ### Skills: Turkish writing
 
