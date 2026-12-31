@@ -20,6 +20,7 @@ Shaking and bending are exaggerated. AI voice. Credits in the pinned comment.
 
 ## Pinned comment
 
+Washing machine rpm: Nguyen, Nguyen and Choi (2014), Asia Pacific Journal on Computational Engineering. First resonance around 100 to 200 rpm. The dial is an example, not a measured machine.
 Dates: most sources that date the turbine run say 1889, one says 1895.
 Background: Wikipedia "Rotordynamics"; F. C. Nelson, Sound and Vibration (2003); US patent 431,750 (flexible shaft, 1890).
 Objects in the closing scene: Noto Emoji by Google. Icons: Phosphor Icons (MIT).

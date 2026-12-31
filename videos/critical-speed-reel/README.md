@@ -1,12 +1,14 @@
 # Critical speed reel ("Why is it shaking?")
 
-Finished film: `critical-speed-reel-v1.mp4`. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, 45.8 seconds, English voice.
+Newest film: `critical-speed-reel-v2.mp4` (48.3 seconds). `v1` is the first version, kept as it was. Caption and credits: `POST.md`. 1080 x 1920, 30 frames a second, English voice.
 
-- `narr.py` holds the script and makes the voice and scene times (`ev.json`). `web/film.html` draws every picture from its time (`draw(seconds)`), `film.py` saves the frames, `mix.py` makes the sound, `join.sh` adds the closing scene and joins.
+Changed in v2: "right?" now rises like a question; the name is Gustaf de Laval in full on the labels and in the voice; the washing machine has a car style rpm dial and settles after its shaking range, with a new line, "Get past it, and it settles down."
+
+- `narr.py` holds the script and makes the voice and scene times (`ev.json`). `rise.py` redraws the pitch of "right?" so that it rises. `web/film.html` draws every picture from its time (`draw(seconds)`), `film.py` saves the frames, `mix.py` makes the sound, `join.sh` adds the closing scene and joins.
 - `build.sh WORKDIR` rebuilds everything. It has not been run from start to finish as a whole.
 
 ## Facts
-See `reports/De Laval critical speed story.md`. Most history sources were read only as search extracts, not as full pages. The 1889 date is the best supported one; one source says 1895. The washing machine line rests on a search summary of US patent 7,762,108 (resonance range during spin).
+See `reports/De Laval critical speed story.md`. Most history sources were read only as search extracts, not as full pages. The 1889 date is the best supported one; one source says 1895. The washing machine dial rests on Nguyen, Nguyen and Choi (2014), https://link.springer.com/article/10.1186/2196-1166-1-3, page read directly: first resonance "around 100 to 200 rpm" during spin, and low transmissibility at higher frequencies. It also says that above 1,000 rpm the panels may resonate, so the dial ends at 1000. The exact rpm path (peak drawn at 150, "steady" from 400) is an example, not a measured machine.
 The curve is the textbook response of a simple rotor with unbalance. Shaking and bending are exaggerated.
 
 ## Licences
@@ -22,3 +24,5 @@ The curve is the textbook response of a simple rotor with unbalance. Shaking and
 | Voice | Kokoro, am_fenrir | model from kokoro-onnx |
 
 Checked for v1: 1375 frames, 45.8 s, h264, -12.1 LUFS, peak -1.3 dBFS, voice 9 dB above the music, no flicker or frozen pictures. Not checked: nobody has listened to the sound yet.
+
+Checked for v2: 1450 frames, 48.3 s, h264, -12.1 LUFS, peak -1.2 dBFS, voice 9 dB above the music, no flicker or frozen pictures, captions match the voice. Speech recognition hears "right?" as a question. Not checked: nobody has listened to the sound yet.

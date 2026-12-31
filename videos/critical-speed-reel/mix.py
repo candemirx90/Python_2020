@@ -15,18 +15,19 @@ P=[smp(f) for f in('kit/pop.ogg','pop/kenney-interface-pluck-001.ogg','pop/kenne
 pop=lambda t,k=0,g=.34:add(fx,t,P[k],g)
 soft=smp('impact/kenney-impact-impactsoft-heavy-000.ogg');punch=smp('impact/kenney-impact-impactpunch-heavy-000.ogg')
 add(fx,0,punch,.55);pop(.06)
-pop(e['thick']+.42,1);whoosh(e['thin']+.6,.36);pop(e['thin']+.5,0)
+pop(e['thick']+.42,1);whoosh(e['thin']+.6,.36);pop(e['thin']+.5,0);pop(e['thin']+1.05,1)
 whoosh(e['every'],.4);pop(e['every']+.05,1);add(fx,e['crit'],punch,.45);pop(e['crit'],0,.4)
-whoosh(e['wash'],.42);pop(e['wash']+.15,1);whoosh(e['theory'],.42);pop(e['theory']+.25,2);add(fx,e['theory']+2,soft,.6)
-whoosh(e['but'],.42);pop(e['but']+.25,0);whoosh(e['bend']+.35,.3);pop(e['bend']+.35,2)
+whoosh(e['wash'],.42);pop(e['wash']+.15,1);pop(e['wash']+.35,2);whoosh(e['calm']+.7,.4);pop(e['calm']+.75,0,.4);whoosh(e['theory'],.42);pop(e['theory']+.25,2);add(fx,e['theory']+2,soft,.6)
+whoosh(e['but'],.42);pop(e['but']+.25,0);pop(e['but']+.5,1);whoosh(e['bend']+.35,.3);pop(e['bend']+.35,2)
 whoosh(e['early'],.36);whoosh(e['early']+1,.4);pop(e['early']+1.5,1);whoosh(e['pass']+.7,.46);pop(e['past']+1.2,1);pop(e['smooth']+.05,0,.42)
 whoosh(e['years'],.36);pop(e['years']+.1,1);pop(e['years']+1.35,2);whoosh(e['last'],.34);pop(e['last']+.9,0,.4)
 o=e['OUT'];whoosh(o,.5);f0=e['oF']-o;pop(e['oF'],0);pop(e['oS']+1.02,1);pop(e['oH']+.1,2)
 # machine shake: low thumps and rumble whose strength follows the wobble on screen
-t=np.arange(n)/sr;key=[(0,.9),(1.7,.9),(2.2,.12),(e['every']+.3,.05),(e['crit']-.5,.25),(e['crit'],1),(e['wash']-.05,1),(e['wash'],.12),(e['big'],.2),(e['big']+1.2,.9),(e['theory']-.05,.9),(e['theory'],.05),(e['theory']+2.1,.4),(e['but']-.1,.4),(e['but'],.05),(e['pass']+.3,.05),(e['pass']+.75,.5),(e['pass']+1.2,.1),(e['past'],.03),(e['OUT'],.02),(e['OUT']+.1,0),(99,0)]
+t=np.arange(n)/sr;key=[(0,.9),(1.7,.9),(2.2,.12),(e['every']+.3,.05),(e['crit']-.5,.25),(e['crit'],1),(e['wash']-.05,1),(e['wash'],.12),(e['big'],.2),(e['big']+1,.95),(e['calm']+.15,.95),(e['calm']+.8,.15),(e['theory']-.05,.08),(e['theory'],.05),(e['theory']+2.1,.4),(e['but']-.1,.4),(e['but'],.05),(e['pass']+.3,.05),(e['pass']+.75,.5),(e['pass']+1.2,.1),(e['past'],.03),(e['OUT'],.02),(e['OUT']+.1,0),(99,0)]
 env=np.interp(t,*zip(*key));rg=np.random.default_rng(4);noise=sosfilt(butter(4,[45,260],'band',fs=sr,output='sos'),rg.standard_normal(n));noise/=abs(noise).max()
 ph=2*np.pi*5*t;thump=np.maximum(0,np.sin(ph))**6;shake=env*(.9*thump*np.sin(2*np.pi*72*t)+1.3*noise*(.35+.65*thump))
 hum=np.interp(t,[0,e['past'],e['past']+1.5,e['OUT']-.1,e['OUT']+.2],[0,0,1,1,0])*(np.sin(2*np.pi*110*t)+.4*np.sin(2*np.pi*220*t))
+wsp=np.interp(t,[0,e['calm'],e['calm']+1.4,e['theory']-.12,e['theory']],[0,0,1,1,0]);hum=hum+.8*wsp*(np.sin(2*np.pi*165*t)+.4*np.sin(2*np.pi*330*t))
 fx+=.5*shake+.035*hum
 q,L=pickle.load(open('v.pkl','rb'))
 for a,x in L:y=librosa.resample(x.astype(float),orig_sr=q,target_sr=sr);add(v,a,y*(.13/np.sqrt((y**2).mean())))

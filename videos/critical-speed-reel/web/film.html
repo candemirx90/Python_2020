@@ -33,7 +33,9 @@ add(rig,new RoundedBoxGeometry(5.7,.2,2.1,4,.05),M(L.base,.55,.45),0,-1.9,0);
 /* washing machine */
 const wm=new T.Group();S.add(wm);const wb=new T.Group();wm.add(wb);const wh=new T.MeshStandardMaterial({color:0xf3f5f8,roughness:.32,metalness:.05});
 add(wb,new RoundedBoxGeometry(3,3.7,2.5,6,.14),wh,0,-.15,0);add(wb,new RoundedBoxGeometry(2.8,.55,.06,4,.03),M(0xd5dbe3,.35,.2),0,1.33,1.26);
-{const k=add(wb,new T.CylinderGeometry(.17,.17,.16,40),M(0xb9c2cd,.25));k.rotation.x=Math.PI/2;k.position.set(.95,1.33,1.36);add(wb,new RoundedBoxGeometry(.8,.28,.03,3,.02),new T.MeshStandardMaterial({color:0x07131f,emissive:0x1b7fd0,emissiveIntensity:.35,roughness:.2}),.1,1.33,1.3);
+{const k=add(wb,new T.CylinderGeometry(.17,.17,.16,40),M(0xb9c2cd,.25));k.rotation.x=Math.PI/2;k.position.set(.95,1.33,1.36);const dcv=document.createElement('canvas');dcv.width=320;dcv.height=112;const dtx=new T.CanvasTexture(dcv);dtx.colorSpace=T.SRGBColorSpace;const dpl=new T.Mesh(new T.PlaneGeometry(.78,.27),new T.MeshBasicMaterial({map:dtx,toneMapped:false}));dpl.position.set(.1,1.33,1.319);wb.add(dpl);
+window.disp=v=>{const c=dcv.getContext('2d');c.fillStyle='#06131f';c.fillRect(0,0,320,112);c.fillStyle='#7fe3ff';c.font='84px Pop';c.textAlign='center';c.textBaseline='middle';c.fillText(v,160,62);dtx.needsUpdate=true};
+add(wb,new RoundedBoxGeometry(.8,.28,.03,3,.02),new T.MeshStandardMaterial({color:0x07131f,emissive:0x1b7fd0,emissiveIntensity:.35,roughness:.2}),.1,1.33,1.3);
  const dr=add(wb,new T.TorusGeometry(1.06,.13,24,100),M(0xc8d0da,.18));dr.position.set(0,-.3,1.3);const inn=add(wb,new T.CylinderGeometry(1,1,.05,64),new T.MeshStandardMaterial({color:0x1a222d,roughness:.6}));inn.rotation.x=Math.PI/2;inn.position.set(0,-.3,1.26);
  for(const x of[-1.15,1.15])add(wb,new T.CylinderGeometry(.14,.17,.14,24),M(0x20262e,.7,.1),x,-2.02+.03,.8)}
 const dr=new T.Group();dr.position.set(0,-.3,1.3);wb.add(dr);[[.0,.62,.36,0xff5a4a],[.42,.5,.3,0xffc53d],[-.45,.45,.32,0x3f8cff],[-.72,.1,.24,0x39c28c],[.72,.12,.25,0xb06bff],[.1,.3,.24,0xffffff]].forEach(([x,y,r,c])=>{const m=add(dr,new T.SphereGeometry(r,24,18),new T.MeshStandardMaterial({color:c,roughness:.95}),x,y,.0);m.scale.z=.35});
@@ -81,25 +83,39 @@ function st(t){let r=1,A=.36,w=30,rad=.11,ph=1.57;
  else{const go=ez((t-e.pass-.1)/1.5);r=t<e.pass?.12:.12+1.15*go;if(t>e.past-.1)r=ln(t,e.past-.1,e.past+1.6,1.27,2.2);const q=resp(r/.5);A=Math.min(.21,.0648*q.A*.62);if(r>1.2)A=ln(t,e.past-.1,e.smooth,.05,.018);ph=q.ph;w=8+14*r;rad=.07}
  return{r,A,w,rad,ph}}
 const TH=[0];for(let i=1;i<=240*60;i++)TH.push(TH[i-1]+st(i/240).w/240);const th=t=>{const x=Math.max(0,t)*240,i=Math.floor(x);return TH[i]+(TH[i+1]-TH[i])*(x-i)};
-function pic(t,cam,o={}){const s=st(t),N=o.wash?8:Math.max(3,Math.min(12,Math.ceil(s.w*.8/30/.07)));
+/* washing machine: drum speed, wobble (same resonance curve, peak at 150 rpm) */
+const rpm=t=>t<e.big-.2?ln(t,e.wash+.1,e.big-.2,0,95):t<e.calm+.1?ln(t,e.big-.2,e.big+1,95,150)+8*ez((t-e.big-1)/1.2):ln(t,e.calm+.1,e.calm+1.5,158,1000);
+const wamp=t=>{const v=rpm(t);return Math.max(.0,1.5*resp(v/150,.12).A/4.2*(1-.6*ez((v-200)/500)))};
+const WA=[0];for(let i=1;i<=240*8;i++)WA.push(WA[i-1]+Math.min(30,rpm(e.wash+i/240)*Math.PI/30)/240);const wa=t=>{const x=cl((t-e.wash)*240,0,WA.length-2),i=Math.floor(x);return WA[i]+(WA[i+1]-WA[i])*(x-i)};
+function meter(t){ // car style dial: 0 to 1000 rpm over 240 degrees
+ const v=rpm(t),cx=540,cy=402,Q=218,D=Math.PI/180,an=r=>(150+240*r/1000)*D,red=v>95&&v<215,ok=v>=400,P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+ g.save();g.shadowColor='rgba(10,20,40,.45)';g.shadowBlur=34;g.shadowOffsetY=12;let q=g.createLinearGradient(0,cy-Q,0,cy+Q);q.addColorStop(0,'#f4f7fa');q.addColorStop(.5,'#8894a3');q.addColorStop(1,'#d5dbe2');g.fillStyle=q;g.beginPath();g.arc(cx,cy,Q,0,7);g.fill();g.restore();
+ q=g.createRadialGradient(cx,cy-40,20,cx,cy,Q);q.addColorStop(0,'#26334a');q.addColorStop(1,'#080e1a');g.fillStyle=q;g.beginPath();g.arc(cx,cy,Q-13,0,7);g.fill();
+ g.lineCap='butt';g.lineWidth=20;for(const[a,b,c]of[[0,100,'#5b6779'],[100,200,'#ff3b26'],[200,1000,'#2fb567']]){g.strokeStyle=c;g.beginPath();g.arc(cx,cy,Q-30,an(a),an(b));g.stroke()}
+ for(let k=0;k<=1000;k+=50){const m=k%100==0,a=an(k),A=P(Q-20,a),B=P(Q-(m?54:44),a);g.strokeStyle='#fff';g.lineWidth=m?7:3;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke();if(k%200==0&&!(k==1000&&v>900)){const z=P(Q-(k==1000||k==0?88:84),a);txt(k,z[0],z[1],32,k==200?'#ff8d7d':'#fff')}}
+ const a=an(v)+(red?.035*Math.sin(t*61)+.02*Math.sin(t*97):0),n=[Math.cos(a),Math.sin(a)],k=[-n[1],n[0]];
+ g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=10;g.shadowOffsetY=6;g.fillStyle='#ff5a2a';g.beginPath();g.moveTo(cx-n[0]*38+k[0]*9,cy-n[1]*38+k[1]*9);g.lineTo(cx+n[0]*(Q-46)+k[0]*2.5,cy+n[1]*(Q-46)+k[1]*2.5);g.lineTo(cx+n[0]*(Q-46)-k[0]*2.5,cy+n[1]*(Q-46)-k[1]*2.5);g.lineTo(cx-n[0]*38-k[0]*9,cy-n[1]*38-k[1]*9);g.fill();q=g.createRadialGradient(cx-8,cy-10,3,cx,cy,30);q.addColorStop(0,'#e9eef4');q.addColorStop(1,'#4b5666');g.fillStyle=q;g.beginPath();g.arc(cx,cy,28,0,7);g.fill();g.restore();
+ txt(String(Math.round(v/5)*5),cx,cy+112,64,red?'#ff8d7d':ok?'#6fe39a':'#fff');txt('RPM',cx,cy+158,32,'#c9d6ea');
+ if(red||ok){const l=red?'SHAKES':'STEADY';g.font=F(46);const w=g.measureText(l).width+48,x=906;box(x-w/2,cy-44,w,88,24,red?'#f0402c':'#1f9d55');txt(l,x,cy+3,46,'#fff')}}
+function pic(t,cam,o={}){const s=st(t),N=o.wash?10:Math.max(3,Math.min(12,Math.ceil(s.w*.8/30/.07)));
  wm.visible=!!o.wash;rig.visible=!o.wash;wheel.userData.dot.visible=!!o.dot;const z=o.z||0;
  C.fov=30-z;C.position.set(...cam.c);C.lookAt(...cam.l);C.updateProjectionMatrix();
  for(let i=0;i<N;i++){const tt=t+(i/N-.5)*.8/30;
-  if(o.wash){const u=ez((tt-e.big+.3)/1.4),a=5*(tt-e.wash)+14*u*(tt-e.big+.3)*.8,am=.15+1.5*u*(1-.0*u);dr.rotation.z=-a;const v=(tt-e.wash)*34;wb.position.set(.085*am*Math.sin(v),.03*am*Math.abs(Math.cos(v*.5)),0);wb.rotation.z=.02*am*Math.sin(v+.6)}
+  if(o.wash){const v=wa(tt),am=wamp(tt);if(!i)disp(String(Math.round(rpm(t)/5)*5));dr.rotation.z=-v;wb.position.set(.085*am*Math.sin(v),.03*am*Math.abs(Math.cos(v*.5)),0);wb.rotation.z=.022*am*Math.sin(v+.6)}
   else{const a=th(tt),y=s.A*Math.cos(a-s.ph),zz=s.A*Math.sin(a-s.ph);wheel.position.set(0,y,zz);wheel.rotation.x=a;setShaft(s.rad,y,zz)}
   if(!i)R.shadowMap.needsUpdate=true;R.render(S,C);g.globalAlpha=1/(i+1);g.drawImage(R.domElement,0,0)}
  g.globalAlpha=1;return s}
 const pop=(t,a,f,cy)=>{if(t<a)return;const k=back((t-a)/.28);g.save();g.globalAlpha=cl((t-a)/.1);g.translate(540,cy);g.scale(.6+.4*k,.6+.4*k);g.translate(-540,-cy);f();g.restore()};
-const KW=new Set('spinning shakes thicker laval thinner most critical speed washing big spin 1869 run stably 1889 bend early quickly building builds spins mass smoothly thirty years bends survives'.split(' '));
+const KW=new Set('spinning shakes thicker laval thinner most critical speed washing big spin 1869 run stably 1889 bend early quickly building builds spins mass smoothly thirty years bends survives settles past'.split(' '));
 function word(t){if(t<1.68)return;const c=J.caps.find(c=>t>=c[0]&&t<c[1]+.12&&!(J.caps.some(d=>d!==c&&t>=d[0]&&t<d[1]&&d[0]>c[0])));if(!c)return;const p=c[2].split(' ');cap(c[2],p.findIndex(x=>KW.has(x.toLowerCase())))}
 const Y='#ffd34a',K='#100e1a';
 window.draw=t=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1080,1920);const punch=a=>1.6*(1-ez((t-a)/.35));
  if(t<e.every){const k=ez((t-1.6)/1.2),m={c:near.c.map((v,i)=>v+(far.c[i]-v)*k),l:near.l.map((v,i)=>v+(far.l[i]-v)*k)};pic(t,m,{dot:t<1.6});
-  if(t<e.thin)pop(t,e.thick+.42,()=>chip('THICKER?',260,'#f0402c','#fff',70),260);else pop(t,e.thin+.5,()=>chip('DE LAVAL: THINNER',260,Y,K,62),260)}
+  if(t<e.thin)pop(t,e.thick+.42,()=>chip('THICKER?',260,'#f0402c','#fff',70),260);else pop(t,e.thin+.5,()=>chip('GUSTAF DE LAVAL',245,Y,K,66),245),pop(t,e.thin+1.05,()=>chip('THINNER',385,'#1f6fd0','#fff',62),385)}
  else if(t<e.wash){const s=pic(t,far,{z:punch(e.every),dot:1});pop(t,e.every+.05,()=>curve(s.r,{labels:t>e.crit?[['CRITICAL SPEED',1.12,5.3,'#fff',42,'left']]:[]}),390)}
- else if(t<e.theory){pic(t,{c:[5.6,2.6,14],l:[0,.15,0]},{wash:1,z:punch(e.wash)});pop(t,e.wash+.15,()=>chip('YOUR WASHING MACHINE',260,Y,K,58),260)}
+ else if(t<e.theory){pic(t,{c:[5.9,2.8,14.7],l:[0,.3,0]},{wash:1,z:punch(e.wash)});pop(t,e.wash+.15,()=>chip('YOUR WASHING MACHINE',110,Y,K,50),110);pop(t,e.wash+.35,()=>meter(t),402)}
  else if(t<e.but){const s=pic(t,far,{z:punch(e.theory),dot:1}),b=t>e.theory+2.0;pop(t,e.theory+.05,()=>curve(s.r,{bar:b,dim:b,labels:b?[['UNSTABLE?',1.8,3.2,'#ff8d7d',58]]:[]}),390);pop(t,e.theory+.25,()=>chip('1869 THEORY',110,'#f0402c','#fff',48),110)}
- else if(t<e.early){pic(t,far,{z:punch(e.but),dot:1});pop(t,e.but+.25,()=>chip('DE LAVAL, AROUND 1889',260,Y,K,58),260);if(t>e.bend+.2)txt('bend exaggerated',540,1690,36,'#fff','center',K,9)}
+ else if(t<e.early){pic(t,far,{z:punch(e.but),dot:1});pop(t,e.but+.25,()=>chip('GUSTAF DE LAVAL',245,Y,K,66),245);pop(t,e.but+.5,()=>chip('AROUND 1889',385,'#1f6fd0','#fff',56),385);if(t>e.bend+.2)txt('bend exaggerated',540,1690,36,'#fff','center',K,9)}
  else if(t<e.years){const s=pic(t,far,{z:punch(e.early),dot:t<e.past});const rc=ln(t,e.early+.5,e.early+1.5,1.7,.5),d=t>e.early+1.5;
   pop(t,e.early+.05,()=>curve(t<e.pass-.2?null:s.r,{rc,ghost:t>e.early+.5&&t<e.past?1.7:0,labels:t>=e.smooth?[['SMOOTH',2.0,1.9,'#6fe39a',52]]:t>=e.past?[]:[...(d?[['THIN',.62,5.2,Y,46,'left']]:[]),['THICK',1.78,5.2,'#c9d6ea',46,'left']]}),390);
   if(t>e.past+1.2&&t<e.smooth-.05){g.globalAlpha=cl((t-e.past-1.2)/.15);const v=new T.Vector3(.27,0,0).project(C),x=(v.x+1)*540,y=(1-v.y)*960;arrow(250,1330,x-26,y+34,'#6fe39a');chip('CENTER OF MASS',1390,'#1f9d55','#fff',46);g.globalAlpha=1}}
