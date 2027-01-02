@@ -2,7 +2,7 @@
 
 ## Engineering skills for Claude Code
 
-This repository bundles four third-party Agent Skills libraries so Claude Code can use them here:
+This repository bundles six third-party Agent Skills libraries so Claude Code can use them here:
 
 | Library | License | What it adds |
 |---|---|---|
@@ -10,13 +10,15 @@ This repository bundles four third-party Agent Skills libraries so Claude Code c
 | [AI Mechanical 3DCAD Design Agent](https://github.com/Milkdomeda/ai-mechanical-3dcad-design-agent) (Milkdomeda) | Apache-2.0 | 4 skills for building, validating and analysing FreeCAD models, backed by its `mechanical-design` MCP server |
 | [text-to-cad](https://github.com/earthtojake/text-to-cad) (earthtojake), v0.11.17 | MIT | 8 skills for build123d CAD as Python, manufacturing checks, FEA, drawings, renders, PCBs, 3D printing, SendCutSend and robot descriptions, driven by the `cad` CLI |
 | [last30days](https://github.com/mvanhorn/last30days-skill) (Matt Van Horn), v4.6.0 | MIT | 1 skill that researches what people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web |
+| [turkish-humanizer](https://github.com/DevVettel/turkish-humanizer) (Enes Ozturk), v1.2.0 | MIT | 1 skill that removes AI-writing patterns from Turkish text while keeping its meaning, numbers and names |
+| [claude-code-setup](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup) (Anthropic), v1.0.1 | Apache-2.0 | 1 read-only skill that scans the project and recommends hooks, skills, subagents, plugins and MCP servers for it |
 
 ### Layout
 
 | Path | Contents |
 |---|---|
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
-| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
+| `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/`, `docs/claude-code-setup/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
 
@@ -156,6 +158,18 @@ committing — skills are instructions Claude will follow.
 | Skill | Description |
 |---|---|
 | `last30days` | What people actually said about a topic in the last 30 days, ranked by engagement, with citations; also trending discovery, competitor comparisons and a source health check (`doctor`) |
+
+### Skills: Turkish writing
+
+| Skill | Description |
+|---|---|
+| `turkish-humanizer` | Rewrite, write or audit Turkish text so it reads naturally (*"bu metni insanlaştır"*, *"nerelerinde iz var?"*). Its `scripts/tara.py` (standard library only) lists countable patterns and, with `--kaynak`, checks a rewrite against its source |
+
+### Skills: Claude Code setup
+
+| Skill | Description |
+|---|---|
+| `claude-automation-recommender` | Scan this project and recommend the top 1-2 hooks, skills, subagents, plugins and MCP servers (*"recommend automations for this project"*, *"bu proje için otomasyon öner"*). It only recommends; ask separately to have something set up |
 
 ### Skills: engineering library
 

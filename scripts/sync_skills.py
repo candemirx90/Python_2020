@@ -83,6 +83,21 @@ SOURCES: dict[str, Source] = {
         skill_excludes=("agents", "assets"),
         renames=(("README.md", "UPSTREAM_README.md"),),
     ),
+    "turkish-humanizer": Source(
+        url="https://github.com/DevVettel/turkish-humanizer",
+        skills_root="turkish-humanizer",
+        docs=("README.md", "LICENSE", "CHANGELOG.md"),
+        # Codex-only metadata and upstream's test cases; the skill uses neither at runtime.
+        skill_excludes=("agents", "evals"),
+        renames=(("README.md", "UPSTREAM_README.md"),),
+    ),
+    "claude-code-setup": Source(
+        url="https://github.com/anthropics/claude-plugins-official",
+        # The repo holds many plugins; only this one is vendored.
+        skills_root="plugins/claude-code-setup/skills",
+        docs=("plugins/claude-code-setup/README.md", "plugins/claude-code-setup/LICENSE"),
+        renames=(("plugins/claude-code-setup/README.md", "UPSTREAM_README.md"),),
+    ),
 }
 
 BASE_IGNORES = ("__pycache__", "*.pyc", ".DS_Store")

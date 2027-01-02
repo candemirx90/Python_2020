@@ -1,0 +1,8 @@
+{
+  "upstream": "https://github.com/anthropics/claude-plugins-official",
+  "ref": "default branch",
+  "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+  "skills": {
+    "claude-automation-recommender": "plugins/claude-code-setup/skills/claude-automation-recommender"
+  }
+}
