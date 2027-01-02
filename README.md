@@ -19,7 +19,9 @@ This repository bundles six third-party Agent Skills libraries so Claude Code ca
 |---|---|
 | `.claude/skills/<skill-name>/` | One directory per skill (`SKILL.md` + its scripts and references). Claude Code loads these automatically in this repo. |
 | `docs/engineering-skills/`, `docs/mechanical-3dcad-design-agent/`, `docs/text-to-cad/`, `docs/last30days/`, `docs/turkish-humanizer/`, `docs/claude-code-setup/` | Each library's upstream docs and license. `manifest.json` records the upstream commit and which skills came from it. |
+| `docs/hyperframes/`, `docs/content-skills/`, `docs/video-skills/` | The same for the [reel skills](#skills-reels). |
 | `scripts/sync_skills.py` | Re-syncs the libraries from upstream. |
+| `requirements-video.txt` | Speech-to-text package the reel skills use. |
 | `requirements-engineering.txt` | Python packages the engineering skills use. |
 
 Claude Code only discovers `.claude/skills/<name>/SKILL.md`, so the sync script copies each upstream skill there
@@ -158,6 +160,29 @@ committing — skills are instructions Claude will follow.
 | Skill | Description |
 |---|---|
 | `last30days` | What people actually said about a topic in the last 30 days, ranked by engagement, with citations; also trending discovery, competitor comparisons and a source health check (`doctor`) |
+
+### Skills: reels
+
+Start with `reel-weekly` for ideas or `reel-creation` for a film; they use the others when needed.
+
+| Skills | Use for |
+|---|---|
+| `reel-weekly` | The weekly rhythm: three sourced ideas, one choice, then the film with two approvals |
+| `reel-creation` | The channel's own style guide (v3): workflow, fixed cover, STEM page, last page, licence and delivery checks |
+| `content-skill`, `storytelling`, `viral-hooks`, `dumbify`, `anti-ai-writing` | Script and opening lines ([content-skills](https://github.com/artemnovitckii/content-skills), MIT; `content-skill` was written here) |
+| `ig-reel`, `ig-caption`, `ig-viral`, `ig-plan`, `ig-human` | Instagram scripts, captions and planning ([instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill), MIT). They mention a few sibling `ig-*` skills that are not included |
+| `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | Videos from HTML ([HyperFrames](https://github.com/heygen-com/hyperframes) v0.10.84, Apache-2.0) |
+| `motion-reel`, `motion-broll`, `explainer-default`, `explainer-engaging`, `explainer-high-energy`, `object-separation` | Motion graphics ([motion-reel](https://github.com/Aries-Spring/motion-reel), [motion-graphics](https://github.com/Barty-Bart/motion-graphics), MIT) |
+| `blender-3d`, 18 `threejs-*` skills | 3D scenes ([threejs-skills](https://github.com/CloudAI-X/threejs-skills), MIT) |
+| `ffmpeg-skill` | Cutting, captions, vertical crop, loudness ([ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), MIT) |
+| `sound-effects`, `music-check`, `sound-audit`, `voiceover-quality-gate`, `whisper` | Effects, music and voice checks, speech to text |
+
+- **Setup:** Node 22.19+, FFmpeg and Chromium; `pip install -r requirements-video.txt` for speech to text; `uv` for some scripts.
+- **Tracking is off:** `.claude/settings.json` sets `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1`.
+- **Commercial use:** see `reports/Free commercial video skills.md` for which optional services to avoid.
+- **Updating:** `sync_skills.py` covers `hyperframes` and `content-skills`. Update the rest by hand from `docs/video-skills/manifest.json`.
+- **Finished films** and their build files stay on their own branches, e.g. `claude/zen-mendel-bwaq6i` (critical speed),
+  `claude/nifty-keller-blf2lv` (caster) and `claude/exciting-goldberg-q6akrv` (Mystery Scrape).
 
 ### Skills: Turkish writing
 

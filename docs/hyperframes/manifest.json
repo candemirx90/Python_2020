@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/heygen-com/hyperframes",
+  "ref": "v0.10.84",
+  "commit": "4dd2af4ff563dc07decdb00600a71f67bc340331",
+  "skills": {
+    "hyperframes": "skills/hyperframes",
+    "hyperframes-cli": "skills/hyperframes-cli",
+    "hyperframes-registry": "skills/hyperframes-registry",
+    "media-use": "skills/media-use",
+    "reverse-any-video": "skills/reverse-any-video",
+    "style-sampling": "skills/style-sampling"
+  }
+}

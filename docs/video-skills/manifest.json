@@ -1,0 +1,79 @@
+{
+  "installed": "2026-12-27",
+  "sources": [
+    {
+      "repo": "https://github.com/kajisho5/ffmpeg-skill",
+      "commit": "026e68268e1c157906bfe4746bb7ca6c4d580de0",
+      "license": "MIT",
+      "skills": [
+        "ffmpeg-skill"
+      ]
+    },
+    {
+      "repo": "https://github.com/Aries-Spring/motion-reel",
+      "commit": "641f20fa03c0628c269464183cf776b5abab0703",
+      "license": "MIT",
+      "skills": [
+        "motion-reel"
+      ]
+    },
+    {
+      "repo": "https://github.com/Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "license": "MIT",
+      "skills": [
+        "explainer-default",
+        "explainer-engaging",
+        "explainer-high-energy",
+        "motion-broll",
+        "object-separation",
+        "sound-effects"
+      ]
+    },
+    {
+      "repo": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "license": "MIT",
+      "skills": [
+        "threejs-animation",
+        "threejs-asset-pipeline",
+        "threejs-audio",
+        "threejs-exporters",
+        "threejs-fundamentals",
+        "threejs-geometry",
+        "threejs-interaction",
+        "threejs-labels",
+        "threejs-lighting",
+        "threejs-loaders",
+        "threejs-materials",
+        "threejs-performance",
+        "threejs-physics",
+        "threejs-postprocessing",
+        "threejs-react-three-fiber",
+        "threejs-shaders",
+        "threejs-textures",
+        "threejs-webxr"
+      ]
+    },
+    {
+      "repo": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "commit": "d03c56b",
+      "license": "MIT",
+      "skills": [
+        "ig-caption",
+        "ig-human",
+        "ig-plan",
+        "ig-reel",
+        "ig-viral"
+      ]
+    },
+    {
+      "repo": "https://github.com/denizpan/voiceover-quality-gate",
+      "commit": "not recorded (copied 2026-12-31)",
+      "license": "MIT",
+      "skills": [
+        "voiceover-quality-gate"
+      ]
+    }
+  ]
+}
